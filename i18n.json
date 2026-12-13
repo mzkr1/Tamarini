@@ -1,0 +1,1527 @@
+{
+"{0} تمرين": [
+"{0} exercises",
+"{0} ڕاهێنان",
+"{0} egzersiz"
+],
+"{0} تمرين · {1} جولة خلصت": [
+"{0} exercises · {1} sets done",
+"{0} ڕاهێنان · {1} سێت تەواو بوو",
+"{0} egzersiz · {1} set bitti"
+],
+"{0} دقيقة · {1} جولة · {2} كغم": [
+"{0} min · {1} sets · {2} kg",
+"{0} خولەک · {1} سێت · {2} کگم",
+"{0} dk · {1} set · {2} kg"
+],
+"{0} مرة": [
+"{0} times",
+"{0} جار",
+"{0} kez"
+],
+"آخر 15 يوم": [
+"Last 15 days",
+"دوایین 15 ڕۆژ",
+"Son 15 gün"
+],
+"آخر 18 أسبوع": [
+"Last 18 weeks",
+"دوایین 18 هەفتە",
+"Son 18 hafta"
+],
+"آخر مرة": [
+"Last time",
+"دوایین جار",
+"Son sefer"
+],
+"آخر مرة {0}": [
+"last {0}",
+"دوایین جار {0}",
+"son {0}"
+],
+"آخر مرة كملت كل التكرارات. جرّب {0} كغم اليوم.": [
+"Last time you hit every rep. Try {0} kg today.",
+"جاری پێشوو هەموو دووبارەکانت تەواو کرد. ئەمڕۆ {0} کگم تاقی بکەرەوە.",
+"Geçen sefer tüm tekrarları tamamladın. Bugün {0} kg dene."
+],
+"آخر مرة: {0}. حاول تزيد تكرار.": [
+"Last time: {0}. Try to add a rep.",
+"جاری پێشوو: {0}. هەوڵ بدە دووبارەیەک زیاد بکەیت.",
+"Geçen sefer: {0}. Bir tekrar eklemeyi dene."
+],
+"أحسنت! خلصت التمرين": [
+"Nice work! Workout done",
+"دەستخۆش! ڕاهێنانەکەت تەواو کرد",
+"Harika! Antrenman bitti"
+],
+"أخرى": [
+"Other",
+"هیتر",
+"Diğer"
+],
+"أرجل (Legs)": [
+"Legs",
+"قاچ (Legs)",
+"Bacak (Legs)"
+],
+"أرقام قياسية جديدة": [
+"New personal records",
+"ڕیکۆردی نوێ",
+"Yeni kişisel rekorlar"
+],
+"أرقامك القياسية": [
+"Your records",
+"ڕیکۆردەکانت",
+"Rekorların"
+],
+"أسابيع متتالية حققت الهدف": [
+"Weeks in a row on goal",
+"هەفتەی یەک لە دوای یەک بە ئامانج",
+"Üst üste hedefte haftalar"
+],
+"أسفل الظهر": [
+"Lower back",
+"خوارەوەی پشت",
+"Bel"
+],
+"أضف": [
+"Add",
+"زیادکردن",
+"Ekle"
+],
+"أضف ({0})": [
+"Add ({0})",
+"زیادکردن ({0})",
+"Ekle ({0})"
+],
+"أضف تمارين": [
+"Add exercises",
+"ڕاهێنان زیاد بکە",
+"Egzersiz ekle"
+],
+"أضف تمارين لهذا الروتين.": [
+"Add exercises to this routine.",
+"ڕاهێنان بۆ ئەم پرۆگرامە زیاد بکە.",
+"Bu rutine egzersiz ekle."
+],
+"أضف تمرين واحد على الأقل": [
+"Add at least one exercise",
+"لانیکەم یەک ڕاهێنان زیاد بکە",
+"En az bir egzersiz ekle"
+],
+"أضف لروتين": [
+"Add to routine",
+"زیادکردن بۆ پرۆگرام",
+"Rutine ekle"
+],
+"أضفه لروتيناتي": [
+"Add to my routines",
+"بۆ پرۆگرامەکانم زیادی بکە",
+"Rutinlerime ekle"
+],
+"أقصى رفعة تقديرية (1RM)": [
+"Estimated one-rep max (1RM)",
+"زۆرترین هەڵگرتنی خەمڵێنراو (1RM)",
+"Tahmini tek tekrar maksimum (1RM)"
+],
+"أكتاف": [
+"Shoulders",
+"شان",
+"Omuz"
+],
+"ألغِ التمرين": [
+"Discard workout",
+"ڕاهێنانەکە هەڵبوەشێنەوە",
+"Antrenmanı iptal et"
+],
+"أنهِ واحفظ": [
+"Finish and save",
+"تەواوکردن و پاشەکەوت",
+"Bitir ve kaydet"
+],
+"أهدافك": [
+"Your goals",
+"ئامانجەکانت",
+"Hedeflerin"
+],
+"أو الصق النسخة هنا": [
+"Or paste the backup here",
+"یان باکئەپەکە لێرە دابنێ",
+"Ya da yedeği buraya yapıştır"
+],
+"أيام التمرين": [
+"Workout days",
+"ڕۆژانی ڕاهێنان",
+"Antrenman günleri"
+],
+"أيام تمرين بالأسبوع": [
+"Workout days per week",
+"ڕۆژی ڕاهێنان لە هەفتەدا",
+"Haftada antrenman günü"
+],
+"أيام حققت الهدف": [
+"Days on goal",
+"ڕۆژانی گەیشتن بە ئامانج",
+"Hedefe ulaşılan gün"
+],
+"أيام هذا الأسبوع": [
+"Days this week",
+"ڕۆژەکانی ئەم هەفتەیە",
+"Bu haftaki günler"
+],
+"إطالة": [
+"Stretching",
+"کێشانی ماسولکە",
+"Esneme"
+],
+"إغلاق": [
+"Close",
+"داخستن",
+"Kapat"
+],
+"إلغاء": [
+"Cancel",
+"پاشگەزبوونەوە",
+"İptal"
+],
+"إنهاء": [
+"Finish",
+"تەواوکردن",
+"Bitir"
+],
+"ابحث": [
+"Search",
+"گەڕان",
+"Ara"
+],
+"ابحث: bench، squat، صدر…": [
+"Search: bench, squat, chest…",
+"بگەڕێ: bench، squat، سنگ…",
+"Ara: bench, squat, göğüs…"
+],
+"ابدأ": [
+"Start",
+"دەستپێکردن",
+"Başla"
+],
+"احذف هذا التمرين": [
+"Delete this exercise",
+"ئەم ڕاهێنانە بسڕەوە",
+"Bu egzersizi sil"
+],
+"اختر التمارين": [
+"Choose exercises",
+"ڕاهێنانەکان هەڵبژێرە",
+"Egzersiz seç"
+],
+"اختر روتين جاهز": [
+"Pick a ready routine",
+"پرۆگرامێکی ئامادە هەڵبژێرە",
+"Hazır rutin seç"
+],
+"ارجع": [
+"Go back",
+"گەڕانەوە",
+"Geri dön"
+],
+"استعادة": [
+"Restore",
+"گەڕاندنەوە",
+"Geri yükle"
+],
+"استعادة من النص": [
+"Restore from text",
+"گەڕاندنەوە لە دەق",
+"Metinden geri yükle"
+],
+"استعادة من ملف": [
+"Restore from file",
+"گەڕاندنەوە لە فایل",
+"Dosyadan geri yükle"
+],
+"اسم الروتين": [
+"Routine name",
+"ناوی پرۆگرام",
+"Rutin adı"
+],
+"اكتب اسم التمرين": [
+"Type the exercise name",
+"ناوی ڕاهێنانەکە بنووسە",
+"Egzersiz adını yaz"
+],
+"اكتب اسم الروتين": [
+"Type the routine name",
+"ناوی پرۆگرامەکە بنووسە",
+"Rutin adını yaz"
+],
+"اكتب الدقائق": [
+"Enter the minutes",
+"خولەکەکان بنووسە",
+"Dakikayı yaz"
+],
+"اكتب الوقت بالثواني": [
+"Enter the time in seconds",
+"کات بە چرکە بنووسە",
+"Süreyi saniye olarak yaz"
+],
+"اكتب رقم صحيح": [
+"Enter a valid number",
+"ژمارەیەکی دروست بنووسە",
+"Geçerli bir sayı yaz"
+],
+"اكتب عدد التكرارات": [
+"Enter the reps",
+"ژمارەی دووبارەکان بنووسە",
+"Tekrar sayısını yaz"
+],
+"اكتب وزن صحيح": [
+"Enter a valid weight",
+"کێشێکی دروست بنووسە",
+"Geçerli bir kilo yaz"
+],
+"الأداة": [
+"Equipment",
+"ئامێر",
+"Ekipman"
+],
+"الأسبوع التالي": [
+"Next week",
+"هەفتەی داهاتوو",
+"Sonraki hafta"
+],
+"الأسبوع السابق": [
+"Previous week",
+"هەفتەی پێشوو",
+"Önceki hafta"
+],
+"الإعدادات": [
+"Settings",
+"ڕێکخستنەکان",
+"Ayarlar"
+],
+"الاسم": [
+"Name",
+"ناو",
+"Ad"
+],
+"التالي": [
+"Next",
+"دواتر",
+"Sonraki"
+],
+"التغيير خلال 30 يوم: {0} كغم": [
+"Change over 30 days: {0} kg",
+"گۆڕان لە 30 ڕۆژدا: {0} کگم",
+"30 günde değişim: {0} kg"
+],
+"التقدم": [
+"Progress",
+"پێشکەوتن",
+"İlerleme"
+],
+"التمارين": [
+"Exercises",
+"ڕاهێنانەکان",
+"Egzersizler"
+],
+"الجولات": [
+"Sets",
+"سێتەکان",
+"Setler"
+],
+"الحجم": [
+"Volume",
+"قەبارە",
+"Hacim"
+],
+"الحجم الأسبوعي": [
+"Weekly volume",
+"قەبارەی هەفتانە",
+"Haftalık hacim"
+],
+"الخطوات": [
+"Steps",
+"هەنگاوەکان",
+"Adımlar"
+],
+"الخطوات تنقرأ من Health Connect.": [
+"Steps are read from Health Connect.",
+"هەنگاوەکان لە Health Connect دەخوێندرێنەوە.",
+"Adımlar Health Connect'ten okunur."
+],
+"الراحة الافتراضية (ثانية)": [
+"Default rest (seconds)",
+"پشووی بنەڕەت (چرکە)",
+"Varsayılan dinlenme (saniye)"
+],
+"الربط يشتغل بنسخة الأندرويد (المرحلة الجاية): يقرأ الخطوات والنبض والنوم من ساعة Fitbit، ويكتب تماريني هناك.": [
+"The link works in the Android version (next phase): it reads steps, heart rate and sleep from your Fitbit, and writes your workouts there.",
+"بەستنەوە لە وەشانی ئەندرۆید کار دەکات (قۆناغی داهاتوو): هەنگاو و لێدانی دڵ و خەو لە Fitbit دەخوێنێتەوە و ڕاهێنانەکانت لەوێ دەنووسێت.",
+"Bağlantı Android sürümünde çalışır (sonraki aşama): Fitbit'ten adım, nabız ve uykuyu okur, antrenmanlarını oraya yazar."
+],
+"الروتينات": [
+"Routines",
+"پرۆگرامەکان",
+"Rutinler"
+],
+"السابق": [
+"Previous",
+"پێشوو",
+"Önceki"
+],
+"السجل": [
+"History",
+"مێژوو",
+"Geçmiş"
+],
+"الشرح بالإنكليزي حالياً.": [
+"",
+"ڕوونکردنەوەکە ئێستا بە ئینگلیزییە.",
+"Açıklamalar şimdilik İngilizce."
+],
+"العضلة": [
+"Muscle",
+"ماسولکە",
+"Kas"
+],
+"العضلة الأساسية": [
+"Main muscle",
+"ماسولکەی سەرەکی",
+"Ana kas"
+],
+"اللغة": [
+"Language",
+"زمان",
+"Dil"
+],
+"المجموع": [
+"Total",
+"کۆی گشتی",
+"Toplam"
+],
+"المدة": [
+"Duration",
+"ماوە",
+"Süre"
+],
+"المظهر": [
+"Appearance",
+"ڕووکار",
+"Görünüm"
+],
+"المعدل اليومي": [
+"Daily average",
+"تێکڕای ڕۆژانە",
+"Günlük ortalama"
+],
+"المفضلة": [
+"Favourites",
+"دڵخوازەکان",
+"Favoriler"
+],
+"النسخة الاحتياطية": [
+"Backup",
+"باکئەپ",
+"Yedek"
+],
+"النوع": [
+"Type",
+"جۆر",
+"Tür"
+],
+"الهدف: {0}": [
+"target: {0}",
+"ئامانج: {0}",
+"hedef: {0}"
+],
+"الورك الخارجي": [
+"Outer hip",
+"دەرەوەی ڕان",
+"Dış kalça"
+],
+"الورك الداخلي": [
+"Inner thigh",
+"ناوەوەی ڕان",
+"İç bacak"
+],
+"اليوم": [
+"Today",
+"ئەمڕۆ",
+"Bugün"
+],
+"انحفظ الروتين": [
+"Routine saved",
+"پرۆگرامەکە پاشەکەوت کرا",
+"Rutin kaydedildi"
+],
+"انحفظت الأهداف": [
+"Goals saved",
+"ئامانجەکان پاشەکەوت کران",
+"Hedefler kaydedildi"
+],
+"انحفظت الخطوات": [
+"Steps saved",
+"هەنگاوەکان پاشەکەوت کران",
+"Adımlar kaydedildi"
+],
+"انسخ النسخة الاحتياطية": [
+"Copy backup",
+"باکئەپ کۆپی بکە",
+"Yedeği kopyala"
+],
+"انسخت. الصقها بملاحظة أو رسالة لنفسك.": [
+"Copied. Paste it in a note or a message to yourself.",
+"کۆپی کرا. لە تێبینییەک یان نامەیەک بۆ خۆت دایبنێ.",
+"Kopyalandı. Bir nota ya da kendine mesaja yapıştır."
+],
+"انضاف «{0}» لروتيناتك": [
+"Added “{0}” to your routines",
+"«{0}» بۆ پرۆگرامەکانت زیاد کرا",
+"“{0}” rutinlerine eklendi"
+],
+"انضاف التمرين": [
+"Exercise added",
+"ڕاهێنانەکە زیاد کرا",
+"Egzersiz eklendi"
+],
+"انضاف لـ {0}": [
+"Added to {0}",
+"بۆ {0} زیاد کرا",
+"{0} rutinine eklendi"
+],
+"انضاف للتمرين": [
+"Added to workout",
+"بۆ ڕاهێنانەکە زیاد کرا",
+"Antrenmana eklendi"
+],
+"بار": [
+"Barbell",
+"بار",
+"Halter"
+],
+"بار EZ": [
+"EZ bar",
+"باری EZ",
+"EZ bar"
+],
+"باقي {0} جولة ما خلصتها. تنهي التمرين؟": [
+"{0} sets are not done. Finish the workout?",
+"{0} سێت تەواو نەکراون. ڕاهێنانەکە تەواو دەکەیت؟",
+"{0} set bitmedi. Antrenman bitirilsin mi?"
+],
+"بالبيت بدون أدوات": [
+"Home, no equipment",
+"لە ماڵەوە بێ ئامێر",
+"Evde ekipmansız"
+],
+"باورلفتنك": [
+"Powerlifting",
+"پاوەرلیفتینگ",
+"Powerlifting"
+],
+"بايسبس": [
+"Biceps",
+"بایسێپس",
+"Biseps"
+],
+"بدون أدوات": [
+"Bodyweight",
+"بێ ئامێر",
+"Ekipmansız"
+],
+"بطن": [
+"Abs",
+"سک",
+"Karın"
+],
+"بلايومترك": [
+"Plyometrics",
+"پلایۆمێتریک",
+"Pliometrik"
+],
+"بنسخة الأندرويد تنقرأ الخطوات وحدها من Health Connect (ساعة Fitbit). هنا تكتبها بيدك.": [
+"In the Android version steps come in by themselves from Health Connect (your Fitbit). Here you type them in.",
+"لە وەشانی ئەندرۆید هەنگاوەکان خۆکارانە لە Health Connect (Fitbit) دێن. لێرە بە دەست دەیاننووسیت.",
+"Android sürümünde adımlar Health Connect'ten (Fitbit) kendiliğinden gelir. Burada elle girersin."
+],
+"بياناتك ما وصلت بعد. انتظر شوية وحاول مرة ثانية.": [
+"Your data hasn't loaded yet. Wait a moment and try again.",
+"داتاکانت هێشتا نەگەیشتوون. کەمێک چاوەڕێ بکە و دووبارە هەوڵ بدەرەوە.",
+"Verilerin henüz yüklenmedi. Biraz bekleyip tekrar dene."
+],
+"بياناتك محفوظة بحسابك بـ Claude. انسخ نسخة احتياطية حتى تنقلها لنسخة الأندرويد.": [
+"Your data is saved in your Claude account. Copy a backup to move it to the Android version.",
+"داتاکانت لە هەژماری Claude پاشەکەوت کراون. باکئەپێک کۆپی بکە بۆ گواستنەوەی بۆ وەشانی ئەندرۆید.",
+"Verilerin Claude hesabında kayıtlı. Android sürümüne taşımak için yedeği kopyala."
+],
+"بياناتك محفوظة على هذا الجهاز فقط. خذ نسخة احتياطية بين فترة وفترة.": [
+"Your data is saved on this device only. Take a backup now and then.",
+"داتاکانت تەنها لەسەر ئەم ئامێرە پاشەکەوت کراون. جار جار باکئەپ بگرە.",
+"Verilerin yalnızca bu cihazda. Arada bir yedek al."
+],
+"بين 10 و20 جولة بالأسبوع لكل عضلة مدى شائع للبناء.": [
+"10 to 20 sets a week per muscle is a common range for building muscle.",
+"10 بۆ 20 سێت لە هەفتەیەکدا بۆ هەر ماسولکەیەک مەودایەکی باوە بۆ گەشەکردن.",
+"Kas başına haftada 10 ila 20 set, kas geliştirmek için yaygın bir aralıktır."
+],
+"تحذف الروتين «{0}»؟": [
+"Delete the routine “{0}”?",
+"پرۆگرامی «{0}» بسڕیتەوە؟",
+"“{0}” rutini silinsin mi?"
+],
+"تحذف هذا التمرين من السجل؟": [
+"Delete this workout from history?",
+"ئەم ڕاهێنانە لە مێژوو بسڕیتەوە؟",
+"Bu antrenman geçmişten silinsin mi?"
+],
+"تحذف هذا التمرين؟ التمارين المسجلة تبقى.": [
+"Delete this exercise? Logged workouts stay.",
+"ئەم ڕاهێنانە بسڕیتەوە؟ ڕاهێنانە تۆمارکراوەکان دەمێننەوە.",
+"Bu egzersiz silinsin mi? Kayıtlı antrenmanlar kalır."
+],
+"تخطّي": [
+"Skip",
+"تێپەڕاندن",
+"Atla"
+],
+"ترابيس": [
+"Traps",
+"ترەپێز",
+"Trapez"
+],
+"ترايسبس": [
+"Triceps",
+"ترایسێپس",
+"Triseps"
+],
+"تشيل هذا التمرين من تمرين اليوم؟": [
+"Remove this exercise from today's workout?",
+"ئەم ڕاهێنانە لە ڕاهێنانی ئەمڕۆ لابەریت؟",
+"Bu egzersiz bugünkü antrenmandan çıkarılsın mı?"
+],
+"تصغير": [
+"Minimise",
+"بچووککردنەوە",
+"Küçült"
+],
+"تظهر هنا بعد أول تمرين بالأوزان.": [
+"They show up here after your first weights workout.",
+"دوای یەکەم ڕاهێنانی کێش لێرە دەردەکەون.",
+"İlk ağırlık antrenmanından sonra burada görünür."
+],
+"تعديل": [
+"Edit",
+"دەستکاری",
+"Düzenle"
+],
+"تعديل الروتين": [
+"Edit routine",
+"دەستکاری پرۆگرام",
+"Rutini düzenle"
+],
+"تعذّر الحفظ على هذا الجهاز": [
+"Couldn't save on this device",
+"پاشەکەوتکردن لەسەر ئەم ئامێرە سەرکەوتوو نەبوو",
+"Bu cihaza kaydedilemedi"
+],
+"تعذّر الحفظ. تأكد من الاتصال.": [
+"Couldn't save. Check your connection.",
+"پاشەکەوت نەکرا. پەیوەندییەکەت بپشکنە.",
+"Kaydedilemedi. Bağlantını kontrol et."
+],
+"تعذّر الوصول إلى بياناتك حتى الآن. ستظهر تلقائياً عند عودة الاتصال.": [
+"Couldn't reach your data yet. It will appear when the connection is back.",
+"هێشتا نەگەیشتینە داتاکانت. کاتێک پەیوەندی گەڕایەوە دەردەکەون.",
+"Verilerine henüz ulaşılamadı. Bağlantı gelince görünecek."
+],
+"تعذّر تحميل قائمة التمارين.": [
+"Couldn't load the exercise list.",
+"لیستی ڕاهێنانەکان بار نەبوو.",
+"Egzersiz listesi yüklenemedi."
+],
+"تكرار": [
+"Reps",
+"دووبارە",
+"Tekrar"
+],
+"تكرار فقط": [
+"Reps only",
+"تەنها دووبارە",
+"Sadece tekrar"
+],
+"تلغي التمرين بدون حفظ؟": [
+"Discard the workout without saving?",
+"ڕاهێنانەکە بەبێ پاشەکەوت هەڵدەوەشێنیتەوە؟",
+"Antrenman kaydetmeden iptal edilsin mi?"
+],
+"تلقائي": [
+"Auto",
+"خۆکار",
+"Otomatik"
+],
+"تمارين": [
+"Workouts",
+"ڕاهێنانەکان",
+"Antrenman"
+],
+"تمارين اليوم": [
+"Today's workouts",
+"ڕاهێنانەکانی ئەمڕۆ",
+"Bugünkü antrenmanlar"
+],
+"تمارين هذا اليوم": [
+"Workouts on this day",
+"ڕاهێنانەکانی ئەم ڕۆژە",
+"Bu günün antrenmanları"
+],
+"تمام": [
+"Done",
+"باشە",
+"Tamam"
+],
+"تمرين": [
+"Exercise",
+"ڕاهێنان",
+"Egzersiz"
+],
+"تمرين حر": [
+"Free workout",
+"ڕاهێنانی ئازاد",
+"Serbest antrenman"
+],
+"تمرين خاص بيك": [
+"Your own exercise",
+"ڕاهێنانی تایبەت بە خۆت",
+"Kendi egzersizin"
+],
+"ثواني": [
+"Seconds",
+"چرکە",
+"Saniye"
+],
+"جاري تحميل التمارين…": [
+"Loading exercises…",
+"ڕاهێنانەکان بار دەبن…",
+"Egzersizler yükleniyor…"
+],
+"جارٍ المزامنة…": [
+"Syncing…",
+"هاوکاتکردن…",
+"Eşitleniyor…"
+],
+"جسم كامل للمبتدئين": [
+"Full body for beginners",
+"هەموو لەش بۆ سەرەتاییەکان",
+"Yeni başlayanlar için tüm vücut"
+],
+"جهاز": [
+"Machine",
+"ئامێر",
+"Makine"
+],
+"جولات": [
+"Sets",
+"سێت",
+"Set"
+],
+"جولة": [
+"set",
+"سێت",
+"set"
+],
+"حاول مرة ثانية": [
+"Try again",
+"دووبارە هەوڵ بدەرەوە",
+"Tekrar dene"
+],
+"حبل مطاطي": [
+"Bands",
+"بەندی لاستیکی",
+"Bant"
+],
+"حذف": [
+"Delete",
+"سڕینەوە",
+"Sil"
+],
+"حفظ": [
+"Save",
+"پاشەکەوت",
+"Kaydet"
+],
+"حفظ الأهداف": [
+"Save goals",
+"پاشەکەوتکردنی ئامانجەکان",
+"Hedefleri kaydet"
+],
+"خطوات {0}": [
+"Steps on {0}",
+"هەنگاوەکانی {0}",
+"{0} adımları"
+],
+"خطوات باليوم": [
+"Steps per day",
+"هەنگاو لە ڕۆژێکدا",
+"Günlük adım"
+],
+"خلصت الجولة": [
+"Set done",
+"سێتەکە تەواو بوو",
+"Set bitti"
+],
+"خلصت الراحة. يلا الجولة الجاية!": [
+"Rest is over. Next set!",
+"پشوو تەواو بوو. سێتی داهاتوو!",
+"Dinlenme bitti. Sıradaki set!"
+],
+"داكن": [
+"Dark",
+"تاریک",
+"Koyu"
+],
+"دفع (Push)": [
+"Push",
+"پاڵنان (Push)",
+"İtiş (Push)"
+],
+"دقائق": [
+"Minutes",
+"خولەک",
+"Dakika"
+],
+"دقائق التمرين": [
+"Workout minutes",
+"خولەکەکانی ڕاهێنان",
+"Antrenman dakikası"
+],
+"دقائق تمرين باليوم": [
+"Workout minutes per day",
+"خولەکی ڕاهێنان لە ڕۆژێکدا",
+"Günlük antrenman dakikası"
+],
+"دقيقة": [
+"min",
+"خولەک",
+"dk"
+],
+"دمبل": [
+"Dumbbell",
+"دەمبڵ",
+"Dambıl"
+],
+"راح أضيف {0} روتين و{1} تمرين من النسخة، وأبدّل الإعدادات. أكمل؟": [
+"This adds {0} routines and {1} workouts from the backup and replaces your settings. Continue?",
+"{0} پرۆگرام و {1} ڕاهێنان لە باکئەپەکەوە زیاد دەکرێن و ڕێکخستنەکان دەگۆڕدرێن. بەردەوام دەبیت؟",
+"Yedekten {0} rutin ve {1} antrenman eklenecek, ayarlar değişecek. Devam edilsin mi?"
+],
+"راحة": [
+"Rest",
+"پشوو",
+"Dinlenme"
+],
+"رجعت بياناتك": [
+"Your data is restored",
+"داتاکانت گەڕێنرانەوە",
+"Verilerin geri yüklendi"
+],
+"رفعات أولمبية": [
+"Olympic lifts",
+"هەڵگرتنی ئۆڵۆمپی",
+"Olimpik kaldırış"
+],
+"رقبة": [
+"Neck",
+"مل",
+"Boyun"
+],
+"روتين جديد": [
+"New routine",
+"پرۆگرامی نوێ",
+"Yeni rutin"
+],
+"روتيناتك": [
+"Your routines",
+"پرۆگرامەکانت",
+"Rutinlerin"
+],
+"ساعد": [
+"Forearms",
+"باسک",
+"Ön kol"
+],
+"سترونغمان": [
+"Strongman",
+"سترۆنگمان",
+"Strongman"
+],
+"سجلك": [
+"Your history",
+"تۆمارەکەت",
+"Geçmişin"
+],
+"سحب (Pull)": [
+"Pull",
+"ڕاکێشان (Pull)",
+"Çekiş (Pull)"
+],
+"سفلي (Lower)": [
+"Lower body",
+"خوارەوە (Lower)",
+"Alt vücut (Lower)"
+],
+"سمانة": [
+"Calves",
+"پوز",
+"Baldır"
+],
+"شيل": [
+"Remove",
+"لابردن",
+"Çıkar"
+],
+"شيل التمرين": [
+"Remove exercise",
+"ڕاهێنانەکە لاببە",
+"Egzersizi çıkar"
+],
+"شيل من المفضلة": [
+"Remove from favourites",
+"لە دڵخوازەکان لاببە",
+"Favorilerden çıkar"
+],
+"صدر": [
+"Chest",
+"سنگ",
+"Göğüs"
+],
+"صور وشرح التمارين من free-exercise-db (ملكية عامة).": [
+"Exercise pictures and instructions from free-exercise-db (public domain).",
+"وێنە و ڕوونکردنەوەی ڕاهێنانەکان لە free-exercise-db (موڵکی گشتی).",
+"Egzersiz görselleri ve açıklamaları free-exercise-db'den (kamu malı)."
+],
+"طريقة الأداء": [
+"How to do it",
+"چۆنیەتی ئەنجامدان",
+"Nasıl yapılır"
+],
+"طريقة التسجيل": [
+"How to log it",
+"شێوازی تۆمارکردن",
+"Kayıt şekli"
+],
+"طن": [
+"t",
+"تەن",
+"ton"
+],
+"ظهر": [
+"Back",
+"پشت",
+"Sırt"
+],
+"ظهر عريض": [
+"Lats",
+"پشتی پان",
+"Kanat (lat)"
+],
+"عدد الجولات": [
+"Number of sets",
+"ژمارەی سێتەکان",
+"Set sayısı"
+],
+"عرض المزيد": [
+"Show more",
+"زیاتر پیشان بدە",
+"Daha fazla göster"
+],
+"عضلات مساعدة": [
+"Helper muscles",
+"ماسولکە یارمەتیدەرەکان",
+"Yardımcı kaslar"
+],
+"عضلاتك هذا الأسبوع": [
+"Your muscles this week",
+"ماسولکەکانت ئەم هەفتەیە",
+"Bu hafta kasların"
+],
+"علوي (Upper)": [
+"Upper body",
+"سەرەوە (Upper)",
+"Üst vücut (Upper)"
+],
+"عندك تمرين شغّال. كمّله أو أنهيه أول.": [
+"You have a workout running. Continue or finish it first.",
+"ڕاهێنانێکت لە کاردایە. سەرەتا تەواوی بکە.",
+"Devam eden bir antrenmanın var. Önce onu bitir."
+],
+"غير متصل": [
+"Offline",
+"پەیوەندی نییە",
+"Çevrimdışı"
+],
+"فاتح": [
+"Light",
+"ڕووناک",
+"Açık"
+],
+"فخذ أمامي": [
+"Quads",
+"پێشەوەی ڕان",
+"Ön bacak"
+],
+"فخذ خلفي": [
+"Hamstrings",
+"پشتەوەی ڕان",
+"Arka bacak"
+],
+"فوم رولر": [
+"Foam roller",
+"فۆم ڕۆڵەر",
+"Köpük rulo"
+],
+"فيديو بيوتيوب": [
+"Video on YouTube",
+"ڤیدیۆ لە یوتیوب",
+"YouTube'da video"
+],
+"قدّمه": [
+"Move up",
+"بیبە سەرەوە",
+"Yukarı al"
+],
+"قريباً بهذي النسخة.": [
+"Coming soon in this version.",
+"بەم زووانە لەم وەشانەدا.",
+"Bu sürümde yakında."
+],
+"قوالب جاهزة": [
+"Ready templates",
+"قاڵبی ئامادە",
+"Hazır şablonlar"
+],
+"قوة": [
+"Strength",
+"هێز",
+"Kuvvet"
+],
+"كارديو": [
+"Cardio",
+"کاردیۆ",
+"Kardiyo"
+],
+"كان {0} كغم": [
+"was {0} kg",
+"پێشتر {0} کگم",
+"önceki {0} kg"
+],
+"كرة تمارين": [
+"Exercise ball",
+"تۆپی ڕاهێنان",
+"Pilates topu"
+],
+"كرة طبية": [
+"Medicine ball",
+"تۆپی پزیشکی",
+"Sağlık topu"
+],
+"كرر هذا التمرين": [
+"Repeat this workout",
+"ئەم ڕاهێنانە دووبارە بکەرەوە",
+"Bu antrenmanı tekrarla"
+],
+"كغم": [
+"kg",
+"کگم",
+"kg"
+],
+"كغم × تكرار": [
+"kg × reps",
+"کگم × دووبارە",
+"kg × tekrar"
+],
+"كل الأدوات": [
+"All equipment",
+"هەموو ئامێرەکان",
+"Tüm ekipman"
+],
+"كل الأنواع": [
+"All types",
+"هەموو جۆرەکان",
+"Tüm türler"
+],
+"كل العضلات": [
+"All muscles",
+"هەموو ماسولکەکان",
+"Tüm kaslar"
+],
+"كم": [
+"km",
+"کم",
+"km"
+],
+"كمّل التمرين": [
+"Continue workout",
+"ڕاهێنان بەردەوام بکە",
+"Antrenmana devam"
+],
+"كمّل: {0}": [
+"Continue: {0}",
+"بەردەوام بە: {0}",
+"Devam: {0}"
+],
+"كيبل": [
+"Cable",
+"کەیبڵ",
+"Kablo"
+],
+"كيتلبيل": [
+"Kettlebell",
+"کێتڵبێڵ",
+"Kettlebell"
+],
+"لجوه": [
+"Move down",
+"بیبە خوارەوە",
+"Aşağı al"
+],
+"لروتين": [
+"To a routine",
+"بۆ پرۆگرام",
+"Rutine"
+],
+"لفوق": [
+"Move up",
+"بیبە سەرەوە",
+"Yukarı al"
+],
+"للتمرين الحالي": [
+"To current workout",
+"بۆ ڕاهێنانی ئێستا",
+"Mevcut antrenmana"
+],
+"للمفضلة": [
+"Favourite",
+"بۆ دڵخوازەکان",
+"Favorile"
+],
+"مؤخرة": [
+"Glutes",
+"سمت",
+"Kalça"
+],
+"مؤخرة وورك": [
+"Glutes and hips",
+"سمت و ڕان",
+"Kalça ve basen"
+],
+"ما أضفت تمارين بعد.": [
+"No exercises added yet.",
+"هێشتا ڕاهێنانت زیاد نەکردووە.",
+"Henüz egzersiz eklemedin."
+],
+"ما تمرنت اليوم بعد. ابدأ تمرين حر أو اختر روتين.": [
+"No workout yet today. Start a free workout or pick a routine.",
+"ئەمڕۆ هێشتا ڕاهێنانت نەکردووە. ڕاهێنانی ئازاد دەست پێ بکە یان پرۆگرامێک هەڵبژێرە.",
+"Bugün henüz antrenman yok. Serbest antrenman başlat ya da rutin seç."
+],
+"ما سجلت ولا جولة. تلغي التمرين؟": [
+"You haven't logged any set. Discard the workout?",
+"هیچ سێتێکت تۆمار نەکردووە. ڕاهێنانەکە هەڵدەوەشێنیتەوە؟",
+"Hiç set kaydetmedin. Antrenman iptal edilsin mi?"
+],
+"ما عندك روتين بعد. اختر واحد من القوالب الجاهزة أو سوّي روتينك.": [
+"No routines yet. Pick a ready template or build your own.",
+"هێشتا پرۆگرامت نییە. قاڵبێکی ئامادە هەڵبژێرە یان هی خۆت دروست بکە.",
+"Henüz rutinin yok. Hazır şablon seç ya da kendin oluştur."
+],
+"ما عندي صورة لهذا التمرين": [
+"No picture for this exercise",
+"وێنەم بۆ ئەم ڕاهێنانە نییە",
+"Bu egzersiz için görsel yok"
+],
+"ما كدرت أنسخ تلقائياً. النص موجود بالمربع، انسخه بيدك.": [
+"Couldn't copy automatically. The text is in the box; copy it by hand.",
+"نەتوانرا خۆکارانە کۆپی بکرێت. دەقەکە لە سندوقەکەدایە، بە دەست کۆپی بکە.",
+"Otomatik kopyalanamadı. Metin kutuda, elle kopyala."
+],
+"ما كو تمارين مسجلة بعد.": [
+"No workouts logged yet.",
+"هێشتا هیچ ڕاهێنانێک تۆمار نەکراوە.",
+"Henüz kayıtlı antrenman yok."
+],
+"ما كو تمرين مسجل بهذا اليوم.": [
+"No workout logged on this day.",
+"لەم ڕۆژەدا هیچ ڕاهێنانێک تۆمار نەکراوە.",
+"Bu gün kayıtlı antrenman yok."
+],
+"ما لكيت تمرين بهذا البحث.": [
+"No exercise matches this search.",
+"هیچ ڕاهێنانێک بەم گەڕانە نەدۆزرایەوە.",
+"Bu aramayla egzersiz bulunamadı."
+],
+"مبتدئ": [
+"Beginner",
+"سەرەتایی",
+"Başlangıç"
+],
+"متقدم": [
+"Advanced",
+"پێشکەوتوو",
+"İleri"
+],
+"متوسط": [
+"Intermediate",
+"مامناوەند",
+"Orta"
+],
+"مثلاً: صدر وترايسبس": [
+"e.g. Chest and triceps",
+"بۆ نموونە: سنگ و ترایسێپس",
+"ör. Göğüs ve triseps"
+],
+"محسوبة كأقصى رفعة تقديرية (1RM).": [
+"Counted as estimated one-rep max (1RM).",
+"وەک زۆرترین هەڵگرتنی خەمڵێنراو (1RM) هەژمار کراوە.",
+"Tahmini tek tekrar maksimum (1RM) olarak hesaplandı."
+],
+"محفوظ على هذا الجهاز": [
+"Saved on this device",
+"لەسەر ئەم ئامێرە پاشەکەوت کراوە",
+"Bu cihazda kayıtlı"
+],
+"محفوظ على هذا الجهاز فقط": [
+"Saved on this device only",
+"تەنها لەسەر ئەم ئامێرە پاشەکەوت کراوە",
+"Yalnızca bu cihazda kayıtlı"
+],
+"محفوظ في حسابك": [
+"Saved in your account",
+"لە هەژمارەکەت پاشەکەوت کراوە",
+"Hesabında kayıtlı"
+],
+"مشي": [
+"Walking",
+"ڕۆیشتن",
+"Yürüyüş"
+],
+"معدل المدة": [
+"Average length",
+"تێکڕای ماوە",
+"Ortalama süre"
+],
+"منتصف الظهر": [
+"Middle back",
+"ناوەڕاستی پشت",
+"Sırt ortası"
+],
+"هذا الشهر": [
+"This month",
+"ئەم مانگە",
+"Bu ay"
+],
+"هذا مو ملف نسخة احتياطية صحيح": [
+"This isn't a valid backup",
+"ئەمە باکئەپێکی دروست نییە",
+"Bu geçerli bir yedek değil"
+],
+"وزن × تكرار": [
+"Weight × reps",
+"کێش × دووبارە",
+"Ağırlık × tekrar"
+],
+"وزن الجسم": [
+"Body weight",
+"کێشی لەش",
+"Vücut ağırlığı"
+],
+"وزنك اليوم (كغم)": [
+"Your weight today (kg)",
+"کێشت ئەمڕۆ (کگم)",
+"Bugünkü kilon (kg)"
+],
+"وقت": [
+"Time",
+"کات",
+"Süre"
+],
+"احفظ أو شارك الملف": [
+"Save or share the file",
+"فایلەکە پاشەکەوت بکە یان بەشی بکە",
+"Dosyayı kaydet ya da paylaş"
+],
+"بعده ما انحفظ.": [
+"Not saved yet.",
+"هێشتا پاشەکەوت نەکراوە.",
+"Henüz kaydedilmedi."
+],
+"ماكو إنترنت، راح أحاول بعدين.": [
+"No internet, I'll try later.",
+"ئینتەرنێت نییە، دواتر هەوڵ دەدەمەوە.",
+"İnternet yok, sonra denerim."
+],
+"إي، بدّلها": [
+"Yes, replace it",
+"بەڵێ، بیگۆڕە",
+"Evet, değiştir"
+],
+"الحفظ بحساب Google": [
+"Save to Google account",
+"پاشەکەوت لە هەژماری Google",
+"Google hesabına kaydet"
+],
+"توقف الحفظ بحساب Google؟ النسخة الي بحسابك تبقى مثل ما هي.": [
+"Stop saving to your Google account? The copy in your account stays as it is.",
+"پاشەکەوتکردن لە هەژماری Google ڕادەگریت؟ کۆپییەکەی هەژمارەکەت وەک خۆی دەمێنێتەوە.",
+"Google hesabına kaydetme durdurulsun mu? Hesabındaki kopya olduğu gibi kalır."
+],
+"تحدّث التطبيق": [
+"App updated",
+"ئەپەکە نوێ کرایەوە",
+"Uygulama güncellendi"
+],
+"حدّث هسه": [
+"Update now",
+"ئێستا نوێی بکەرەوە",
+"Şimdi güncelle"
+],
+"مربوط بحساب Google.": [
+"Linked to a Google account.",
+"بە هەژماری Google بەستراوە.",
+"Bir Google hesabına bağlı."
+],
+"انحفظت بياناتك بحساب Google": [
+"Your data is saved in your Google account",
+"داتاکانت لە هەژماری Google پاشەکەوت کران",
+"Verilerin Google hesabına kaydedildi"
+],
+"سجّل دخول من جديد": [
+"Sign in again",
+"دووبارە بچۆ ژوورەوە",
+"Yeniden giriş yap"
+],
+"نزّل التحديث": [
+"Download update",
+"نوێکارییەکە دابگرە",
+"Güncellemeyi indir"
+],
+"يتوفر إصدار جديد من التطبيق يحتاج تثبيت.{0} راح ينزل ملف التثبيت، افتحه بعد ما يكمل. بياناتك تبقى.": [
+"A new version of the app needs installing.{0} The install file will download; open it when it finishes. Your data stays.",
+"وەشانێکی نوێی ئەپەکە پێویستی بە دامەزراندنە.{0} فایلی دامەزراندن دادەبەزێت، دوای تەواوبوون بیکەرەوە. داتاکانت دەمێننەوە.",
+"Uygulamanın kurulması gereken yeni bir sürümü var.{0} Kurulum dosyası inecek, bitince aç. Verilerin kalır."
+],
+"راح يتحدث التطبيق بعد ما تخلص التمرين": [
+"The app will update after you finish the workout",
+"دوای تەواوکردنی ڕاهێنانەکە ئەپەکە نوێ دەبێتەوە",
+"Uygulama antrenmanı bitirince güncellenecek"
+],
+"ما كدرت أتأكد من التحديثات. تأكد من الإنترنت.": [
+"Couldn't check for updates. Check your internet.",
+"نەتوانرا نوێکاری بپشکنرێت. ئینتەرنێتەکەت بپشکنە.",
+"Güncellemeler kontrol edilemedi. İnternetini kontrol et."
+],
+"ما كدرت أدخل لحساب Google. سجّل دخول من جديد من الإعدادات.": [
+"Couldn't access your Google account. Sign in again from Settings.",
+"نەتوانرا بچمە ناو هەژماری Google. لە ڕێکخستنەکانەوە دووبارە بچۆ ژوورەوە.",
+"Google hesabına erişilemedi. Ayarlardan yeniden giriş yap."
+],
+"ما كمل تسجيل الدخول. إذا ما طلعت نافذة اختيار الحساب، أو طلعت رسالة خطأ من Google، فإعداد Google Cloud بعده ما كامل.": [
+"Sign-in didn't finish. If no account picker appeared, or Google showed an error, the Google Cloud setup isn't finished yet.",
+"چوونەژوورەوە تەواو نەبوو. ئەگەر پەنجەرەی هەڵبژاردنی هەژمار دەرنەکەوت، یان Google هەڵەیەکی پیشان دا، ڕێکخستنی Google Cloud هێشتا تەواو نەبووە.",
+"Giriş tamamlanmadı. Hesap seçici çıkmadıysa ya da Google hata gösterdiyse, Google Cloud kurulumu henüz bitmemiş."
+],
+"رجوع للنسخة المنصّبة": [
+"Back to installed version",
+"گەڕانەوە بۆ وەشانی دامەزراو",
+"Kurulu sürüme dön"
+],
+"ما كدرت أحفظ بحساب Google هسه، راح أحاول مع التغيير الجاي.": [
+"Couldn't save to Google right now; I'll try with the next change.",
+"ئێستا نەتوانرا لە Google پاشەکەوت بکرێت؛ لەگەڵ گۆڕانی داهاتوو هەوڵ دەدەمەوە.",
+"Şu an Google'a kaydedilemedi; bir sonraki değişiklikte denerim."
+],
+"ما رجعت النسخة الي بحسابك. تريد تبدلها ببيانات هذا الموبايل؟": [
+"You didn't restore the copy in your account. Replace it with this phone's data?",
+"کۆپییەکەی هەژمارەکەتت نەگەڕاندەوە. بە داتای ئەم مۆبایلە دەیگۆڕیت؟",
+"Hesabındaki kopyayı geri yüklemedin. Bu telefonun verileriyle değiştirilsin mi?"
+],
+"مربوط بحساب {0}. بياناتك تنحفظ بي بعد كل تغيير.": [
+"Linked to {0}. Your data is saved there after every change.",
+"بە {0} بەستراوە. داتاکانت دوای هەر گۆڕانێک لەوێ پاشەکەوت دەکرێن.",
+"{0} hesabına bağlı. Verilerin her değişiklikten sonra oraya kaydedilir."
+],
+"احفظ هسه": [
+"Save now",
+"ئێستا پاشەکەوت بکە",
+"Şimdi kaydet"
+],
+"Google رفض الطلب. سجّل دخول من جديد من الإعدادات.": [
+"Google refused the request. Sign in again from Settings.",
+"Google داواکارییەکەی ڕەتکردەوە. لە ڕێکخستنەکانەوە دووبارە بچۆ ژوورەوە.",
+"Google isteği reddetti. Ayarlardan yeniden giriş yap."
+],
+"جاري تنزيل التحديث…": [
+"Downloading update…",
+"نوێکاری دادەبەزێت…",
+"Güncelleme indiriliyor…"
+],
+"(رمز {0})": [
+"(code {0})",
+"(کۆد {0})",
+"(kod {0})"
+],
+"احفظ ملف النسخة": [
+"Save backup file",
+"فایلی باکئەپ پاشەکەوت بکە",
+"Yedek dosyasını kaydet"
+],
+"آخر حفظ: {0} {1}.": [
+"Last saved: {0} {1}.",
+"دوایین پاشەکەوت: {0} {1}.",
+"Son kayıt: {0} {1}."
+],
+"لا، لا تربط الحساب": [
+"No, don't link the account",
+"نەخێر، هەژمارەکە مەبەستەوە",
+"Hayır, hesabı bağlama"
+],
+"خدمة Google Drive API مو مفعّلة بمشروعك على Google Cloud. فعّلها وحاول مرة ثانية.": [
+"The Google Drive API isn't enabled in your Google Cloud project. Enable it and try again.",
+"Google Drive API لە پڕۆژەکەت لە Google Cloud چالاک نەکراوە. چالاکی بکە و دووبارە هەوڵ بدەرەوە.",
+"Google Cloud projende Google Drive API etkin değil. Etkinleştirip tekrar dene."
+],
+"انربط الحساب. بياناتك تنحفظ بحساب Google بعد كل تغيير.": [
+"Account linked. Your data is saved to Google after every change.",
+"هەژمارەکە بەسترا. داتاکانت دوای هەر گۆڕانێک لە Google پاشەکەوت دەکرێن.",
+"Hesap bağlandı. Verilerin her değişiklikten sonra Google'a kaydedilir."
+],
+"ماكو نسخة محفوظة بحساب Google هذا": [
+"No saved copy in this Google account",
+"هیچ کۆپییەکی پاشەکەوتکراو لەم هەژماری Google ـە نییە",
+"Bu Google hesabında kayıtlı kopya yok"
+],
+"التحديث جاهز": [
+"Update ready",
+"نوێکاری ئامادەیە",
+"Güncelleme hazır"
+],
+"سجّل دخول بحساب Google": [
+"Sign in with Google",
+"بە هەژماری Google بچۆ ژوورەوە",
+"Google ile giriş yap"
+],
+"محفوظ على هذا الجهاز. الحفظ بحساب Google متوقف، شوف الإعدادات.": [
+"Saved on this device. Google saving has a problem; see Settings.",
+"لەسەر ئەم ئامێرە پاشەکەوت کراوە. پاشەکەوتی Google کێشەی هەیە، سەیری ڕێکخستنەکان بکە.",
+"Bu cihazda kayıtlı. Google kaydında sorun var, Ayarlar'a bak."
+],
+"سجّل دخول بحساب Google مرة وحدة، وبعدها بياناتك تنحفظ بحسابك وحدها بعد كل تغيير. إذا بدّلت موبايلك، نصّب التطبيق وسجّل بنفس الحساب وترجع بياناتك.": [
+"Sign in with Google once, and your data is saved to your account after every change. On a new phone, install the app and sign in with the same account to get your data back.",
+"یەک جار بە هەژماری Google بچۆ ژوورەوە، دواتر داتاکانت دوای هەر گۆڕانێک خۆکارانە لە هەژمارەکەت پاشەکەوت دەکرێن. ئەگەر مۆبایلەکەت گۆڕی، ئەپەکە دابمەزرێنە و بە هەمان هەژمار بچۆ ژوورەوە.",
+"Google ile bir kez giriş yap, verilerin her değişiklikten sonra hesabına kaydedilir. Yeni telefonda uygulamayı kurup aynı hesapla giriş yaparak verilerini geri al."
+],
+"محفوظ على هذا الجهاز وبحساب Google": [
+"Saved on this device and in your Google account",
+"لەسەر ئەم ئامێرە و لە هەژماری Google پاشەکەوت کراوە",
+"Bu cihazda ve Google hesabında kayıtlı"
+],
+"عندك نسخة بحساب Google؟": [
+"Have a copy in your Google account?",
+"کۆپییەکت لە هەژماری Google هەیە؟",
+"Google hesabında kopyan var mı?"
+],
+"سجّل دخول وترجع تمارينك وروتيناتك.": [
+"Sign in to bring back your workouts and routines.",
+"بچۆ ژوورەوە بۆ گەڕاندنەوەی ڕاهێنان و پرۆگرامەکانت.",
+"Antrenman ve rutinlerini geri almak için giriş yap."
+],
+"أوقف الحفظ": [
+"Stop saving",
+"پاشەکەوت ڕابگرە",
+"Kaydetmeyi durdur"
+],
+"بعدين": [
+"Later",
+"دواتر",
+"Sonra"
+],
+"رجوع": [
+"Go back",
+"گەڕانەوە",
+"Geri dön"
+],
+"هذا الموبايل ما بيه خدمات Google Play، فما يكدر يربط حساب Google.": [
+"This phone has no Google Play services, so it can't link a Google account.",
+"ئەم مۆبایلە خزمەتگوزارییەکانی Google Play ی نییە، بۆیە ناتوانێت هەژماری Google ببەستێتەوە.",
+"Bu telefonda Google Play hizmetleri yok, Google hesabı bağlanamaz."
+],
+"خلصت الراحة": [
+"Rest is over",
+"پشوو تەواو بوو",
+"Dinlenme bitti"
+],
+"ما كدرت أحفظ الملف": [
+"Couldn't save the file",
+"نەتوانرا فایلەکە پاشەکەوت بکرێت",
+"Dosya kaydedilemedi"
+],
+"حساب Google بعده ما مهيأ لهذا التطبيق. كمّل خطوات الإعداد بـ Google Cloud وحاول مرة ثانية.": [
+"Google sign-in isn't set up for this app yet. Finish the Google Cloud setup steps and try again.",
+"هەژماری Google هێشتا بۆ ئەم ئەپە ئامادە نەکراوە. هەنگاوەکانی ڕێکخستنی Google Cloud تەواو بکە و دووبارە هەوڵ بدەرەوە.",
+"Google girişi bu uygulama için henüz ayarlanmadı. Google Cloud kurulumunu bitirip tekrar dene."
+],
+"استعادة من Google": [
+"Restore from Google",
+"گەڕاندنەوە لە Google",
+"Google'dan geri yükle"
+],
+"عندك آخر إصدار": [
+"You have the latest version",
+"دوایین وەشانت هەیە",
+"En son sürüm sende"
+],
+"انتهى إذن حساب Google. سجّل دخول من جديد من الإعدادات.": [
+"Google permission expired. Sign in again from Settings.",
+"مۆڵەتی هەژماری Google بەسەرچوو. لە ڕێکخستنەکانەوە دووبارە بچۆ ژوورەوە.",
+"Google izni sona erdi. Ayarlardan yeniden giriş yap."
+],
+"مربوط بحساب {0}.": [
+"Linked to {0}.",
+"بە {0} بەستراوە.",
+"{0} hesabına bağlı."
+],
+"دوّر على تحديث": [
+"Check for update",
+"بگەڕێ بۆ نوێکاری",
+"Güncelleme ara"
+],
+"ترجع للنسخة الي نصبتها أول مرة؟ بياناتك ما تتأثر، والتحديثات الجديدة تنزل مرة ثانية من تطلع.": [
+"Go back to the version you first installed? Your data isn't affected, and new updates download again when they come out.",
+"دەگەڕێیتەوە بۆ ئەو وەشانەی یەکەم جار دامەزراندت؟ داتاکانت کاریگەر نابن، و نوێکارییە نوێکان دووبارە دادەبەزن.",
+"İlk kurduğun sürüme dönülsün mü? Verilerin etkilenmez, yeni güncellemeler çıkınca yine iner."
+],
+"بياناتك محفوظة على هذا الجهاز وبحساب Google. تكدر تاخذ ملف نسخة احتياطية هم.": [
+"Your data is saved on this device and in your Google account. You can also take a backup file.",
+"داتاکانت لەسەر ئەم ئامێرە و لە هەژماری Google پاشەکەوت کراون. دەتوانیت فایلی باکئەپیش وەربگریت.",
+"Verilerin bu cihazda ve Google hesabında kayıtlı. Ayrıca yedek dosyası da alabilirsin."
+],
+"نزّلت تحديث جديد للتطبيق": [
+"Downloaded a new app update",
+"نوێکارییەکی نوێی ئەپەکە دابەزی",
+"Yeni bir uygulama güncellemesi indirildi"
+],
+"توقف الحفظ بحساب Google": [
+"Stopped saving to Google",
+"پاشەکەوت لە Google ڕاگیرا",
+"Google'a kaydetme durduruldu"
+],
+"يلا الجولة الجاية: {0}": [
+"Next set: {0}",
+"سێتی داهاتوو: {0}",
+"Sıradaki set: {0}"
+],
+"أوقف": [
+"Stop",
+"ڕایگرە",
+"Durdur"
+]
+}

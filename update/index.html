@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Tamarini</title>
+<meta name="claude:search" content="Tamarini (تماريني) is a personal gym and walking tracker in Arabic, English, Kurdish and Turkish. It holds a library of about 870 exercises with moving pictures, lets you build routines, log sets with a rest timer, and shows weekly rings, step bars, muscle volume and personal records. It looks like a phone workout log with a dark activity card on a warm light background.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="fonts.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f1ec,#111316);--card:light-dark(#fff,#1b1e23);--ink:light-dark(#15171b,#f1efe9);--mut:light-dark(#5f636a,#a3a9b1);--line:light-dark(#e3e0d8,#2c3037);--soft:light-dark(#efece6,#24282e);--acc:#ff5a36;--accI:#fff;--acc2:light-dark(#08858b,#33c7cc);--acc3:light-dark(#5b4ce8,#968cff);--hero:light-dark(#17191e,#20242a);--ok:light-dark(#16884a,#40d07e);--dng:light-dark(#c62828,#ff6b6b);--r:18px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Readex Pro',system-ui,'Segoe UI',Tahoma,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+html.xl *{unicode-bidi:plaintext}
+html.xl input[type=search]{direction:ltr}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+input,select,textarea{font-size:16px;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:44px;width:100%}
+h1,h2,h3{margin:0;line-height:1.1;font-weight:700}
+h2{font-size:20px}h3{font-size:17px}
+small,.mut{color:var(--mut)}
+[hidden]{display:none!important}
+svg{display:block}
+.app{max-width:760px;margin:0 auto;padding:0 max(16px,var(--safe-area-inset-left,env(safe-area-inset-left))) calc(96px + var(--safe-area-inset-bottom,env(safe-area-inset-bottom)))}
+.top{display:flex;align-items:center;gap:12px;padding:calc(14px + var(--safe-area-inset-top,env(safe-area-inset-top))) 0 12px}
+.top h1{font-size:30px;flex:1;letter-spacing:-.01em}
+.top h1 span{color:var(--acc)}
+.ib{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--card);border:1px solid var(--line);flex:none}
+.ib svg{width:22px;height:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:14px}
+.ch{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.btn{min-height:44px;padding:10px 18px;border-radius:999px;background:var(--soft);font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line)}
+.btn,.btn:visited{text-decoration:none;color:inherit}
+.btn.pri{background:var(--acc);color:var(--accI);border-color:transparent}
+.btn.dng{color:var(--dng)}
+.btn.sm{min-height:36px;padding:6px 14px;font-size:14px}
+.btn svg{width:18px;height:18px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.grow{flex:1}
+.scroll{overflow-x:auto;scrollbar-width:none}.scroll::-webkit-scrollbar{display:none}
+/* hero */
+.hero{background:var(--hero);color:#f3f1ec;border:0;padding:16px 14px 18px}
+.hero small{color:#b8bcc3}
+.wk{display:flex;align-items:center;gap:4px}
+.wk .days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;flex:1}
+.wk .ib{background:#ffffff14;border:0;width:36px;height:36px;color:#f3f1ec}
+.dy{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0 8px;border-radius:14px;font-size:13px;color:#c9ccd2;min-height:64px}
+.dy b{font-size:17px;color:#f3f1ec;font-weight:600}
+.dy i{width:6px;height:6px;border-radius:50%;background:transparent}
+.dy.has i{background:var(--acc)}
+.dy.now b{color:var(--acc)}
+.dy.sel{background:#f3f1ec;color:#17191e}.dy.sel b{color:#17191e}
+.rings{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:14px;align-items:center;margin-top:16px}
+.rings svg{width:100%;max-width:210px;margin:auto}
+.lg{display:grid;gap:12px}
+.lg div{display:grid;gap:0}
+.lg span{font-size:14px;font-weight:600}
+.lg b{font-size:24px;font-weight:600;line-height:1.15;color:#f3f1ec}
+.lg b small{font-size:13px;font-weight:400;margin-inline-start:4px}
+.qs{display:flex;gap:8px;margin-top:16px}
+.qs .btn{flex:none;background:#ffffff14;border:0;color:#f3f1ec}
+.qs .btn.pri{background:var(--acc)}
+/* bars */
+.bars{display:flex;align-items:flex-end;gap:4px;height:140px;padding-top:8px;border-bottom:1px solid var(--line)}
+.bars div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:4px}
+.bars i{display:block;width:100%;max-width:22px;border-radius:6px 6px 2px 2px;background:var(--acc2);min-height:2px}
+.bars i.lo{opacity:.45}
+.bars u{text-decoration:none;font-size:11px;color:var(--mut);height:14px}
+.bx{display:flex;gap:4px}.bx span{flex:1;text-align:center;font-size:11px;color:var(--mut)}
+.mb{display:grid;gap:8px}
+.mr{display:grid;grid-template-columns:7.5em minmax(0,1fr) 2.2em;gap:10px;align-items:center;font-size:14px}
+.mr .tr{height:10px;border-radius:6px;background:var(--soft);overflow:hidden}
+.mr .tr i{display:block;height:100%;background:var(--acc);border-radius:6px}
+.mr b{text-align:end;font-weight:600}
+.mr.z{color:var(--mut)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.fig{background:var(--soft);border-radius:14px;padding:12px}
+.fig b{display:block;font-size:26px;font-weight:600;line-height:1.1}
+.fig b small{font-size:13px;font-weight:400}
+.fig span{font-size:13px;color:var(--mut)}
+/* lists */
+.ses{display:flex;gap:12px;align-items:center;width:100%;text-align:start;padding:12px 0;border-top:1px solid var(--line)}
+.ses:first-of-type{border-top:0}
+.ses .dt{width:48px;height:48px;border-radius:14px;background:var(--soft);display:grid;place-items:center;font-size:13px;line-height:1.1;text-align:center;flex:none}
+.ses .dt b{font-size:18px;display:block}
+.ses .t{flex:1;display:grid}
+.ses .t b{font-weight:600}
+.ses .t small{font-size:13px}
+.empty{text-align:center;padding:18px 8px;color:var(--mut)}
+/* library */
+.flt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.flt select{font-size:14px;padding:8px}
+.exl{display:grid;gap:8px}
+.exr{display:flex;gap:12px;align-items:center;width:100%;text-align:start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px}
+.th{background-color:#fff;background-repeat:no-repeat;background-size:800% 800%}
+.exr .th{width:84px;height:56px;border-radius:10px;flex:none;display:grid;place-items:center;font-weight:700;color:#8a8f96;font-size:18px}
+.exr .tx{flex:1;display:grid}
+.exr .tx b{font-weight:600;font-size:15px;line-height:1.3}
+.exr .tx small{font-size:13px}
+.exr .st{width:24px;height:24px;color:var(--mut);flex:none}
+.exr .st.on{color:#f5a524}
+.exr.pk .ck{width:26px;height:26px;border-radius:8px;border:2px solid var(--line);flex:none;display:grid;place-items:center}
+.exr.pk.on{border-color:var(--acc)}.exr.pk.on .ck{background:var(--acc);border-color:var(--acc);color:#fff}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font-size:13px;padding:4px 10px;border-radius:999px;background:var(--soft);border:1px solid var(--line)}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.anim{width:100%;aspect-ratio:3/2;border-radius:16px;background-color:#fff;background-repeat:no-repeat;background-size:200% 800%;background-position:0 var(--y);animation:fr 1.8s steps(1) infinite}
+@keyframes fr{0%{background-position:0 var(--y)}50%{background-position:100% var(--y)}}
+.noimg{width:100%;aspect-ratio:3/1.2;border-radius:16px;background:var(--soft);display:grid;place-items:center;color:var(--mut)}
+ol.ins{padding-inline-start:20px;margin:8px 0;font-size:15px;color:var(--ink)}
+ol.ins li{margin-bottom:6px}
+/* routines */
+.rt{display:grid;gap:4px}
+.rt h3{font-size:18px}
+.rt .ex{font-size:14px;color:var(--mut);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tpl{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.tpl .card{margin:0;display:grid;gap:6px;align-content:space-between}
+.rer{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.rer .th{width:56px;height:40px;border-radius:8px;display:block}
+.rer .in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;grid-column:2/4}
+.rer .in label{font-size:12px;color:var(--mut);display:grid;gap:2px}
+.rer .in input,.rer .in select{min-height:38px;padding:6px 8px}
+.rer .ac{display:flex;gap:2px}
+.rer .ac .ib{width:36px;height:36px}
+.rer .ac .ib svg{width:18px;height:18px}
+/* nav */
+.tabs{position:fixed;bottom:0;inset-inline:0;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:var(--safe-area-inset-bottom,env(safe-area-inset-bottom));z-index:20}
+.tabs a{flex:1;max-width:190px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0 10px;color:var(--mut);text-decoration:none;font-size:12px;font-weight:500}
+.tabs a svg{width:24px;height:24px}
+.tabs a.on{color:var(--acc)}
+.fab{position:fixed;bottom:calc(76px + var(--safe-area-inset-bottom,env(safe-area-inset-bottom)));inset-inline-end:max(16px,calc(50vw - 364px));z-index:21;background:var(--acc);color:#fff;border-radius:999px;padding:12px 18px;font-weight:600;display:flex;gap:8px;align-items:center;box-shadow:0 8px 24px #ff5a3655}
+.fab svg{width:20px;height:20px}
+/* workout overlay */
+.wo{position:fixed;inset:0;background:var(--bg);z-index:40;display:flex;flex-direction:column}
+.woh{display:flex;align-items:center;gap:10px;padding:calc(10px + var(--safe-area-inset-top,env(safe-area-inset-top))) max(16px,var(--safe-area-inset-left,env(safe-area-inset-left))) 8px;max-width:760px;margin:0 auto;width:100%}
+.woh .t{flex:1;display:grid}
+.woh .t b{font-size:18px;font-weight:600;line-height:1.2}
+.woh .tm{font-size:28px;font-weight:600;font-variant-numeric:tabular-nums;direction:ltr}
+.wob{flex:1;overflow-y:auto;padding:0 max(16px,var(--safe-area-inset-left,env(safe-area-inset-left))) 16px;max-width:760px;margin:0 auto;width:100%}
+.wcs{display:flex;gap:6px;padding:4px 0 12px}
+.wc{flex:none;max-width:150px;padding:6px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wc.cur{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.wc.dn{border-color:var(--ok);color:var(--ok)}
+.wc.cur.dn{color:var(--bg)}
+.wn{display:flex;align-items:baseline;gap:8px;margin:12px 0 4px}
+.wn button{font-size:21px;font-weight:600;text-align:start;line-height:1.25}
+.sug{font-size:14px;padding:8px 12px;border-radius:12px;background:color-mix(in srgb,var(--acc2) 14%,transparent);color:var(--ink);margin:8px 0}
+.sug.up{background:color-mix(in srgb,var(--acc) 16%,transparent)}
+.sets{display:grid;gap:6px;margin-top:10px}
+.sr{display:grid;grid-template-columns:28px minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr) 48px;gap:6px;align-items:center;padding:4px 6px;border-radius:12px}
+.sr.hd{font-size:12px;color:var(--mut);padding-block:0}
+.sr.c1{grid-template-columns:28px minmax(0,1.1fr) minmax(0,2fr) 48px}
+.sr .n{font-weight:600;text-align:center}
+.sr .pv{font-size:13px;color:var(--mut);text-align:center;direction:ltr}
+.sr input{text-align:center;padding:6px;min-height:44px;direction:ltr}
+.sr .ok{width:44px;height:44px;border-radius:12px;background:var(--soft);border:1px solid var(--line);display:grid;place-items:center}
+.sr .ok svg{width:22px;height:22px}
+.sr.done{background:color-mix(in srgb,var(--ok) 13%,transparent)}
+.sr.done .ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.wof{display:flex;gap:8px;padding:10px max(16px,var(--safe-area-inset-left,env(safe-area-inset-left))) calc(10px + var(--safe-area-inset-bottom,env(safe-area-inset-bottom)));max-width:760px;margin:0 auto;width:100%;border-top:1px solid var(--line)}
+.wof .btn{flex:1}
+.rest{background:var(--hero);color:#f3f1ec;padding:12px max(16px,var(--safe-area-inset-left,env(safe-area-inset-left)))}
+.rest .in{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:10px}
+.rest b{font-size:34px;font-weight:600;font-variant-numeric:tabular-nums;direction:ltr;flex:1}
+.rest .btn{background:#ffffff1a;border:0;color:#f3f1ec}
+.rest .pb{max-width:760px;margin:8px auto 0;height:6px;border-radius:3px;background:#ffffff22;overflow:hidden}
+.rest .pb i{display:block;height:100%;background:var(--acc);width:0}
+/* sheet */
+.ov{position:fixed;inset:0;background:#0008;z-index:60;display:flex;align-items:flex-end;justify-content:center}
+.sh{background:var(--bg);width:100%;max-width:760px;max-height:92%;overflow-y:auto;border-radius:22px 22px 0 0;padding:8px max(16px,var(--safe-area-inset-left,env(safe-area-inset-left))) calc(20px + var(--safe-area-inset-bottom,env(safe-area-inset-bottom)))}
+.shh{position:sticky;top:-8px;background:var(--bg);display:flex;align-items:center;gap:10px;padding:10px 0;z-index:2}
+.shh h2{flex:1}
+.fld{display:grid;gap:4px;margin-bottom:12px}
+.fld>span{font-size:14px;color:var(--mut)}
+.seg{display:flex;background:var(--soft);border-radius:999px;padding:4px;gap:4px}
+.seg button{flex:1;min-height:38px;border-radius:999px;font-size:14px}
+.seg button.on{background:var(--card);box-shadow:0 1px 3px #0002;font-weight:600}
+.ask{position:fixed;inset:0;z-index:80;background:#0008;display:grid;place-items:center;padding:16px}
+.ask>div{background:var(--card);border-radius:20px;padding:20px;max-width:380px;width:100%}
+.ask p{margin:0 0 16px;font-size:17px}
+.ask .row .btn{flex:1}
+.toast{position:fixed;bottom:calc(84px + var(--safe-area-inset-bottom,env(safe-area-inset-bottom)));inset-inline:16px;margin:auto;max-width:520px;z-index:90;background:var(--ink);color:var(--bg);border-radius:14px;padding:12px 16px;display:flex;gap:10px;align-items:center;font-size:15px}
+.toast button{color:var(--acc);font-weight:700}
+.heat{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,minmax(0,1fr));gap:3px}
+.heat i{aspect-ratio:1;border-radius:3px;background:var(--soft)}
+.heat i.l1{background:color-mix(in srgb,var(--acc) 40%,var(--soft))}
+.heat i.l2{background:color-mix(in srgb,var(--acc) 70%,var(--soft))}
+.heat i.l3{background:var(--acc)}
+.heat i.f{opacity:.25}
+.lc{width:100%;height:170px}
+.pr{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line);width:100%;text-align:start}
+.pr:first-of-type{border-top:0}
+.pr .tx{flex:1;display:grid}
+.pr b.v{font-size:18px;font-weight:600;direction:ltr}
+.load{padding:60px 16px;text-align:center;color:var(--mut)}
+.status{font-size:12px;color:var(--mut);text-align:center;margin:8px 0}
+.hc{display:flex;gap:12px;align-items:center}
+.hc svg{width:40px;height:40px;flex:none;color:var(--acc)}
+@media (max-width:430px){.rings{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.lg b{font-size:20px}.mr{grid-template-columns:6.5em minmax(0,1fr) 2em}.flt{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+ <header class="top"><h1>Tamarini<span>.</span></h1><button class="ib" data-a="prefs" aria-label="الإعدادات" data-tl="الإعدادات"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></header>
+ <div class="load" id="loading" data-t>جاري تحميل التمارين…</div>
+ <main>
+  <section id="v-today" hidden></section>
+  <section id="v-library" hidden></section>
+  <section id="v-routines" hidden></section>
+  <section id="v-progress" hidden></section>
+ </main>
+ <p class="status" id="status"></p>
+</div>
+<button class="fab" id="fab" data-a="resume" hidden><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><span id="fabT"></span></button>
+<nav class="tabs" id="tabs">
+ <a href="#today" data-v="today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg><span data-t>اليوم</span></a>
+ <a href="#library" data-v="library"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg><span data-t>التمارين</span></a>
+ <a href="#routines" data-v="routines"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg><span data-t>الروتينات</span></a>
+ <a href="#progress" data-v="progress"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span data-t>التقدم</span></a>
+</nav>
+<div class="wo" id="wo" hidden>
+ <div class="woh"><button class="ib" data-a="wmin" aria-label="تصغير" data-tl="تصغير"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="t"><b id="woName"></b><small id="woSub"></small></div><span class="tm" id="woTime">0:00</span></div>
+ <div class="wob" id="woBody"></div>
+ <div class="rest" id="rest" hidden><div class="in"><span data-t>راحة</span><b id="restT">1:30</b><button class="btn sm" data-a="rm15">−15</button><button class="btn sm" data-a="rp15">+15</button><button class="btn sm" data-a="rskip" data-t>تخطّي</button></div><div class="pb"><i id="restP"></i></div></div>
+ <div class="wof"><button class="btn" data-a="wprev" data-t>السابق</button><button class="btn" data-a="wnext" data-t>التالي</button><button class="btn pri" data-a="wfin" data-t>إنهاء</button></div>
+</div>
+<div class="toast" id="toast" hidden><span id="toastM" class="grow"></span><button id="toastA"></button></div>
+<script>
+{
+const APP_V=1;
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LANGS=[['ar','العربية'],['en','English'],['ckb','کوردی'],['tr','Türkçe']];
+const LANG=(()=>{try{const l=localStorage.getItem('tamarini.lang');if(LANGS.some(x=>x[0]===l))return l}catch{}return'ar'})();
+const I18N=/*I18N*/{"en":{"{0} تمرين":"{0} exercises","{0} تمرين · {1} جولة خلصت":"{0} exercises · {1} sets done","{0} دقيقة · {1} جولة · {2} كغم":"{0} min · {1} sets · {2} kg","{0} مرة":"{0} times","آخر 15 يوم":"Last 15 days","آخر 18 أسبوع":"Last 18 weeks","آخر مرة":"Last time","آخر مرة {0}":"last {0}","آخر مرة كملت كل التكرارات. جرّب {0} كغم اليوم.":"Last time you hit every rep. Try {0} kg today.","آخر مرة: {0}. حاول تزيد تكرار.":"Last time: {0}. Try to add a rep.","أحسنت! خلصت التمرين":"Nice work! Workout done","أخرى":"Other","أرجل (Legs)":"Legs","أرقام قياسية جديدة":"New personal records","أرقامك القياسية":"Your records","أسابيع متتالية حققت الهدف":"Weeks in a row on goal","أسفل الظهر":"Lower back","أضف":"Add","أضف ({0})":"Add ({0})","أضف تمارين":"Add exercises","أضف تمارين لهذا الروتين.":"Add exercises to this routine.","أضف تمرين واحد على الأقل":"Add at least one exercise","أضف لروتين":"Add to routine","أضفه لروتيناتي":"Add to my routines","أقصى رفعة تقديرية (1RM)":"Estimated one-rep max (1RM)","أكتاف":"Shoulders","ألغِ التمرين":"Discard workout","أنهِ واحفظ":"Finish and save","أهدافك":"Your goals","أو الصق النسخة هنا":"Or paste the backup here","أيام التمرين":"Workout days","أيام تمرين بالأسبوع":"Workout days per week","أيام حققت الهدف":"Days on goal","أيام هذا الأسبوع":"Days this week","إطالة":"Stretching","إغلاق":"Close","إلغاء":"Cancel","إنهاء":"Finish","ابحث":"Search","ابحث: bench، squat، صدر…":"Search: bench, squat, chest…","ابدأ":"Start","احذف هذا التمرين":"Delete this exercise","اختر التمارين":"Choose exercises","اختر روتين جاهز":"Pick a ready routine","ارجع":"Go back","استعادة":"Restore","استعادة من النص":"Restore from text","استعادة من ملف":"Restore from file","اسم الروتين":"Routine name","اكتب اسم التمرين":"Type the exercise name","اكتب اسم الروتين":"Type the routine name","اكتب الدقائق":"Enter the minutes","اكتب الوقت بالثواني":"Enter the time in seconds","اكتب رقم صحيح":"Enter a valid number","اكتب عدد التكرارات":"Enter the reps","اكتب وزن صحيح":"Enter a valid weight","الأداة":"Equipment","الأسبوع التالي":"Next week","الأسبوع السابق":"Previous week","الإعدادات":"Settings","الاسم":"Name","التالي":"Next","التغيير خلال 30 يوم: {0} كغم":"Change over 30 days: {0} kg","التقدم":"Progress","التمارين":"Exercises","الجولات":"Sets","الحجم":"Volume","الحجم الأسبوعي":"Weekly volume","الخطوات":"Steps","الخطوات تنقرأ من Health Connect.":"Steps are read from Health Connect.","الراحة الافتراضية (ثانية)":"Default rest (seconds)","الربط يشتغل بنسخة الأندرويد (المرحلة الجاية): يقرأ الخطوات والنبض والنوم من ساعة Fitbit، ويكتب تماريني هناك.":"The link works in the Android version (next phase): it reads steps, heart rate and sleep from your Fitbit, and writes your workouts there.","الروتينات":"Routines","السابق":"Previous","السجل":"History","العضلة":"Muscle","العضلة الأساسية":"Main muscle","اللغة":"Language","المجموع":"Total","المدة":"Duration","المظهر":"Appearance","المعدل اليومي":"Daily average","المفضلة":"Favourites","النسخة الاحتياطية":"Backup","النوع":"Type","الهدف: {0}":"target: {0}","الورك الخارجي":"Outer hip","الورك الداخلي":"Inner thigh","اليوم":"Today","انحفظ الروتين":"Routine saved","انحفظت الأهداف":"Goals saved","انحفظت الخطوات":"Steps saved","انسخ النسخة الاحتياطية":"Copy backup","انسخت. الصقها بملاحظة أو رسالة لنفسك.":"Copied. Paste it in a note or a message to yourself.","انضاف «{0}» لروتيناتك":"Added “{0}” to your routines","انضاف التمرين":"Exercise added","انضاف لـ {0}":"Added to {0}","انضاف للتمرين":"Added to workout","بار":"Barbell","بار EZ":"EZ bar","باقي {0} جولة ما خلصتها. تنهي التمرين؟":"{0} sets are not done. Finish the workout?","بالبيت بدون أدوات":"Home, no equipment","باورلفتنك":"Powerlifting","بايسبس":"Biceps","بدون أدوات":"Bodyweight","بطن":"Abs","بلايومترك":"Plyometrics","بنسخة الأندرويد تنقرأ الخطوات وحدها من Health Connect (ساعة Fitbit). هنا تكتبها بيدك.":"In the Android version steps come in by themselves from Health Connect (your Fitbit). Here you type them in.","بياناتك ما وصلت بعد. انتظر شوية وحاول مرة ثانية.":"Your data hasn't loaded yet. Wait a moment and try again.","بياناتك محفوظة بحسابك بـ Claude. انسخ نسخة احتياطية حتى تنقلها لنسخة الأندرويد.":"Your data is saved in your Claude account. Copy a backup to move it to the Android version.","بياناتك محفوظة على هذا الجهاز فقط. خذ نسخة احتياطية بين فترة وفترة.":"Your data is saved on this device only. Take a backup now and then.","بين 10 و20 جولة بالأسبوع لكل عضلة مدى شائع للبناء.":"10 to 20 sets a week per muscle is a common range for building muscle.","تحذف الروتين «{0}»؟":"Delete the routine “{0}”?","تحذف هذا التمرين من السجل؟":"Delete this workout from history?","تحذف هذا التمرين؟ التمارين المسجلة تبقى.":"Delete this exercise? Logged workouts stay.","تخطّي":"Skip","ترابيس":"Traps","ترايسبس":"Triceps","تشيل هذا التمرين من تمرين اليوم؟":"Remove this exercise from today's workout?","تصغير":"Minimise","تظهر هنا بعد أول تمرين بالأوزان.":"They show up here after your first weights workout.","تعديل":"Edit","تعديل الروتين":"Edit routine","تعذّر الحفظ على هذا الجهاز":"Couldn't save on this device","تعذّر الحفظ. تأكد من الاتصال.":"Couldn't save. Check your connection.","تعذّر الوصول إلى بياناتك حتى الآن. ستظهر تلقائياً عند عودة الاتصال.":"Couldn't reach your data yet. It will appear when the connection is back.","تعذّر تحميل قائمة التمارين.":"Couldn't load the exercise list.","تكرار":"Reps","تكرار فقط":"Reps only","تلغي التمرين بدون حفظ؟":"Discard the workout without saving?","تلقائي":"Auto","تمارين":"Workouts","تمارين اليوم":"Today's workouts","تمارين هذا اليوم":"Workouts on this day","تمام":"Done","تمرين":"Exercise","تمرين حر":"Free workout","تمرين خاص بيك":"Your own exercise","ثواني":"Seconds","جاري تحميل التمارين…":"Loading exercises…","جارٍ المزامنة…":"Syncing…","جسم كامل للمبتدئين":"Full body for beginners","جهاز":"Machine","جولات":"Sets","جولة":"set","حاول مرة ثانية":"Try again","حبل مطاطي":"Bands","حذف":"Delete","حفظ":"Save","حفظ الأهداف":"Save goals","خطوات {0}":"Steps on {0}","خطوات باليوم":"Steps per day","خلصت الجولة":"Set done","خلصت الراحة. يلا الجولة الجاية!":"Rest is over. Next set!","داكن":"Dark","دفع (Push)":"Push","دقائق":"Minutes","دقائق التمرين":"Workout minutes","دقائق تمرين باليوم":"Workout minutes per day","دقيقة":"min","دمبل":"Dumbbell","راح أضيف {0} روتين و{1} تمرين من النسخة، وأبدّل الإعدادات. أكمل؟":"This adds {0} routines and {1} workouts from the backup and replaces your settings. Continue?","راحة":"Rest","رجعت بياناتك":"Your data is restored","رفعات أولمبية":"Olympic lifts","رقبة":"Neck","روتين جديد":"New routine","روتيناتك":"Your routines","ساعد":"Forearms","سترونغمان":"Strongman","سجلك":"Your history","سحب (Pull)":"Pull","سفلي (Lower)":"Lower body","سمانة":"Calves","شيل":"Remove","شيل التمرين":"Remove exercise","شيل من المفضلة":"Remove from favourites","صدر":"Chest","صور وشرح التمارين من free-exercise-db (ملكية عامة).":"Exercise pictures and instructions from free-exercise-db (public domain).","طريقة الأداء":"How to do it","طريقة التسجيل":"How to log it","طن":"t","ظهر":"Back","ظهر عريض":"Lats","عدد الجولات":"Number of sets","عرض المزيد":"Show more","عضلات مساعدة":"Helper muscles","عضلاتك هذا الأسبوع":"Your muscles this week","علوي (Upper)":"Upper body","عندك تمرين شغّال. كمّله أو أنهيه أول.":"You have a workout running. Continue or finish it first.","غير متصل":"Offline","فاتح":"Light","فخذ أمامي":"Quads","فخذ خلفي":"Hamstrings","فوم رولر":"Foam roller","فيديو بيوتيوب":"Video on YouTube","قدّمه":"Move up","قريباً بهذي النسخة.":"Coming soon in this version.","قوالب جاهزة":"Ready templates","قوة":"Strength","كارديو":"Cardio","كان {0} كغم":"was {0} kg","كرة تمارين":"Exercise ball","كرة طبية":"Medicine ball","كرر هذا التمرين":"Repeat this workout","كغم":"kg","كغم × تكرار":"kg × reps","كل الأدوات":"All equipment","كل الأنواع":"All types","كل العضلات":"All muscles","كم":"km","كمّل التمرين":"Continue workout","كمّل: {0}":"Continue: {0}","كيبل":"Cable","كيتلبيل":"Kettlebell","لجوه":"Move down","لروتين":"To a routine","لفوق":"Move up","للتمرين الحالي":"To current workout","للمفضلة":"Favourite","مؤخرة":"Glutes","مؤخرة وورك":"Glutes and hips","ما أضفت تمارين بعد.":"No exercises added yet.","ما تمرنت اليوم بعد. ابدأ تمرين حر أو اختر روتين.":"No workout yet today. Start a free workout or pick a routine.","ما سجلت ولا جولة. تلغي التمرين؟":"You haven't logged any set. Discard the workout?","ما عندك روتين بعد. اختر واحد من القوالب الجاهزة أو سوّي روتينك.":"No routines yet. Pick a ready template or build your own.","ما عندي صورة لهذا التمرين":"No picture for this exercise","ما كدرت أنسخ تلقائياً. النص موجود بالمربع، انسخه بيدك.":"Couldn't copy automatically. The text is in the box; copy it by hand.","ما كو تمارين مسجلة بعد.":"No workouts logged yet.","ما كو تمرين مسجل بهذا اليوم.":"No workout logged on this day.","ما لكيت تمرين بهذا البحث.":"No exercise matches this search.","مبتدئ":"Beginner","متقدم":"Advanced","متوسط":"Intermediate","مثلاً: صدر وترايسبس":"e.g. Chest and triceps","محسوبة كأقصى رفعة تقديرية (1RM).":"Counted as estimated one-rep max (1RM).","محفوظ على هذا الجهاز":"Saved on this device","محفوظ على هذا الجهاز فقط":"Saved on this device only","محفوظ في حسابك":"Saved in your account","مشي":"Walking","معدل المدة":"Average length","منتصف الظهر":"Middle back","هذا الشهر":"This month","هذا مو ملف نسخة احتياطية صحيح":"This isn't a valid backup","وزن × تكرار":"Weight × reps","وزن الجسم":"Body weight","وزنك اليوم (كغم)":"Your weight today (kg)","وقت":"Time","احفظ أو شارك الملف":"Save or share the file","بعده ما انحفظ.":"Not saved yet.","ماكو إنترنت، راح أحاول بعدين.":"No internet, I'll try later.","إي، بدّلها":"Yes, replace it","الحفظ بحساب Google":"Save to Google account","توقف الحفظ بحساب Google؟ النسخة الي بحسابك تبقى مثل ما هي.":"Stop saving to your Google account? The copy in your account stays as it is.","تحدّث التطبيق":"App updated","حدّث هسه":"Update now","مربوط بحساب Google.":"Linked to a Google account.","انحفظت بياناتك بحساب Google":"Your data is saved in your Google account","سجّل دخول من جديد":"Sign in again","نزّل التحديث":"Download update","يتوفر إصدار جديد من التطبيق يحتاج تثبيت.{0} راح ينزل ملف التثبيت، افتحه بعد ما يكمل. بياناتك تبقى.":"A new version of the app needs installing.{0} The install file will download; open it when it finishes. Your data stays.","راح يتحدث التطبيق بعد ما تخلص التمرين":"The app will update after you finish the workout","ما كدرت أتأكد من التحديثات. تأكد من الإنترنت.":"Couldn't check for updates. Check your internet.","ما كدرت أدخل لحساب Google. سجّل دخول من جديد من الإعدادات.":"Couldn't access your Google account. Sign in again from Settings.","ما كمل تسجيل الدخول. إذا ما طلعت نافذة اختيار الحساب، أو طلعت رسالة خطأ من Google، فإعداد Google Cloud بعده ما كامل.":"Sign-in didn't finish. If no account picker appeared, or Google showed an error, the Google Cloud setup isn't finished yet.","رجوع للنسخة المنصّبة":"Back to installed version","ما كدرت أحفظ بحساب Google هسه، راح أحاول مع التغيير الجاي.":"Couldn't save to Google right now; I'll try with the next change.","ما رجعت النسخة الي بحسابك. تريد تبدلها ببيانات هذا الموبايل؟":"You didn't restore the copy in your account. Replace it with this phone's data?","مربوط بحساب {0}. بياناتك تنحفظ بي بعد كل تغيير.":"Linked to {0}. Your data is saved there after every change.","احفظ هسه":"Save now","Google رفض الطلب. سجّل دخول من جديد من الإعدادات.":"Google refused the request. Sign in again from Settings.","جاري تنزيل التحديث…":"Downloading update…","(رمز {0})":"(code {0})","احفظ ملف النسخة":"Save backup file","آخر حفظ: {0} {1}.":"Last saved: {0} {1}.","لا، لا تربط الحساب":"No, don't link the account","خدمة Google Drive API مو مفعّلة بمشروعك على Google Cloud. فعّلها وحاول مرة ثانية.":"The Google Drive API isn't enabled in your Google Cloud project. Enable it and try again.","انربط الحساب. بياناتك تنحفظ بحساب Google بعد كل تغيير.":"Account linked. Your data is saved to Google after every change.","ماكو نسخة محفوظة بحساب Google هذا":"No saved copy in this Google account","التحديث جاهز":"Update ready","سجّل دخول بحساب Google":"Sign in with Google","محفوظ على هذا الجهاز. الحفظ بحساب Google متوقف، شوف الإعدادات.":"Saved on this device. Google saving has a problem; see Settings.","سجّل دخول بحساب Google مرة وحدة، وبعدها بياناتك تنحفظ بحسابك وحدها بعد كل تغيير. إذا بدّلت موبايلك، نصّب التطبيق وسجّل بنفس الحساب وترجع بياناتك.":"Sign in with Google once, and your data is saved to your account after every change. On a new phone, install the app and sign in with the same account to get your data back.","محفوظ على هذا الجهاز وبحساب Google":"Saved on this device and in your Google account","عندك نسخة بحساب Google؟":"Have a copy in your Google account?","سجّل دخول وترجع تمارينك وروتيناتك.":"Sign in to bring back your workouts and routines.","أوقف الحفظ":"Stop saving","بعدين":"Later","رجوع":"Go back","هذا الموبايل ما بيه خدمات Google Play، فما يكدر يربط حساب Google.":"This phone has no Google Play services, so it can't link a Google account.","خلصت الراحة":"Rest is over","ما كدرت أحفظ الملف":"Couldn't save the file","حساب Google بعده ما مهيأ لهذا التطبيق. كمّل خطوات الإعداد بـ Google Cloud وحاول مرة ثانية.":"Google sign-in isn't set up for this app yet. Finish the Google Cloud setup steps and try again.","استعادة من Google":"Restore from Google","عندك آخر إصدار":"You have the latest version","انتهى إذن حساب Google. سجّل دخول من جديد من الإعدادات.":"Google permission expired. Sign in again from Settings.","مربوط بحساب {0}.":"Linked to {0}.","دوّر على تحديث":"Check for update","ترجع للنسخة الي نصبتها أول مرة؟ بياناتك ما تتأثر، والتحديثات الجديدة تنزل مرة ثانية من تطلع.":"Go back to the version you first installed? Your data isn't affected, and new updates download again when they come out.","بياناتك محفوظة على هذا الجهاز وبحساب Google. تكدر تاخذ ملف نسخة احتياطية هم.":"Your data is saved on this device and in your Google account. You can also take a backup file.","نزّلت تحديث جديد للتطبيق":"Downloaded a new app update","توقف الحفظ بحساب Google":"Stopped saving to Google","يلا الجولة الجاية: {0}":"Next set: {0}","أوقف":"Stop"},"ckb":{"{0} تمرين":"{0} ڕاهێنان","{0} تمرين · {1} جولة خلصت":"{0} ڕاهێنان · {1} سێت تەواو بوو","{0} دقيقة · {1} جولة · {2} كغم":"{0} خولەک · {1} سێت · {2} کگم","{0} مرة":"{0} جار","آخر 15 يوم":"دوایین 15 ڕۆژ","آخر 18 أسبوع":"دوایین 18 هەفتە","آخر مرة":"دوایین جار","آخر مرة {0}":"دوایین جار {0}","آخر مرة كملت كل التكرارات. جرّب {0} كغم اليوم.":"جاری پێشوو هەموو دووبارەکانت تەواو کرد. ئەمڕۆ {0} کگم تاقی بکەرەوە.","آخر مرة: {0}. حاول تزيد تكرار.":"جاری پێشوو: {0}. هەوڵ بدە دووبارەیەک زیاد بکەیت.","أحسنت! خلصت التمرين":"دەستخۆش! ڕاهێنانەکەت تەواو کرد","أخرى":"هیتر","أرجل (Legs)":"قاچ (Legs)","أرقام قياسية جديدة":"ڕیکۆردی نوێ","أرقامك القياسية":"ڕیکۆردەکانت","أسابيع متتالية حققت الهدف":"هەفتەی یەک لە دوای یەک بە ئامانج","أسفل الظهر":"خوارەوەی پشت","أضف":"زیادکردن","أضف ({0})":"زیادکردن ({0})","أضف تمارين":"ڕاهێنان زیاد بکە","أضف تمارين لهذا الروتين.":"ڕاهێنان بۆ ئەم پرۆگرامە زیاد بکە.","أضف تمرين واحد على الأقل":"لانیکەم یەک ڕاهێنان زیاد بکە","أضف لروتين":"زیادکردن بۆ پرۆگرام","أضفه لروتيناتي":"بۆ پرۆگرامەکانم زیادی بکە","أقصى رفعة تقديرية (1RM)":"زۆرترین هەڵگرتنی خەمڵێنراو (1RM)","أكتاف":"شان","ألغِ التمرين":"ڕاهێنانەکە هەڵبوەشێنەوە","أنهِ واحفظ":"تەواوکردن و پاشەکەوت","أهدافك":"ئامانجەکانت","أو الصق النسخة هنا":"یان باکئەپەکە لێرە دابنێ","أيام التمرين":"ڕۆژانی ڕاهێنان","أيام تمرين بالأسبوع":"ڕۆژی ڕاهێنان لە هەفتەدا","أيام حققت الهدف":"ڕۆژانی گەیشتن بە ئامانج","أيام هذا الأسبوع":"ڕۆژەکانی ئەم هەفتەیە","إطالة":"کێشانی ماسولکە","إغلاق":"داخستن","إلغاء":"پاشگەزبوونەوە","إنهاء":"تەواوکردن","ابحث":"گەڕان","ابحث: bench، squat، صدر…":"بگەڕێ: bench، squat، سنگ…","ابدأ":"دەستپێکردن","احذف هذا التمرين":"ئەم ڕاهێنانە بسڕەوە","اختر التمارين":"ڕاهێنانەکان هەڵبژێرە","اختر روتين جاهز":"پرۆگرامێکی ئامادە هەڵبژێرە","ارجع":"گەڕانەوە","استعادة":"گەڕاندنەوە","استعادة من النص":"گەڕاندنەوە لە دەق","استعادة من ملف":"گەڕاندنەوە لە فایل","اسم الروتين":"ناوی پرۆگرام","اكتب اسم التمرين":"ناوی ڕاهێنانەکە بنووسە","اكتب اسم الروتين":"ناوی پرۆگرامەکە بنووسە","اكتب الدقائق":"خولەکەکان بنووسە","اكتب الوقت بالثواني":"کات بە چرکە بنووسە","اكتب رقم صحيح":"ژمارەیەکی دروست بنووسە","اكتب عدد التكرارات":"ژمارەی دووبارەکان بنووسە","اكتب وزن صحيح":"کێشێکی دروست بنووسە","الأداة":"ئامێر","الأسبوع التالي":"هەفتەی داهاتوو","الأسبوع السابق":"هەفتەی پێشوو","الإعدادات":"ڕێکخستنەکان","الاسم":"ناو","التالي":"دواتر","التغيير خلال 30 يوم: {0} كغم":"گۆڕان لە 30 ڕۆژدا: {0} کگم","التقدم":"پێشکەوتن","التمارين":"ڕاهێنانەکان","الجولات":"سێتەکان","الحجم":"قەبارە","الحجم الأسبوعي":"قەبارەی هەفتانە","الخطوات":"هەنگاوەکان","الخطوات تنقرأ من Health Connect.":"هەنگاوەکان لە Health Connect دەخوێندرێنەوە.","الراحة الافتراضية (ثانية)":"پشووی بنەڕەت (چرکە)","الربط يشتغل بنسخة الأندرويد (المرحلة الجاية): يقرأ الخطوات والنبض والنوم من ساعة Fitbit، ويكتب تماريني هناك.":"بەستنەوە لە وەشانی ئەندرۆید کار دەکات (قۆناغی داهاتوو): هەنگاو و لێدانی دڵ و خەو لە Fitbit دەخوێنێتەوە و ڕاهێنانەکانت لەوێ دەنووسێت.","الروتينات":"پرۆگرامەکان","السابق":"پێشوو","السجل":"مێژوو","الشرح بالإنكليزي حالياً.":"ڕوونکردنەوەکە ئێستا بە ئینگلیزییە.","العضلة":"ماسولکە","العضلة الأساسية":"ماسولکەی سەرەکی","اللغة":"زمان","المجموع":"کۆی گشتی","المدة":"ماوە","المظهر":"ڕووکار","المعدل اليومي":"تێکڕای ڕۆژانە","المفضلة":"دڵخوازەکان","النسخة الاحتياطية":"باکئەپ","النوع":"جۆر","الهدف: {0}":"ئامانج: {0}","الورك الخارجي":"دەرەوەی ڕان","الورك الداخلي":"ناوەوەی ڕان","اليوم":"ئەمڕۆ","انحفظ الروتين":"پرۆگرامەکە پاشەکەوت کرا","انحفظت الأهداف":"ئامانجەکان پاشەکەوت کران","انحفظت الخطوات":"هەنگاوەکان پاشەکەوت کران","انسخ النسخة الاحتياطية":"باکئەپ کۆپی بکە","انسخت. الصقها بملاحظة أو رسالة لنفسك.":"کۆپی کرا. لە تێبینییەک یان نامەیەک بۆ خۆت دایبنێ.","انضاف «{0}» لروتيناتك":"«{0}» بۆ پرۆگرامەکانت زیاد کرا","انضاف التمرين":"ڕاهێنانەکە زیاد کرا","انضاف لـ {0}":"بۆ {0} زیاد کرا","انضاف للتمرين":"بۆ ڕاهێنانەکە زیاد کرا","بار":"بار","بار EZ":"باری EZ","باقي {0} جولة ما خلصتها. تنهي التمرين؟":"{0} سێت تەواو نەکراون. ڕاهێنانەکە تەواو دەکەیت؟","بالبيت بدون أدوات":"لە ماڵەوە بێ ئامێر","باورلفتنك":"پاوەرلیفتینگ","بايسبس":"بایسێپس","بدون أدوات":"بێ ئامێر","بطن":"سک","بلايومترك":"پلایۆمێتریک","بنسخة الأندرويد تنقرأ الخطوات وحدها من Health Connect (ساعة Fitbit). هنا تكتبها بيدك.":"لە وەشانی ئەندرۆید هەنگاوەکان خۆکارانە لە Health Connect (Fitbit) دێن. لێرە بە دەست دەیاننووسیت.","بياناتك ما وصلت بعد. انتظر شوية وحاول مرة ثانية.":"داتاکانت هێشتا نەگەیشتوون. کەمێک چاوەڕێ بکە و دووبارە هەوڵ بدەرەوە.","بياناتك محفوظة بحسابك بـ Claude. انسخ نسخة احتياطية حتى تنقلها لنسخة الأندرويد.":"داتاکانت لە هەژماری Claude پاشەکەوت کراون. باکئەپێک کۆپی بکە بۆ گواستنەوەی بۆ وەشانی ئەندرۆید.","بياناتك محفوظة على هذا الجهاز فقط. خذ نسخة احتياطية بين فترة وفترة.":"داتاکانت تەنها لەسەر ئەم ئامێرە پاشەکەوت کراون. جار جار باکئەپ بگرە.","بين 10 و20 جولة بالأسبوع لكل عضلة مدى شائع للبناء.":"10 بۆ 20 سێت لە هەفتەیەکدا بۆ هەر ماسولکەیەک مەودایەکی باوە بۆ گەشەکردن.","تحذف الروتين «{0}»؟":"پرۆگرامی «{0}» بسڕیتەوە؟","تحذف هذا التمرين من السجل؟":"ئەم ڕاهێنانە لە مێژوو بسڕیتەوە؟","تحذف هذا التمرين؟ التمارين المسجلة تبقى.":"ئەم ڕاهێنانە بسڕیتەوە؟ ڕاهێنانە تۆمارکراوەکان دەمێننەوە.","تخطّي":"تێپەڕاندن","ترابيس":"ترەپێز","ترايسبس":"ترایسێپس","تشيل هذا التمرين من تمرين اليوم؟":"ئەم ڕاهێنانە لە ڕاهێنانی ئەمڕۆ لابەریت؟","تصغير":"بچووککردنەوە","تظهر هنا بعد أول تمرين بالأوزان.":"دوای یەکەم ڕاهێنانی کێش لێرە دەردەکەون.","تعديل":"دەستکاری","تعديل الروتين":"دەستکاری پرۆگرام","تعذّر الحفظ على هذا الجهاز":"پاشەکەوتکردن لەسەر ئەم ئامێرە سەرکەوتوو نەبوو","تعذّر الحفظ. تأكد من الاتصال.":"پاشەکەوت نەکرا. پەیوەندییەکەت بپشکنە.","تعذّر الوصول إلى بياناتك حتى الآن. ستظهر تلقائياً عند عودة الاتصال.":"هێشتا نەگەیشتینە داتاکانت. کاتێک پەیوەندی گەڕایەوە دەردەکەون.","تعذّر تحميل قائمة التمارين.":"لیستی ڕاهێنانەکان بار نەبوو.","تكرار":"دووبارە","تكرار فقط":"تەنها دووبارە","تلغي التمرين بدون حفظ؟":"ڕاهێنانەکە بەبێ پاشەکەوت هەڵدەوەشێنیتەوە؟","تلقائي":"خۆکار","تمارين":"ڕاهێنانەکان","تمارين اليوم":"ڕاهێنانەکانی ئەمڕۆ","تمارين هذا اليوم":"ڕاهێنانەکانی ئەم ڕۆژە","تمام":"باشە","تمرين":"ڕاهێنان","تمرين حر":"ڕاهێنانی ئازاد","تمرين خاص بيك":"ڕاهێنانی تایبەت بە خۆت","ثواني":"چرکە","جاري تحميل التمارين…":"ڕاهێنانەکان بار دەبن…","جارٍ المزامنة…":"هاوکاتکردن…","جسم كامل للمبتدئين":"هەموو لەش بۆ سەرەتاییەکان","جهاز":"ئامێر","جولات":"سێت","جولة":"سێت","حاول مرة ثانية":"دووبارە هەوڵ بدەرەوە","حبل مطاطي":"بەندی لاستیکی","حذف":"سڕینەوە","حفظ":"پاشەکەوت","حفظ الأهداف":"پاشەکەوتکردنی ئامانجەکان","خطوات {0}":"هەنگاوەکانی {0}","خطوات باليوم":"هەنگاو لە ڕۆژێکدا","خلصت الجولة":"سێتەکە تەواو بوو","خلصت الراحة. يلا الجولة الجاية!":"پشوو تەواو بوو. سێتی داهاتوو!","داكن":"تاریک","دفع (Push)":"پاڵنان (Push)","دقائق":"خولەک","دقائق التمرين":"خولەکەکانی ڕاهێنان","دقائق تمرين باليوم":"خولەکی ڕاهێنان لە ڕۆژێکدا","دقيقة":"خولەک","دمبل":"دەمبڵ","راح أضيف {0} روتين و{1} تمرين من النسخة، وأبدّل الإعدادات. أكمل؟":"{0} پرۆگرام و {1} ڕاهێنان لە باکئەپەکەوە زیاد دەکرێن و ڕێکخستنەکان دەگۆڕدرێن. بەردەوام دەبیت؟","راحة":"پشوو","رجعت بياناتك":"داتاکانت گەڕێنرانەوە","رفعات أولمبية":"هەڵگرتنی ئۆڵۆمپی","رقبة":"مل","روتين جديد":"پرۆگرامی نوێ","روتيناتك":"پرۆگرامەکانت","ساعد":"باسک","سترونغمان":"سترۆنگمان","سجلك":"تۆمارەکەت","سحب (Pull)":"ڕاکێشان (Pull)","سفلي (Lower)":"خوارەوە (Lower)","سمانة":"پوز","شيل":"لابردن","شيل التمرين":"ڕاهێنانەکە لاببە","شيل من المفضلة":"لە دڵخوازەکان لاببە","صدر":"سنگ","صور وشرح التمارين من free-exercise-db (ملكية عامة).":"وێنە و ڕوونکردنەوەی ڕاهێنانەکان لە free-exercise-db (موڵکی گشتی).","طريقة الأداء":"چۆنیەتی ئەنجامدان","طريقة التسجيل":"شێوازی تۆمارکردن","طن":"تەن","ظهر":"پشت","ظهر عريض":"پشتی پان","عدد الجولات":"ژمارەی سێتەکان","عرض المزيد":"زیاتر پیشان بدە","عضلات مساعدة":"ماسولکە یارمەتیدەرەکان","عضلاتك هذا الأسبوع":"ماسولکەکانت ئەم هەفتەیە","علوي (Upper)":"سەرەوە (Upper)","عندك تمرين شغّال. كمّله أو أنهيه أول.":"ڕاهێنانێکت لە کاردایە. سەرەتا تەواوی بکە.","غير متصل":"پەیوەندی نییە","فاتح":"ڕووناک","فخذ أمامي":"پێشەوەی ڕان","فخذ خلفي":"پشتەوەی ڕان","فوم رولر":"فۆم ڕۆڵەر","فيديو بيوتيوب":"ڤیدیۆ لە یوتیوب","قدّمه":"بیبە سەرەوە","قريباً بهذي النسخة.":"بەم زووانە لەم وەشانەدا.","قوالب جاهزة":"قاڵبی ئامادە","قوة":"هێز","كارديو":"کاردیۆ","كان {0} كغم":"پێشتر {0} کگم","كرة تمارين":"تۆپی ڕاهێنان","كرة طبية":"تۆپی پزیشکی","كرر هذا التمرين":"ئەم ڕاهێنانە دووبارە بکەرەوە","كغم":"کگم","كغم × تكرار":"کگم × دووبارە","كل الأدوات":"هەموو ئامێرەکان","كل الأنواع":"هەموو جۆرەکان","كل العضلات":"هەموو ماسولکەکان","كم":"کم","كمّل التمرين":"ڕاهێنان بەردەوام بکە","كمّل: {0}":"بەردەوام بە: {0}","كيبل":"کەیبڵ","كيتلبيل":"کێتڵبێڵ","لجوه":"بیبە خوارەوە","لروتين":"بۆ پرۆگرام","لفوق":"بیبە سەرەوە","للتمرين الحالي":"بۆ ڕاهێنانی ئێستا","للمفضلة":"بۆ دڵخوازەکان","مؤخرة":"سمت","مؤخرة وورك":"سمت و ڕان","ما أضفت تمارين بعد.":"هێشتا ڕاهێنانت زیاد نەکردووە.","ما تمرنت اليوم بعد. ابدأ تمرين حر أو اختر روتين.":"ئەمڕۆ هێشتا ڕاهێنانت نەکردووە. ڕاهێنانی ئازاد دەست پێ بکە یان پرۆگرامێک هەڵبژێرە.","ما سجلت ولا جولة. تلغي التمرين؟":"هیچ سێتێکت تۆمار نەکردووە. ڕاهێنانەکە هەڵدەوەشێنیتەوە؟","ما عندك روتين بعد. اختر واحد من القوالب الجاهزة أو سوّي روتينك.":"هێشتا پرۆگرامت نییە. قاڵبێکی ئامادە هەڵبژێرە یان هی خۆت دروست بکە.","ما عندي صورة لهذا التمرين":"وێنەم بۆ ئەم ڕاهێنانە نییە","ما كدرت أنسخ تلقائياً. النص موجود بالمربع، انسخه بيدك.":"نەتوانرا خۆکارانە کۆپی بکرێت. دەقەکە لە سندوقەکەدایە، بە دەست کۆپی بکە.","ما كو تمارين مسجلة بعد.":"هێشتا هیچ ڕاهێنانێک تۆمار نەکراوە.","ما كو تمرين مسجل بهذا اليوم.":"لەم ڕۆژەدا هیچ ڕاهێنانێک تۆمار نەکراوە.","ما لكيت تمرين بهذا البحث.":"هیچ ڕاهێنانێک بەم گەڕانە نەدۆزرایەوە.","مبتدئ":"سەرەتایی","متقدم":"پێشکەوتوو","متوسط":"مامناوەند","مثلاً: صدر وترايسبس":"بۆ نموونە: سنگ و ترایسێپس","محسوبة كأقصى رفعة تقديرية (1RM).":"وەک زۆرترین هەڵگرتنی خەمڵێنراو (1RM) هەژمار کراوە.","محفوظ على هذا الجهاز":"لەسەر ئەم ئامێرە پاشەکەوت کراوە","محفوظ على هذا الجهاز فقط":"تەنها لەسەر ئەم ئامێرە پاشەکەوت کراوە","محفوظ في حسابك":"لە هەژمارەکەت پاشەکەوت کراوە","مشي":"ڕۆیشتن","معدل المدة":"تێکڕای ماوە","منتصف الظهر":"ناوەڕاستی پشت","هذا الشهر":"ئەم مانگە","هذا مو ملف نسخة احتياطية صحيح":"ئەمە باکئەپێکی دروست نییە","وزن × تكرار":"کێش × دووبارە","وزن الجسم":"کێشی لەش","وزنك اليوم (كغم)":"کێشت ئەمڕۆ (کگم)","وقت":"کات","احفظ أو شارك الملف":"فایلەکە پاشەکەوت بکە یان بەشی بکە","بعده ما انحفظ.":"هێشتا پاشەکەوت نەکراوە.","ماكو إنترنت، راح أحاول بعدين.":"ئینتەرنێت نییە، دواتر هەوڵ دەدەمەوە.","إي، بدّلها":"بەڵێ، بیگۆڕە","الحفظ بحساب Google":"پاشەکەوت لە هەژماری Google","توقف الحفظ بحساب Google؟ النسخة الي بحسابك تبقى مثل ما هي.":"پاشەکەوتکردن لە هەژماری Google ڕادەگریت؟ کۆپییەکەی هەژمارەکەت وەک خۆی دەمێنێتەوە.","تحدّث التطبيق":"ئەپەکە نوێ کرایەوە","حدّث هسه":"ئێستا نوێی بکەرەوە","مربوط بحساب Google.":"بە هەژماری Google بەستراوە.","انحفظت بياناتك بحساب Google":"داتاکانت لە هەژماری Google پاشەکەوت کران","سجّل دخول من جديد":"دووبارە بچۆ ژوورەوە","نزّل التحديث":"نوێکارییەکە دابگرە","يتوفر إصدار جديد من التطبيق يحتاج تثبيت.{0} راح ينزل ملف التثبيت، افتحه بعد ما يكمل. بياناتك تبقى.":"وەشانێکی نوێی ئەپەکە پێویستی بە دامەزراندنە.{0} فایلی دامەزراندن دادەبەزێت، دوای تەواوبوون بیکەرەوە. داتاکانت دەمێننەوە.","راح يتحدث التطبيق بعد ما تخلص التمرين":"دوای تەواوکردنی ڕاهێنانەکە ئەپەکە نوێ دەبێتەوە","ما كدرت أتأكد من التحديثات. تأكد من الإنترنت.":"نەتوانرا نوێکاری بپشکنرێت. ئینتەرنێتەکەت بپشکنە.","ما كدرت أدخل لحساب Google. سجّل دخول من جديد من الإعدادات.":"نەتوانرا بچمە ناو هەژماری Google. لە ڕێکخستنەکانەوە دووبارە بچۆ ژوورەوە.","ما كمل تسجيل الدخول. إذا ما طلعت نافذة اختيار الحساب، أو طلعت رسالة خطأ من Google، فإعداد Google Cloud بعده ما كامل.":"چوونەژوورەوە تەواو نەبوو. ئەگەر پەنجەرەی هەڵبژاردنی هەژمار دەرنەکەوت، یان Google هەڵەیەکی پیشان دا، ڕێکخستنی Google Cloud هێشتا تەواو نەبووە.","رجوع للنسخة المنصّبة":"گەڕانەوە بۆ وەشانی دامەزراو","ما كدرت أحفظ بحساب Google هسه، راح أحاول مع التغيير الجاي.":"ئێستا نەتوانرا لە Google پاشەکەوت بکرێت؛ لەگەڵ گۆڕانی داهاتوو هەوڵ دەدەمەوە.","ما رجعت النسخة الي بحسابك. تريد تبدلها ببيانات هذا الموبايل؟":"کۆپییەکەی هەژمارەکەتت نەگەڕاندەوە. بە داتای ئەم مۆبایلە دەیگۆڕیت؟","مربوط بحساب {0}. بياناتك تنحفظ بي بعد كل تغيير.":"بە {0} بەستراوە. داتاکانت دوای هەر گۆڕانێک لەوێ پاشەکەوت دەکرێن.","احفظ هسه":"ئێستا پاشەکەوت بکە","Google رفض الطلب. سجّل دخول من جديد من الإعدادات.":"Google داواکارییەکەی ڕەتکردەوە. لە ڕێکخستنەکانەوە دووبارە بچۆ ژوورەوە.","جاري تنزيل التحديث…":"نوێکاری دادەبەزێت…","(رمز {0})":"(کۆد {0})","احفظ ملف النسخة":"فایلی باکئەپ پاشەکەوت بکە","آخر حفظ: {0} {1}.":"دوایین پاشەکەوت: {0} {1}.","لا، لا تربط الحساب":"نەخێر، هەژمارەکە مەبەستەوە","خدمة Google Drive API مو مفعّلة بمشروعك على Google Cloud. فعّلها وحاول مرة ثانية.":"Google Drive API لە پڕۆژەکەت لە Google Cloud چالاک نەکراوە. چالاکی بکە و دووبارە هەوڵ بدەرەوە.","انربط الحساب. بياناتك تنحفظ بحساب Google بعد كل تغيير.":"هەژمارەکە بەسترا. داتاکانت دوای هەر گۆڕانێک لە Google پاشەکەوت دەکرێن.","ماكو نسخة محفوظة بحساب Google هذا":"هیچ کۆپییەکی پاشەکەوتکراو لەم هەژماری Google ـە نییە","التحديث جاهز":"نوێکاری ئامادەیە","سجّل دخول بحساب Google":"بە هەژماری Google بچۆ ژوورەوە","محفوظ على هذا الجهاز. الحفظ بحساب Google متوقف، شوف الإعدادات.":"لەسەر ئەم ئامێرە پاشەکەوت کراوە. پاشەکەوتی Google کێشەی هەیە، سەیری ڕێکخستنەکان بکە.","سجّل دخول بحساب Google مرة وحدة، وبعدها بياناتك تنحفظ بحسابك وحدها بعد كل تغيير. إذا بدّلت موبايلك، نصّب التطبيق وسجّل بنفس الحساب وترجع بياناتك.":"یەک جار بە هەژماری Google بچۆ ژوورەوە، دواتر داتاکانت دوای هەر گۆڕانێک خۆکارانە لە هەژمارەکەت پاشەکەوت دەکرێن. ئەگەر مۆبایلەکەت گۆڕی، ئەپەکە دابمەزرێنە و بە هەمان هەژمار بچۆ ژوورەوە.","محفوظ على هذا الجهاز وبحساب Google":"لەسەر ئەم ئامێرە و لە هەژماری Google پاشەکەوت کراوە","عندك نسخة بحساب Google؟":"کۆپییەکت لە هەژماری Google هەیە؟","سجّل دخول وترجع تمارينك وروتيناتك.":"بچۆ ژوورەوە بۆ گەڕاندنەوەی ڕاهێنان و پرۆگرامەکانت.","أوقف الحفظ":"پاشەکەوت ڕابگرە","بعدين":"دواتر","رجوع":"گەڕانەوە","هذا الموبايل ما بيه خدمات Google Play، فما يكدر يربط حساب Google.":"ئەم مۆبایلە خزمەتگوزارییەکانی Google Play ی نییە، بۆیە ناتوانێت هەژماری Google ببەستێتەوە.","خلصت الراحة":"پشوو تەواو بوو","ما كدرت أحفظ الملف":"نەتوانرا فایلەکە پاشەکەوت بکرێت","حساب Google بعده ما مهيأ لهذا التطبيق. كمّل خطوات الإعداد بـ Google Cloud وحاول مرة ثانية.":"هەژماری Google هێشتا بۆ ئەم ئەپە ئامادە نەکراوە. هەنگاوەکانی ڕێکخستنی Google Cloud تەواو بکە و دووبارە هەوڵ بدەرەوە.","استعادة من Google":"گەڕاندنەوە لە Google","عندك آخر إصدار":"دوایین وەشانت هەیە","انتهى إذن حساب Google. سجّل دخول من جديد من الإعدادات.":"مۆڵەتی هەژماری Google بەسەرچوو. لە ڕێکخستنەکانەوە دووبارە بچۆ ژوورەوە.","مربوط بحساب {0}.":"بە {0} بەستراوە.","دوّر على تحديث":"بگەڕێ بۆ نوێکاری","ترجع للنسخة الي نصبتها أول مرة؟ بياناتك ما تتأثر، والتحديثات الجديدة تنزل مرة ثانية من تطلع.":"دەگەڕێیتەوە بۆ ئەو وەشانەی یەکەم جار دامەزراندت؟ داتاکانت کاریگەر نابن، و نوێکارییە نوێکان دووبارە دادەبەزن.","بياناتك محفوظة على هذا الجهاز وبحساب Google. تكدر تاخذ ملف نسخة احتياطية هم.":"داتاکانت لەسەر ئەم ئامێرە و لە هەژماری Google پاشەکەوت کراون. دەتوانیت فایلی باکئەپیش وەربگریت.","نزّلت تحديث جديد للتطبيق":"نوێکارییەکی نوێی ئەپەکە دابەزی","توقف الحفظ بحساب Google":"پاشەکەوت لە Google ڕاگیرا","يلا الجولة الجاية: {0}":"سێتی داهاتوو: {0}","أوقف":"ڕایگرە"},"tr":{"{0} تمرين":"{0} egzersiz","{0} تمرين · {1} جولة خلصت":"{0} egzersiz · {1} set bitti","{0} دقيقة · {1} جولة · {2} كغم":"{0} dk · {1} set · {2} kg","{0} مرة":"{0} kez","آخر 15 يوم":"Son 15 gün","آخر 18 أسبوع":"Son 18 hafta","آخر مرة":"Son sefer","آخر مرة {0}":"son {0}","آخر مرة كملت كل التكرارات. جرّب {0} كغم اليوم.":"Geçen sefer tüm tekrarları tamamladın. Bugün {0} kg dene.","آخر مرة: {0}. حاول تزيد تكرار.":"Geçen sefer: {0}. Bir tekrar eklemeyi dene.","أحسنت! خلصت التمرين":"Harika! Antrenman bitti","أخرى":"Diğer","أرجل (Legs)":"Bacak (Legs)","أرقام قياسية جديدة":"Yeni kişisel rekorlar","أرقامك القياسية":"Rekorların","أسابيع متتالية حققت الهدف":"Üst üste hedefte haftalar","أسفل الظهر":"Bel","أضف":"Ekle","أضف ({0})":"Ekle ({0})","أضف تمارين":"Egzersiz ekle","أضف تمارين لهذا الروتين.":"Bu rutine egzersiz ekle.","أضف تمرين واحد على الأقل":"En az bir egzersiz ekle","أضف لروتين":"Rutine ekle","أضفه لروتيناتي":"Rutinlerime ekle","أقصى رفعة تقديرية (1RM)":"Tahmini tek tekrar maksimum (1RM)","أكتاف":"Omuz","ألغِ التمرين":"Antrenmanı iptal et","أنهِ واحفظ":"Bitir ve kaydet","أهدافك":"Hedeflerin","أو الصق النسخة هنا":"Ya da yedeği buraya yapıştır","أيام التمرين":"Antrenman günleri","أيام تمرين بالأسبوع":"Haftada antrenman günü","أيام حققت الهدف":"Hedefe ulaşılan gün","أيام هذا الأسبوع":"Bu haftaki günler","إطالة":"Esneme","إغلاق":"Kapat","إلغاء":"İptal","إنهاء":"Bitir","ابحث":"Ara","ابحث: bench، squat، صدر…":"Ara: bench, squat, göğüs…","ابدأ":"Başla","احذف هذا التمرين":"Bu egzersizi sil","اختر التمارين":"Egzersiz seç","اختر روتين جاهز":"Hazır rutin seç","ارجع":"Geri dön","استعادة":"Geri yükle","استعادة من النص":"Metinden geri yükle","استعادة من ملف":"Dosyadan geri yükle","اسم الروتين":"Rutin adı","اكتب اسم التمرين":"Egzersiz adını yaz","اكتب اسم الروتين":"Rutin adını yaz","اكتب الدقائق":"Dakikayı yaz","اكتب الوقت بالثواني":"Süreyi saniye olarak yaz","اكتب رقم صحيح":"Geçerli bir sayı yaz","اكتب عدد التكرارات":"Tekrar sayısını yaz","اكتب وزن صحيح":"Geçerli bir kilo yaz","الأداة":"Ekipman","الأسبوع التالي":"Sonraki hafta","الأسبوع السابق":"Önceki hafta","الإعدادات":"Ayarlar","الاسم":"Ad","التالي":"Sonraki","التغيير خلال 30 يوم: {0} كغم":"30 günde değişim: {0} kg","التقدم":"İlerleme","التمارين":"Egzersizler","الجولات":"Setler","الحجم":"Hacim","الحجم الأسبوعي":"Haftalık hacim","الخطوات":"Adımlar","الخطوات تنقرأ من Health Connect.":"Adımlar Health Connect'ten okunur.","الراحة الافتراضية (ثانية)":"Varsayılan dinlenme (saniye)","الربط يشتغل بنسخة الأندرويد (المرحلة الجاية): يقرأ الخطوات والنبض والنوم من ساعة Fitbit، ويكتب تماريني هناك.":"Bağlantı Android sürümünde çalışır (sonraki aşama): Fitbit'ten adım, nabız ve uykuyu okur, antrenmanlarını oraya yazar.","الروتينات":"Rutinler","السابق":"Önceki","السجل":"Geçmiş","الشرح بالإنكليزي حالياً.":"Açıklamalar şimdilik İngilizce.","العضلة":"Kas","العضلة الأساسية":"Ana kas","اللغة":"Dil","المجموع":"Toplam","المدة":"Süre","المظهر":"Görünüm","المعدل اليومي":"Günlük ortalama","المفضلة":"Favoriler","النسخة الاحتياطية":"Yedek","النوع":"Tür","الهدف: {0}":"hedef: {0}","الورك الخارجي":"Dış kalça","الورك الداخلي":"İç bacak","اليوم":"Bugün","انحفظ الروتين":"Rutin kaydedildi","انحفظت الأهداف":"Hedefler kaydedildi","انحفظت الخطوات":"Adımlar kaydedildi","انسخ النسخة الاحتياطية":"Yedeği kopyala","انسخت. الصقها بملاحظة أو رسالة لنفسك.":"Kopyalandı. Bir nota ya da kendine mesaja yapıştır.","انضاف «{0}» لروتيناتك":"“{0}” rutinlerine eklendi","انضاف التمرين":"Egzersiz eklendi","انضاف لـ {0}":"{0} rutinine eklendi","انضاف للتمرين":"Antrenmana eklendi","بار":"Halter","بار EZ":"EZ bar","باقي {0} جولة ما خلصتها. تنهي التمرين؟":"{0} set bitmedi. Antrenman bitirilsin mi?","بالبيت بدون أدوات":"Evde ekipmansız","باورلفتنك":"Powerlifting","بايسبس":"Biseps","بدون أدوات":"Ekipmansız","بطن":"Karın","بلايومترك":"Pliometrik","بنسخة الأندرويد تنقرأ الخطوات وحدها من Health Connect (ساعة Fitbit). هنا تكتبها بيدك.":"Android sürümünde adımlar Health Connect'ten (Fitbit) kendiliğinden gelir. Burada elle girersin.","بياناتك ما وصلت بعد. انتظر شوية وحاول مرة ثانية.":"Verilerin henüz yüklenmedi. Biraz bekleyip tekrar dene.","بياناتك محفوظة بحسابك بـ Claude. انسخ نسخة احتياطية حتى تنقلها لنسخة الأندرويد.":"Verilerin Claude hesabında kayıtlı. Android sürümüne taşımak için yedeği kopyala.","بياناتك محفوظة على هذا الجهاز فقط. خذ نسخة احتياطية بين فترة وفترة.":"Verilerin yalnızca bu cihazda. Arada bir yedek al.","بين 10 و20 جولة بالأسبوع لكل عضلة مدى شائع للبناء.":"Kas başına haftada 10 ila 20 set, kas geliştirmek için yaygın bir aralıktır.","تحذف الروتين «{0}»؟":"“{0}” rutini silinsin mi?","تحذف هذا التمرين من السجل؟":"Bu antrenman geçmişten silinsin mi?","تحذف هذا التمرين؟ التمارين المسجلة تبقى.":"Bu egzersiz silinsin mi? Kayıtlı antrenmanlar kalır.","تخطّي":"Atla","ترابيس":"Trapez","ترايسبس":"Triseps","تشيل هذا التمرين من تمرين اليوم؟":"Bu egzersiz bugünkü antrenmandan çıkarılsın mı?","تصغير":"Küçült","تظهر هنا بعد أول تمرين بالأوزان.":"İlk ağırlık antrenmanından sonra burada görünür.","تعديل":"Düzenle","تعديل الروتين":"Rutini düzenle","تعذّر الحفظ على هذا الجهاز":"Bu cihaza kaydedilemedi","تعذّر الحفظ. تأكد من الاتصال.":"Kaydedilemedi. Bağlantını kontrol et.","تعذّر الوصول إلى بياناتك حتى الآن. ستظهر تلقائياً عند عودة الاتصال.":"Verilerine henüz ulaşılamadı. Bağlantı gelince görünecek.","تعذّر تحميل قائمة التمارين.":"Egzersiz listesi yüklenemedi.","تكرار":"Tekrar","تكرار فقط":"Sadece tekrar","تلغي التمرين بدون حفظ؟":"Antrenman kaydetmeden iptal edilsin mi?","تلقائي":"Otomatik","تمارين":"Antrenman","تمارين اليوم":"Bugünkü antrenmanlar","تمارين هذا اليوم":"Bu günün antrenmanları","تمام":"Tamam","تمرين":"Egzersiz","تمرين حر":"Serbest antrenman","تمرين خاص بيك":"Kendi egzersizin","ثواني":"Saniye","جاري تحميل التمارين…":"Egzersizler yükleniyor…","جارٍ المزامنة…":"Eşitleniyor…","جسم كامل للمبتدئين":"Yeni başlayanlar için tüm vücut","جهاز":"Makine","جولات":"Set","جولة":"set","حاول مرة ثانية":"Tekrar dene","حبل مطاطي":"Bant","حذف":"Sil","حفظ":"Kaydet","حفظ الأهداف":"Hedefleri kaydet","خطوات {0}":"{0} adımları","خطوات باليوم":"Günlük adım","خلصت الجولة":"Set bitti","خلصت الراحة. يلا الجولة الجاية!":"Dinlenme bitti. Sıradaki set!","داكن":"Koyu","دفع (Push)":"İtiş (Push)","دقائق":"Dakika","دقائق التمرين":"Antrenman dakikası","دقائق تمرين باليوم":"Günlük antrenman dakikası","دقيقة":"dk","دمبل":"Dambıl","راح أضيف {0} روتين و{1} تمرين من النسخة، وأبدّل الإعدادات. أكمل؟":"Yedekten {0} rutin ve {1} antrenman eklenecek, ayarlar değişecek. Devam edilsin mi?","راحة":"Dinlenme","رجعت بياناتك":"Verilerin geri yüklendi","رفعات أولمبية":"Olimpik kaldırış","رقبة":"Boyun","روتين جديد":"Yeni rutin","روتيناتك":"Rutinlerin","ساعد":"Ön kol","سترونغمان":"Strongman","سجلك":"Geçmişin","سحب (Pull)":"Çekiş (Pull)","سفلي (Lower)":"Alt vücut (Lower)","سمانة":"Baldır","شيل":"Çıkar","شيل التمرين":"Egzersizi çıkar","شيل من المفضلة":"Favorilerden çıkar","صدر":"Göğüs","صور وشرح التمارين من free-exercise-db (ملكية عامة).":"Egzersiz görselleri ve açıklamaları free-exercise-db'den (kamu malı).","طريقة الأداء":"Nasıl yapılır","طريقة التسجيل":"Kayıt şekli","طن":"ton","ظهر":"Sırt","ظهر عريض":"Kanat (lat)","عدد الجولات":"Set sayısı","عرض المزيد":"Daha fazla göster","عضلات مساعدة":"Yardımcı kaslar","عضلاتك هذا الأسبوع":"Bu hafta kasların","علوي (Upper)":"Üst vücut (Upper)","عندك تمرين شغّال. كمّله أو أنهيه أول.":"Devam eden bir antrenmanın var. Önce onu bitir.","غير متصل":"Çevrimdışı","فاتح":"Açık","فخذ أمامي":"Ön bacak","فخذ خلفي":"Arka bacak","فوم رولر":"Köpük rulo","فيديو بيوتيوب":"YouTube'da video","قدّمه":"Yukarı al","قريباً بهذي النسخة.":"Bu sürümde yakında.","قوالب جاهزة":"Hazır şablonlar","قوة":"Kuvvet","كارديو":"Kardiyo","كان {0} كغم":"önceki {0} kg","كرة تمارين":"Pilates topu","كرة طبية":"Sağlık topu","كرر هذا التمرين":"Bu antrenmanı tekrarla","كغم":"kg","كغم × تكرار":"kg × tekrar","كل الأدوات":"Tüm ekipman","كل الأنواع":"Tüm türler","كل العضلات":"Tüm kaslar","كم":"km","كمّل التمرين":"Antrenmana devam","كمّل: {0}":"Devam: {0}","كيبل":"Kablo","كيتلبيل":"Kettlebell","لجوه":"Aşağı al","لروتين":"Rutine","لفوق":"Yukarı al","للتمرين الحالي":"Mevcut antrenmana","للمفضلة":"Favorile","مؤخرة":"Kalça","مؤخرة وورك":"Kalça ve basen","ما أضفت تمارين بعد.":"Henüz egzersiz eklemedin.","ما تمرنت اليوم بعد. ابدأ تمرين حر أو اختر روتين.":"Bugün henüz antrenman yok. Serbest antrenman başlat ya da rutin seç.","ما سجلت ولا جولة. تلغي التمرين؟":"Hiç set kaydetmedin. Antrenman iptal edilsin mi?","ما عندك روتين بعد. اختر واحد من القوالب الجاهزة أو سوّي روتينك.":"Henüz rutinin yok. Hazır şablon seç ya da kendin oluştur.","ما عندي صورة لهذا التمرين":"Bu egzersiz için görsel yok","ما كدرت أنسخ تلقائياً. النص موجود بالمربع، انسخه بيدك.":"Otomatik kopyalanamadı. Metin kutuda, elle kopyala.","ما كو تمارين مسجلة بعد.":"Henüz kayıtlı antrenman yok.","ما كو تمرين مسجل بهذا اليوم.":"Bu gün kayıtlı antrenman yok.","ما لكيت تمرين بهذا البحث.":"Bu aramayla egzersiz bulunamadı.","مبتدئ":"Başlangıç","متقدم":"İleri","متوسط":"Orta","مثلاً: صدر وترايسبس":"ör. Göğüs ve triseps","محسوبة كأقصى رفعة تقديرية (1RM).":"Tahmini tek tekrar maksimum (1RM) olarak hesaplandı.","محفوظ على هذا الجهاز":"Bu cihazda kayıtlı","محفوظ على هذا الجهاز فقط":"Yalnızca bu cihazda kayıtlı","محفوظ في حسابك":"Hesabında kayıtlı","مشي":"Yürüyüş","معدل المدة":"Ortalama süre","منتصف الظهر":"Sırt ortası","هذا الشهر":"Bu ay","هذا مو ملف نسخة احتياطية صحيح":"Bu geçerli bir yedek değil","وزن × تكرار":"Ağırlık × tekrar","وزن الجسم":"Vücut ağırlığı","وزنك اليوم (كغم)":"Bugünkü kilon (kg)","وقت":"Süre","احفظ أو شارك الملف":"Dosyayı kaydet ya da paylaş","بعده ما انحفظ.":"Henüz kaydedilmedi.","ماكو إنترنت، راح أحاول بعدين.":"İnternet yok, sonra denerim.","إي، بدّلها":"Evet, değiştir","الحفظ بحساب Google":"Google hesabına kaydet","توقف الحفظ بحساب Google؟ النسخة الي بحسابك تبقى مثل ما هي.":"Google hesabına kaydetme durdurulsun mu? Hesabındaki kopya olduğu gibi kalır.","تحدّث التطبيق":"Uygulama güncellendi","حدّث هسه":"Şimdi güncelle","مربوط بحساب Google.":"Bir Google hesabına bağlı.","انحفظت بياناتك بحساب Google":"Verilerin Google hesabına kaydedildi","سجّل دخول من جديد":"Yeniden giriş yap","نزّل التحديث":"Güncellemeyi indir","يتوفر إصدار جديد من التطبيق يحتاج تثبيت.{0} راح ينزل ملف التثبيت، افتحه بعد ما يكمل. بياناتك تبقى.":"Uygulamanın kurulması gereken yeni bir sürümü var.{0} Kurulum dosyası inecek, bitince aç. Verilerin kalır.","راح يتحدث التطبيق بعد ما تخلص التمرين":"Uygulama antrenmanı bitirince güncellenecek","ما كدرت أتأكد من التحديثات. تأكد من الإنترنت.":"Güncellemeler kontrol edilemedi. İnternetini kontrol et.","ما كدرت أدخل لحساب Google. سجّل دخول من جديد من الإعدادات.":"Google hesabına erişilemedi. Ayarlardan yeniden giriş yap.","ما كمل تسجيل الدخول. إذا ما طلعت نافذة اختيار الحساب، أو طلعت رسالة خطأ من Google، فإعداد Google Cloud بعده ما كامل.":"Giriş tamamlanmadı. Hesap seçici çıkmadıysa ya da Google hata gösterdiyse, Google Cloud kurulumu henüz bitmemiş.","رجوع للنسخة المنصّبة":"Kurulu sürüme dön","ما كدرت أحفظ بحساب Google هسه، راح أحاول مع التغيير الجاي.":"Şu an Google'a kaydedilemedi; bir sonraki değişiklikte denerim.","ما رجعت النسخة الي بحسابك. تريد تبدلها ببيانات هذا الموبايل؟":"Hesabındaki kopyayı geri yüklemedin. Bu telefonun verileriyle değiştirilsin mi?","مربوط بحساب {0}. بياناتك تنحفظ بي بعد كل تغيير.":"{0} hesabına bağlı. Verilerin her değişiklikten sonra oraya kaydedilir.","احفظ هسه":"Şimdi kaydet","Google رفض الطلب. سجّل دخول من جديد من الإعدادات.":"Google isteği reddetti. Ayarlardan yeniden giriş yap.","جاري تنزيل التحديث…":"Güncelleme indiriliyor…","(رمز {0})":"(kod {0})","احفظ ملف النسخة":"Yedek dosyasını kaydet","آخر حفظ: {0} {1}.":"Son kayıt: {0} {1}.","لا، لا تربط الحساب":"Hayır, hesabı bağlama","خدمة Google Drive API مو مفعّلة بمشروعك على Google Cloud. فعّلها وحاول مرة ثانية.":"Google Cloud projende Google Drive API etkin değil. Etkinleştirip tekrar dene.","انربط الحساب. بياناتك تنحفظ بحساب Google بعد كل تغيير.":"Hesap bağlandı. Verilerin her değişiklikten sonra Google'a kaydedilir.","ماكو نسخة محفوظة بحساب Google هذا":"Bu Google hesabında kayıtlı kopya yok","التحديث جاهز":"Güncelleme hazır","سجّل دخول بحساب Google":"Google ile giriş yap","محفوظ على هذا الجهاز. الحفظ بحساب Google متوقف، شوف الإعدادات.":"Bu cihazda kayıtlı. Google kaydında sorun var, Ayarlar'a bak.","سجّل دخول بحساب Google مرة وحدة، وبعدها بياناتك تنحفظ بحسابك وحدها بعد كل تغيير. إذا بدّلت موبايلك، نصّب التطبيق وسجّل بنفس الحساب وترجع بياناتك.":"Google ile bir kez giriş yap, verilerin her değişiklikten sonra hesabına kaydedilir. Yeni telefonda uygulamayı kurup aynı hesapla giriş yaparak verilerini geri al.","محفوظ على هذا الجهاز وبحساب Google":"Bu cihazda ve Google hesabında kayıtlı","عندك نسخة بحساب Google؟":"Google hesabında kopyan var mı?","سجّل دخول وترجع تمارينك وروتيناتك.":"Antrenman ve rutinlerini geri almak için giriş yap.","أوقف الحفظ":"Kaydetmeyi durdur","بعدين":"Sonra","رجوع":"Geri dön","هذا الموبايل ما بيه خدمات Google Play، فما يكدر يربط حساب Google.":"Bu telefonda Google Play hizmetleri yok, Google hesabı bağlanamaz.","خلصت الراحة":"Dinlenme bitti","ما كدرت أحفظ الملف":"Dosya kaydedilemedi","حساب Google بعده ما مهيأ لهذا التطبيق. كمّل خطوات الإعداد بـ Google Cloud وحاول مرة ثانية.":"Google girişi bu uygulama için henüz ayarlanmadı. Google Cloud kurulumunu bitirip tekrar dene.","استعادة من Google":"Google'dan geri yükle","عندك آخر إصدار":"En son sürüm sende","انتهى إذن حساب Google. سجّل دخول من جديد من الإعدادات.":"Google izni sona erdi. Ayarlardan yeniden giriş yap.","مربوط بحساب {0}.":"{0} hesabına bağlı.","دوّر على تحديث":"Güncelleme ara","ترجع للنسخة الي نصبتها أول مرة؟ بياناتك ما تتأثر، والتحديثات الجديدة تنزل مرة ثانية من تطلع.":"İlk kurduğun sürüme dönülsün mü? Verilerin etkilenmez, yeni güncellemeler çıkınca yine iner.","بياناتك محفوظة على هذا الجهاز وبحساب Google. تكدر تاخذ ملف نسخة احتياطية هم.":"Verilerin bu cihazda ve Google hesabında kayıtlı. Ayrıca yedek dosyası da alabilirsin.","نزّلت تحديث جديد للتطبيق":"Yeni bir uygulama güncellemesi indirildi","توقف الحفظ بحساب Google":"Google'a kaydetme durduruldu","يلا الجولة الجاية: {0}":"Sıradaki set: {0}","أوقف":"Durdur"}};
+const TL=I18N[LANG]||null;
+const _t=(s,...a)=>{let r=(TL&&TL[s])||s;a.forEach((v,i)=>{r=r.split('{'+i+'}').join(v)});return r};
+document.documentElement.lang=LANG;if(LANG==='en'||LANG==='tr')document.documentElement.classList.add('xl');
+for(const el of $$('[data-t]'))el.textContent=_t(el.textContent.trim());
+for(const el of $$('[data-tl]'))el.setAttribute('aria-label',_t(el.dataset.tl));
+const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
+const DL=(()=>{try{if(new Intl.DateTimeFormat(LANG).resolvedOptions().locale.split('-')[0]===LANG)return LANG}catch{}return LANG==='ckb'?'ar':LANG})();
+const dtf=o=>{try{return new Intl.DateTimeFormat(DL+'-u-nu-latn',o)}catch{return new Intl.DateTimeFormat('en',o)}};
+const fWd=dtf({weekday:LANG==='en'||LANG==='tr'?'short':'narrow'}),fDM=dtf({day:'numeric',month:'short'}),fFull=dtf({weekday:'long',day:'numeric',month:'long'}),fMo=dtf({month:'short'});
+const N=(n,d=0)=>(+n||0).toLocaleString('en',{maximumFractionDigits:d});
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const cl=o=>JSON.parse(JSON.stringify(o));
+const ymd=d=>{d=new Date(d);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const pd=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const today=()=>ymd(Date.now());
+const addD=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return ymd(d)};
+const wkStart=s=>{const d=pd(s);d.setDate(d.getDate()-(d.getDay()+1)%7);return ymd(d)};
+const mmss=sec=>{sec=Math.max(0,Math.round(sec));const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),s=sec%60;return(h?h+':'+String(m).padStart(2,'0'):m)+':'+String(s).padStart(2,'0')};
+
+/* ---------- reference data ---------- */
+const MUS={ch:'صدر',sh:'أكتاف',tri:'ترايسبس',bi:'بايسبس',fo:'ساعد',la:'ظهر عريض',mb:'منتصف الظهر',lb:'أسفل الظهر',tr:'ترابيس',ab:'بطن',qu:'فخذ أمامي',ha:'فخذ خلفي',gl:'مؤخرة',abd:'الورك الخارجي',add:'الورك الداخلي',ca:'سمانة',ne:'رقبة'};
+const EQ={body:'بدون أدوات',bar:'بار',db:'دمبل',mac:'جهاز',cab:'كيبل',kb:'كيتلبيل',ez:'بار EZ',band:'حبل مطاطي',mb:'كرة طبية',eb:'كرة تمارين',fr:'فوم رولر',oth:'أخرى',none:'بدون أدوات'};
+const CAT={st:'قوة',car:'كارديو',str:'إطالة',ply:'بلايومترك',pl:'باورلفتنك',ol:'رفعات أولمبية',sm:'سترونغمان'};
+const LVL={1:'مبتدئ',2:'متوسط',3:'متقدم'};
+const TYP={w:'وزن × تكرار',r:'تكرار فقط',t:'وقت',c:'كارديو'};
+const GRP=[['صدر',['ch']],['ظهر',['la','mb','lb','tr']],['أكتاف',['sh']],['بايسبس',['bi']],['ترايسبس',['tri']],['ساعد',['fo']],['بطن',['ab']],['فخذ أمامي',['qu']],['فخذ خلفي',['ha']],['مؤخرة وورك',['gl','abd','add']],['سمانة',['ca']],['رقبة',['ne']]];
+const TPL=[
+ {n:'دفع (Push)',ex:[['Barbell_Bench_Press_-_Medium_Grip',4,'6-10',120],['Incline_Dumbbell_Press',3,'8-12',90],['Seated_Dumbbell_Press',3,'8-12',90],['Side_Lateral_Raise',3,'12-15',60],['Triceps_Pushdown',3,'10-12',60],['Cable_Rope_Overhead_Triceps_Extension',3,'10-12',60]]},
+ {n:'سحب (Pull)',ex:[['Pullups',3,'6-10',120],['Bent_Over_Barbell_Row',4,'6-10',120],['Wide-Grip_Lat_Pulldown',3,'8-12',90],['Seated_Cable_Rows',3,'10-12',90],['Face_Pull',3,'12-15',60],['Barbell_Curl',3,'8-12',60],['Hammer_Curls',3,'10-12',60]]},
+ {n:'أرجل (Legs)',ex:[['Barbell_Squat',4,'5-8',150],['Romanian_Deadlift',3,'8-10',120],['Leg_Press',3,'10-12',90],['Lying_Leg_Curls',3,'10-12',60],['Leg_Extensions',3,'12-15',60],['Standing_Calf_Raises',4,'12-15',60]]},
+ {n:'علوي (Upper)',ex:[['Barbell_Bench_Press_-_Medium_Grip',4,'6-10',120],['Bent_Over_Barbell_Row',4,'6-10',120],['Standing_Military_Press',3,'8-10',90],['Wide-Grip_Lat_Pulldown',3,'10-12',90],['Dumbbell_Bicep_Curl',3,'10-12',60],['Triceps_Pushdown',3,'10-12',60]]},
+ {n:'سفلي (Lower)',ex:[['Barbell_Squat',4,'5-8',150],['Romanian_Deadlift',3,'8-10',120],['Dumbbell_Lunges',3,'10-12',90],['Lying_Leg_Curls',3,'10-12',60],['Standing_Calf_Raises',4,'12-15',60],['Hanging_Leg_Raise',3,'10-15',60]]},
+ {n:'جسم كامل للمبتدئين',ex:[['Goblet_Squat',3,'10-12',90],['Barbell_Bench_Press_-_Medium_Grip',3,'8-10',90],['One-Arm_Dumbbell_Row',3,'10-12',90],['Dumbbell_Shoulder_Press',3,'10-12',90],['Romanian_Deadlift',3,'10-12',90],['Plank',3,'30-45',45]]},
+ {n:'بالبيت بدون أدوات',ex:[['Pushups',3,'10-20',60],['Bodyweight_Squat',3,'15-20',60],['Bodyweight_Walking_Lunge',3,'10-12',60],['Bench_Dips',3,'10-15',60],['Mountain_Climbers',3,'20-30',45],['Plank',3,'30-60',45]]},
+ {n:'مشي',ex:[['Walking_Treadmill',1,'30',0]]}
+];
+const IC={
+ play:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>',
+ plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+ x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+ ok:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+ star:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></svg>',
+ up:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 15l6-6 6 6"/></svg>',
+ dn:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>',
+ trash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>',
+ prev:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>',
+ next:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg>',
+ cloud:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a5 5 0 1 1 .9-9.9A6 6 0 0 1 19 10a4 4 0 0 1-1 7.9z"/><path d="M12 11v6M9.5 13.5L12 11l2.5 2.5"/></svg>',
+ heart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 5.6a5 5 0 0 0-7.1 0L12 7.3l-1.7-1.7a5 5 0 0 0-7.1 7.1L12 21.5l8.8-8.8a5 5 0 0 0 0-7.1z"/><path d="M3 12h4l2-3 3 6 2-3h3"/></svg>'
+};
+
+/* ---------- state ---------- */
+const S={ready:false,mode:'local',view:'today',sel:today(),prefs:defP(),routines:{},sessions:{}};
+function defP(){return{goalDays:4,goalSteps:8000,goalMin:45,rest:90,mode:'auto',steps:{},bw:[],favs:[],cx:[]}}
+function normP(p){const d=defP();p=p&&typeof p==='object'&&!Array.isArray(p)?p:{};for(const k in d){if(p[k]==null||typeof p[k]!==typeof d[k]||Array.isArray(p[k])!==Array.isArray(d[k]))p[k]=d[k]}return p}
+let EXL=[],EX={};
+const exOf=id=>EX[id]||S.prefs.cx.find(c=>c.id===id)||{id,n:String(id).replace(/_/g,' '),p:[],s:[],e:'oth',c:'st',i:[],im:0};
+const typ=x=>x.ty||(x.c==='car'?'c':x.c==='str'?'t':(x.e==='body'||x.e==='none')?(x.f==='st'?'t':'r'):'w');
+const exName=id=>exOf(id).n;
+const musTxt=x=>(x.p||[]).map(m=>_t(MUS[m]||m)).join('، ');
+const sList=()=>Object.values(S.sessions).filter(s=>s&&s.start&&Array.isArray(s.ex)).sort((a,b)=>b.start-a.start);
+const rList=()=>Object.values(S.routines).filter(r=>r&&Array.isArray(r.ex)).sort((a,b)=>(a.o??a.c??0)-(b.o??b.c??0));
+const sSets=s=>s.ex.reduce((a,e)=>a+(e.sets||[]).length,0);
+const sVol=s=>s.ex.reduce((a,e)=>a+(e.sets||[]).reduce((b,x)=>b+(+x.w||0)*(+x.r||0),0),0);
+const sDur=s=>Math.max(1,Math.round((s.end-s.start)/60000));
+const e1=(w,r)=>w>0&&r>0?w*(1+Math.min(r,12)/30):0;
+function hist(id){const o=[];for(const s of sList()){const e=s.ex.find(e=>e.x===id);if(e&&e.sets&&e.sets.length)o.push({s,e})}return o}
+const bestE1=(id,skip)=>{let b=0;for(const{s,e}of hist(id))if(s.id!==skip)for(const x of e.sets)b=Math.max(b,e1(+x.w,+x.r));return b};
+const setTxt=(x,t)=>t==='w'?`${N(x.w,2)}×${N(x.r)}`:t==='r'?`${N(x.r)}`:t==='t'?mmss(+x.s||0):`${N(x.d)}′${+x.km?' '+N(x.km,2)+'km':''}`;
+
+/* ---------- storage ---------- */
+let db=null,me=null,pP=false,pT=0;const G={p:0,r:0,s:0};const pend={r:new Map(),s:new Map()};
+const LSK='tamarini.data';
+function lsLoad(){try{const j=JSON.parse(localStorage.getItem(LSK)||'null');if(j){S.prefs=normP(j.prefs);S.routines=j.routines||{};S.sessions=j.sessions||{}}}catch{}}
+function lsSave(){try{localStorage.setItem(LSK,JSON.stringify({prefs:S.prefs,routines:S.routines,sessions:S.sessions}));gdSchedule()}catch{toast(_t('تعذّر الحفظ على هذا الجهاز'))}}
+const PP=()=>'data/users/'+me+'/prefs',RC=()=>'data/users/'+me+'/main/routines',SC=()=>'data/users/'+me+'/main/sessions';
+const werr=()=>toast(_t('تعذّر الحفظ. تأكد من الاتصال.'));
+function canW(k){if(S.mode!=='db'||G[k])return true;toast(_t('بياناتك ما وصلت بعد. انتظر شوية وحاول مرة ثانية.'));return false}
+function savePrefs(){if(S.mode!=='db')return lsSave();if(!canW('p'))return;pP=true;clearTimeout(pT);pT=setTimeout(async()=>{try{await db.doc(PP()).set(cl(S.prefs))}catch{werr()}pP=false},400)}
+async function wr(k,id,v){if(S.mode!=='db'){lsSave();return}pend[k].set(id,v);try{const ref=db.doc((k==='r'?RC():SC())+'/'+id);v?await ref.set(cl(v)):await ref.delete()}catch{werr()}finally{if(pend[k].get(id)===v)pend[k].delete(id)}}
+function putR(r){if(!canW('r'))return false;S.routines[r.id]=r;wr('r',r.id,r);return true}
+function delR(id){if(!canW('r'))return;delete S.routines[id];wr('r',id,null)}
+function putS(s){if(!canW('s'))return false;S.sessions[s.id]=s;wr('s',s.id,s);return true}
+function delS(id){if(!canW('s'))return;delete S.sessions[id];wr('s',id,null)}
+function applySnap(k,sn){const m={};for(const d of sn.docs)m[d.id]=cl(d.data());for(const[id,v]of pend[k]){if(v)m[id]=v;else delete m[id]}if(k==='r')S.routines=m;else S.sessions=m}
+function status(t){$('#status').textContent=t}
+
+async function loadEx(){
+ const el=$('#loading');
+ try{const r=await fetch('ex.json');if(!r.ok)throw 0;const rd=r.body&&r.body.getReader?r.body.getReader():null;let txt;
+  if(rd){const ch=[];let n=0;for(;;){const{done,value}=await rd.read();if(done)break;ch.push(value);n+=value.length;el.textContent=_t('جاري تحميل التمارين…')+' '+Math.round(n/1024)+' KB'}const b=new Uint8Array(n);let o=0;for(const c of ch){b.set(c,o);o+=c.length}txt=new TextDecoder().decode(b)}else txt=await r.text();
+  EXL=JSON.parse(txt);for(const x of EXL)EX[x.id]=x;return true}
+ catch{el.innerHTML=esc(_t('تعذّر تحميل قائمة التمارين.'))+' <button class="btn sm" data-a="reload">'+esc(_t('حاول مرة ثانية'))+'</button>';return false}
+}
+function startLocal(note){S.mode='local';lsLoad();status(note||_t('محفوظ على هذا الجهاز'));ready();if(NATIVE){appStatus();setTimeout(()=>checkUpdate(false),2500)}}
+async function boot(){
+ if(!await loadEx())return;
+ for(const x of EXL)x.h=(x.n+' '+x.p.map(m=>_t(MUS[m])).join(' ')+' '+_t(EQ[x.e]||'')).toLowerCase();
+ if(!window.claude||typeof window.claude.use!=='function'){startLocal();return}
+ let u=null;try{[db,u]=await Promise.all([window.claude.use('db'),window.claude.use('user')]);me=u?await u.id():null}catch{db=null}
+ if(!db||!me){startLocal(_t('محفوظ على هذا الجهاز فقط'));return}
+ S.mode='db';status(_t('جارٍ المزامنة…'));
+ const tm=setTimeout(()=>{if(!S.ready){status(_t('غير متصل'));toast(_t('تعذّر الوصول إلى بياناتك حتى الآن. ستظهر تلقائياً عند عودة الاتصال.'));ready()}},10000);
+ const chk=()=>{if(G.p&&G.r&&G.s){clearTimeout(tm);status(_t('محفوظ في حسابك'));if(!S.ready)ready()}};
+ db.doc(PP()).onSnapshot(sn=>{if(!pP&&sn.exists){S.prefs=normP(cl(sn.data()));applyMode()}if(!sn.metadata.fromCache)G.p=1;chk();if(S.ready)render()},()=>{G.p=1;chk()});
+ db.collection(RC()).onSnapshot(sn=>{applySnap('r',sn);if(!sn.metadata.fromCache)G.r=1;chk();if(S.ready)render()},()=>{G.r=1;chk()});
+ db.collection(SC()).onSnapshot(sn=>{applySnap('s',sn);if(!sn.metadata.fromCache)G.s=1;chk();if(S.ready)render()},()=>{G.s=1;chk()});
+}
+function ready(){S.ready=true;$('#loading').hidden=true;applyMode();wLoad();route();if(W)fab()}
+function applyMode(){const m=S.prefs.mode;document.documentElement.style.colorScheme=m==='light'||m==='dark'?m:''}
+
+/* ---------- ui helpers ---------- */
+let tT=0;
+function toast(m,act,fn){const t=$('#toast');$('#toastM').textContent=m;const b=$('#toastA');b.hidden=!act;b.textContent=act||'';b.onclick=()=>{t.hidden=true;fn&&fn()};t.hidden=false;clearTimeout(tT);tT=setTimeout(()=>t.hidden=true,act?6000:3200)}
+function ask(msg,btns){return new Promise(res=>{const d=document.createElement('div');d.className='ask';d.innerHTML=`<div role="dialog" aria-modal="true"><p></p><div class="row">${btns.map((b,i)=>`<button class="btn ${b.cls||''}" data-i="${i}">${esc(b.t)}</button>`).join('')}</div></div>`;$('p',d).textContent=msg;document.body.append(d);d.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b&&e.target!==d)return;d.remove();res(b?btns[b.dataset.i].v:null)});$('button',d).focus()})}
+const SH=[];
+function sheet(title,html,onClose){const ov=document.createElement('div');ov.className='ov';ov.innerHTML=`<div class="sh" role="dialog" aria-modal="true"><div class="shh"><h2></h2><button class="ib" data-a="shx" aria-label="${esc(_t('إغلاق'))}">${IC.x}</button></div><div class="shb">${html}</div></div>`;$('h2',ov).textContent=title;ov.addEventListener('click',e=>{if(e.target===ov)closeSheet()});ov._c=onClose;document.body.append(ov);SH.push(ov);return $('.shb',ov)}
+function closeSheet(){const o=SH.pop();if(o){o.remove();o._c&&o._c()}}
+const thumb=(x,cls='th')=>x.im?`<span class="${cls}" style="background-image:url(img/t${Math.floor(x.k/64)}.webp);background-position:${x.k%8/7*100}% ${Math.floor(x.k%64/8)/7*100}%"></span>`:`<span class="${cls}">${esc((x.n||'?').slice(0,1).toUpperCase())}</span>`;
+const anim=x=>x.im?`<div class="anim" role="img" aria-label="${esc(x.n)}" style="background-image:url(img/a${Math.floor(x.k/8)}.webp);--y:${x.k%8/7*100}%"></div>`:`<div class="noimg">${esc(_t('ما عندي صورة لهذا التمرين'))}</div>`;
+
+/* ---------- routing ---------- */
+const VIEWS=['today','library','routines','progress'];
+function route(){const h=location.hash.slice(1);S.view=VIEWS.includes(h)?h:'today';for(const v of VIEWS)$('#v-'+v).hidden=!S.ready||v!==S.view;for(const a of $$('#tabs a'))a.classList.toggle('on',a.dataset.v===S.view);render()}
+addEventListener('hashchange',()=>{while(SH.length)closeSheet();route();scrollTo(0,0)});
+function render(){if(!S.ready)return;({today:rToday,library:rLib,routines:rRout,progress:rProg})[S.view]();if(W){fab();if(!$('#wo').hidden)rWoHead()}}
+
+/* ---------- today ---------- */
+function dayMap(){const m={};for(const s of sList()){const d=ymd(s.start);(m[d]=m[d]||[]).push(s)}return m}
+function ring(vals){const R=[52,39,26],C=['var(--acc)','var(--acc2)','var(--acc3)'];return`<svg viewBox="0 0 120 120" aria-hidden="true">${R.map((r,i)=>{const p=Math.max(0,Math.min(100,vals[i]*100));return`<circle cx="60" cy="60" r="${r}" fill="none" stroke="${C[i]}" stroke-opacity=".2" stroke-width="11"/><circle cx="60" cy="60" r="${r}" fill="none" stroke="${C[i]}" stroke-width="11" stroke-linecap="round" pathLength="100" stroke-dasharray="${p} 100" transform="rotate(-90 60 60)"${p<=0?' stroke-opacity="0"':''}/>`}).join('')}</svg>`}
+function rToday(){
+ const P=S.prefs,T=today(),sel=S.sel,dm=dayMap(),ws=wkStart(sel),days=[...Array(7)].map((_,i)=>addD(ws,i));
+ const dayS=dm[sel]||[],mins=dayS.reduce((a,s)=>a+sDur(s),0),steps=+P.steps[sel]||0,wkDone=days.filter(d=>dm[d]).length;
+ const rs=rList();
+ let h=`<div class="card hero"><div class="row" style="margin-bottom:10px"><b class="grow" style="font-size:17px;font-weight:600">${esc(fFull.format(pd(sel)))}</b>${sel!==T?`<button class="btn sm" style="background:#ffffff14;border:0;color:#f3f1ec" data-a="day" data-d="${T}">${esc(_t('اليوم'))}</button>`:''}</div>
+ <div class="wk"><button class="ib" data-a="wk" data-n="-7" aria-label="${esc(_t('الأسبوع السابق'))}">${IC.prev}</button><div class="days">${days.map(d=>`<button class="dy${dm[d]?' has':''}${d===T?' now':''}${d===sel?' sel':''}" data-a="day" data-d="${d}"><span>${esc(fWd.format(pd(d)))}</span><b>${pd(d).getDate()}</b><i></i></button>`).join('')}</div><button class="ib" data-a="wk" data-n="7" aria-label="${esc(_t('الأسبوع التالي'))}">${IC.next}</button></div>
+ <div class="rings">${ring([mins/P.goalMin,steps/P.goalSteps,wkDone/P.goalDays])}<div class="lg">
+  <div><span style="color:var(--acc)">${esc(_t('دقائق التمرين'))}</span><b>${N(mins)}<small>/ ${N(P.goalMin)}</small></b></div>
+  <div><span style="color:var(--acc2)">${esc(_t('الخطوات'))}</span><b>${N(steps)}<small>/ ${N(P.goalSteps)}</small></b></div>
+  <div><span style="color:var(--acc3)">${esc(_t('أيام هذا الأسبوع'))}</span><b>${wkDone}<small>/ ${P.goalDays}</small></b></div></div></div>
+ <div class="qs scroll">${W?`<button class="btn pri" data-a="resume">${IC.play}${esc(_t('كمّل التمرين'))}</button>`:`<button class="btn pri" data-a="free">${IC.play}${esc(_t('تمرين حر'))}</button>`}${rs.map(r=>`<button class="btn" data-a="startR" data-id="${esc(r.id)}">${esc(r.name)}</button>`).join('')}${rs.length?'':`<a class="btn" href="#routines">${esc(_t('اختر روتين جاهز'))}</a>`}</div></div>`;
+ h+=`<div class="card"><div class="ch"><h2>${esc(sel===T?_t('تمارين اليوم'):_t('تمارين هذا اليوم'))}</h2></div>${dayS.length?dayS.map(sesRow).join(''):`<p class="empty">${esc(sel===T?_t('ما تمرنت اليوم بعد. ابدأ تمرين حر أو اختر روتين.'):_t('ما كو تمرين مسجل بهذا اليوم.'))}</p>`}</div>`;
+ // muscles this week
+ const cnt=GRP.map(g=>0);for(const d of days)for(const s of dm[d]||[])for(const e of s.ex){const x=exOf(e.x);GRP.forEach((g,i)=>{if((x.p||[]).some(m=>g[1].includes(m)))cnt[i]+=(e.sets||[]).length})}
+ const mx=Math.max(10,...cnt);
+ h+=`<div class="card"><div class="ch"><h2>${esc(_t('عضلاتك هذا الأسبوع'))}</h2><small>${esc(_t('عدد الجولات'))}</small></div><div class="mb">${GRP.map((g,i)=>`<div class="mr${cnt[i]?'':' z'}"><span>${esc(_t(g[0]))}</span><span class="tr"><i style="width:${cnt[i]/mx*100}%"></i></span><b>${cnt[i]}</b></div>`).join('')}</div><p class="mut" style="font-size:13px;margin:10px 0 0">${esc(_t('بين 10 و20 جولة بالأسبوع لكل عضلة مدى شائع للبناء.'))}</p></div>`;
+ // steps
+ const d15=[...Array(15)].map((_,i)=>addD(sel,i-14)),sv=d15.map(d=>+P.steps[d]||0),smx=Math.max(P.goalSteps,...sv),fill=sv.filter(v=>v>0),avg=fill.length?fill.reduce((a,b)=>a+b,0)/fill.length:0;
+ h+=`<div class="card"><div class="ch"><h2>${esc(_t('الخطوات'))}</h2><small>${esc(_t('آخر 15 يوم'))}</small></div>
+ <div class="bars">${sv.map((v,i)=>`<div title="${esc(fDM.format(pd(d15[i])))}: ${N(v)}"><u>${v?N(v/1000,1)+'k':''}</u><i class="${v>=P.goalSteps?'':'lo'}" style="height:${v/smx*100}%"></i></div>`).join('')}</div>
+ <div class="bx">${d15.map((d,i)=>`<span>${i%2?'':pd(d).getDate()}</span>`).join('')}</div>
+ <div class="figs" style="margin-top:12px"><div class="fig"><span>${esc(_t('المعدل اليومي'))}</span><b>${N(avg)}</b></div><div class="fig"><span>${esc(_t('المجموع'))}</span><b>${N(sv.reduce((a,b)=>a+b,0))}</b></div><div class="fig"><span>${esc(_t('أيام حققت الهدف'))}</span><b>${sv.filter(v=>v>=P.goalSteps).length}<small> / 15</small></b></div></div>
+ <div class="row" style="margin-top:12px"><input id="stIn" type="number" inputmode="numeric" min="0" class="grow" style="flex:1 1 140px" placeholder="${esc(_t('خطوات {0}',fDM.format(pd(sel))))}" value="${steps||''}"><button class="btn pri" data-a="stSave">${esc(_t('حفظ'))}</button></div>
+ <p class="mut" style="font-size:13px;margin:8px 0 0">${esc(NATIVE?_t('الخطوات تنقرأ من Health Connect.'):_t('بنسخة الأندرويد تنقرأ الخطوات وحدها من Health Connect (ساعة Fitbit). هنا تكتبها بيدك.'))}</p></div>`;
+ if(GD()&&!gdCfg().on&&!hasData())h=`<div class="card hc">${IC.cloud}<div class="grow"><b>${esc(_t('عندك نسخة بحساب Google؟'))}</b><p class="mut" style="margin:2px 0 8px;font-size:14px">${esc(_t('سجّل دخول وترجع تمارينك وروتيناتك.'))}</p><button class="btn pri sm" data-a="gdLink">${esc(_t('سجّل دخول بحساب Google'))}</button></div></div>`+h;
+ $('#v-today').innerHTML=h;
+}
+function sesRow(s){const d=new Date(s.start);return`<button class="ses" data-a="ses" data-id="${esc(s.id)}"><span class="dt"><b>${d.getDate()}</b>${esc(fMo.format(d))}</span><span class="t"><b>${esc(s.name)}</b><small>${esc(_t('{0} دقيقة · {1} جولة · {2} كغم',N(sDur(s)),N(sSets(s)),N(sVol(s))))}</small></span></button>`}
+
+/* ---------- library ---------- */
+const LF={q:'',m:'',e:'',c:'',fav:0,n:40};
+function filt(F){const q=F.q.trim().toLowerCase().split(/\s+/).filter(Boolean),fav=new Set(S.prefs.favs);const all=EXL.concat(S.prefs.cx.map(c=>({...c,h:(c.n+' '+(c.p||[]).map(m=>_t(MUS[m])).join(' ')).toLowerCase()})));
+ return all.filter(x=>(!F.m||(x.p||[]).includes(F.m))&&(!F.e||x.e===F.e||(F.e==='body'&&x.e==='none'))&&(!F.c||x.c===F.c)&&(!F.fav||fav.has(x.id))&&q.every(w=>x.h.includes(w)))}
+function selOpts(map,v,all){return`<option value="">${esc(all)}</option>`+Object.entries(map).filter(([k])=>k!=='none').map(([k,t])=>`<option value="${k}"${k===v?' selected':''}>${esc(_t(t))}</option>`).join('')}
+function exRow(x,pk){const fav=S.prefs.favs.includes(x.id);return`<button class="exr${pk?' pk'+(pk.has(x.id)?' on':''):''}" data-a="${pk?'pk':'ex'}" data-id="${esc(x.id)}">${thumb(x)}<span class="tx"><b dir="auto">${esc(x.n)}</b><small>${esc(musTxt(x)+' · '+_t(EQ[x.e]||'أخرى'))}</small></span>${pk?`<span class="ck">${pk.has(x.id)?IC.ok:''}</span>`:fav?`<span class="st on">${IC.star}</span>`:''}</button>`}
+function rLib(){
+ const v=$('#v-library');
+ if(!v.firstChild){v.innerHTML=`<div class="row"><input id="lq" type="search" class="grow" style="flex:1" placeholder="${esc(_t('ابحث: bench، squat، صدر…'))}" autocomplete="off"><button class="ib" id="lfav" data-a="lfav" aria-label="${esc(_t('المفضلة'))}" aria-pressed="false">${IC.star}</button></div>
+ <div class="flt"><select id="lm" aria-label="${esc(_t('العضلة'))}"></select><select id="le" aria-label="${esc(_t('الأداة'))}"></select><select id="lc" aria-label="${esc(_t('النوع'))}"></select></div>
+ <div class="row" style="margin-bottom:10px"><small class="grow" id="lcount"></small><button class="btn sm" data-a="cxNew">${IC.plus}${esc(_t('تمرين خاص بيك'))}</button></div><div class="exl" id="ll"></div><div style="text-align:center;margin-top:12px"><button class="btn" data-a="lmore" id="lmore">${esc(_t('عرض المزيد'))}</button></div>`;
+  $('#lq').addEventListener('input',e=>{LF.q=e.target.value;LF.n=40;rLibList()});
+  for(const[id,k]of[['lm','m'],['le','e'],['lc','c']])$('#'+id).addEventListener('change',e=>{LF[k]=e.target.value;LF.n=40;rLibList()});}
+ $('#lm').innerHTML=selOpts(MUS,LF.m,_t('كل العضلات'));$('#le').innerHTML=selOpts(EQ,LF.e,_t('كل الأدوات'));$('#lc').innerHTML=selOpts(CAT,LF.c,_t('كل الأنواع'));
+ rLibList();
+}
+function rLibList(){const r=filt(LF);$('#lcount').textContent=_t('{0} تمرين',N(r.length));$('#ll').innerHTML=r.slice(0,LF.n).map(x=>exRow(x)).join('')||`<p class="empty">${esc(_t('ما لكيت تمرين بهذا البحث.'))}</p>`;$('#lmore').hidden=r.length<=LF.n;const f=$('#lfav');f.classList.toggle('on',!!LF.fav);f.style.color=LF.fav?'#f5a524':'';f.setAttribute('aria-pressed',LF.fav?'true':'false')}
+
+function exInfo(id){
+ const x=exOf(id),h=hist(id),t=typ(x),fav=S.prefs.favs.includes(id);
+ let s=anim(x)+`<div class="chips" style="margin:12px 0">${x.l?`<span class="chip">${esc(_t(LVL[x.l]))}</span>`:''}<span class="chip">${esc(_t(CAT[x.c]||'قوة'))}</span><span class="chip">${esc(_t(EQ[x.e]||'أخرى'))}</span><span class="chip">${esc(_t(TYP[t]))}</span></div>
+ <p style="margin:0 0 4px"><b>${esc(_t('العضلة الأساسية'))}:</b> ${esc(musTxt(x)||'—')}</p>${(x.s||[]).length?`<p class="mut" style="margin:0">${esc(_t('عضلات مساعدة'))}: ${esc(x.s.map(m=>_t(MUS[m]||m)).join('، '))}</p>`:''}
+ <div class="row" style="margin:14px 0"><button class="btn" data-a="fav" data-id="${esc(id)}">${IC.star}${esc(fav?_t('شيل من المفضلة'):_t('للمفضلة'))}</button><button class="btn" data-a="toR" data-id="${esc(id)}">${IC.plus}${esc(_t('لروتين'))}</button>${W?`<button class="btn pri" data-a="toW" data-id="${esc(id)}">${IC.plus}${esc(_t('للتمرين الحالي'))}</button>`:''}<a class="btn" href="https://www.youtube.com/results?search_query=${encodeURIComponent(x.n+' exercise form')}" target="_blank" rel="noopener">${esc(_t('فيديو بيوتيوب'))}</a></div>`;
+ if(h.length){const last=h[0],pts=h.slice(0,20).reverse().map(({s,e})=>({x:fDM.format(new Date(s.start)),y:t==='w'?Math.max(...e.sets.map(z=>e1(+z.w,+z.r))):t==='c'?e.sets.reduce((a,z)=>a+(+z.d||0),0):t==='t'?Math.max(...e.sets.map(z=>+z.s||0)):Math.max(...e.sets.map(z=>+z.r||0))}));
+  s+=`<div class="card"><div class="ch"><h3>${esc(_t('سجلك'))}</h3><small>${esc(_t('{0} مرة',h.length))}</small></div><p style="margin:0 0 6px">${esc(_t('آخر مرة'))} (${esc(fDM.format(new Date(last.s.start)))}): <b dir="ltr">${esc(last.e.sets.map(z=>setTxt(z,t)).join('  '))}</b></p>${t==='w'?`<p style="margin:0 0 8px">${esc(_t('أقصى رفعة تقديرية (1RM)'))}: <b>${N(bestE1(id),1)} ${esc(_t('كغم'))}</b></p>`:''}${pts.length>1?`<svg class="lc" data-pts="${esc(JSON.stringify(pts))}"></svg>`:''}</div>`}
+ if((x.i||[]).length)s+=`<h3 style="margin-top:8px">${esc(_t('طريقة الأداء'))}</h3><ol class="ins" dir="ltr" lang="en">${x.i.map(p=>`<li>${esc(p)}</li>`).join('')}</ol>${LANG!=='en'?`<p class="mut" style="font-size:13px">${esc(_t('الشرح بالإنكليزي حالياً.'))}</p>`:''}`;
+ if(x.cx)s+=`<button class="btn dng" data-a="cxDel" data-id="${esc(id)}">${IC.trash}${esc(_t('احذف هذا التمرين'))}</button>`;
+ const b=sheet(x.n,s);$('h2',b.parentNode).dir='auto';drawCharts(b);
+}
+
+/* ---------- picker ---------- */
+function picker(cb){const PK={sel:new Set(),q:'',m:'',n:40};
+ const b=sheet(_t('اختر التمارين'),`<input id="pq" type="search" placeholder="${esc(_t('ابحث'))}" autocomplete="off"><div class="flt" style="grid-template-columns:minmax(0,1fr) auto"><select id="pm">${selOpts(MUS,'',_t('كل العضلات'))}</select><button class="btn" id="pfav">${IC.star}${esc(_t('المفضلة'))}</button></div><div class="exl" id="pl"></div><div style="text-align:center;margin:12px 0"><button class="btn" id="pmore">${esc(_t('عرض المزيد'))}</button></div><div style="position:sticky;bottom:0;padding:10px 0;background:var(--bg)"><button class="btn pri" id="pgo" style="width:100%">${esc(_t('أضف'))}</button></div>`);
+ let fav=0;const draw=()=>{const r=filt({q:PK.q,m:PK.m,e:'',c:'',fav});$('#pl',b).innerHTML=r.slice(0,PK.n).map(x=>exRow(x,PK.sel)).join('')||`<p class="empty">${esc(_t('ما لكيت تمرين بهذا البحث.'))}</p>`;$('#pmore',b).hidden=r.length<=PK.n;$('#pgo',b).textContent=_t('أضف ({0})',PK.sel.size);$('#pgo',b).disabled=!PK.sel.size;$('#pfav',b).classList.toggle('pri',!!fav)};
+ $('#pq',b).addEventListener('input',e=>{PK.q=e.target.value;PK.n=40;draw()});$('#pm',b).addEventListener('change',e=>{PK.m=e.target.value;PK.n=40;draw()});
+ $('#pfav',b).onclick=()=>{fav=fav?0:1;draw()};$('#pmore',b).onclick=()=>{PK.n+=40;draw()};
+ b.addEventListener('click',e=>{const r=e.target.closest('[data-a=pk]');if(!r)return;e.stopPropagation();const id=r.dataset.id;PK.sel.has(id)?PK.sel.delete(id):PK.sel.add(id);draw()});
+ $('#pgo',b).onclick=()=>{const ids=[...PK.sel];closeSheet();cb(ids)};draw();setTimeout(()=>$('#pq',b).focus(),50)}
+
+/* ---------- routines ---------- */
+function lastDone(rid){const s=sList().find(s=>s.rid===rid);return s?s.start:0}
+function rRout(){
+ const rs=rList();
+ let h=`<div class="ch" style="margin-top:4px"><h2>${esc(_t('روتيناتك'))}</h2><button class="btn pri sm" data-a="rNew">${IC.plus}${esc(_t('روتين جديد'))}</button></div>`;
+ h+=rs.length?rs.map(r=>{const ld=lastDone(r.id);return`<div class="card rt"><div class="row"><h3 class="grow">${esc(r.name)}</h3><button class="btn sm" data-a="rEdit" data-id="${esc(r.id)}">${esc(_t('تعديل'))}</button><button class="btn pri sm" data-a="startR" data-id="${esc(r.id)}">${IC.play}${esc(_t('ابدأ'))}</button></div><p class="ex" dir="auto">${esc(r.ex.map(e=>exName(e.x)).join(' · '))}</p><small>${esc(_t('{0} تمرين',r.ex.length))}${ld?' · '+esc(_t('آخر مرة {0}',fDM.format(new Date(ld)))):''}</small></div>`}).join(''):`<div class="card empty">${esc(_t('ما عندك روتين بعد. اختر واحد من القوالب الجاهزة أو سوّي روتينك.'))}</div>`;
+ h+=`<h2 style="margin:22px 0 10px">${esc(_t('قوالب جاهزة'))}</h2><div class="tpl">${TPL.map((t,i)=>`<div class="card"><h3>${esc(_t(t.n))}</h3><small dir="auto">${esc(t.ex.map(e=>exName(e[0])).join(' · '))}</small><button class="btn sm" data-a="tplAdd" data-i="${i}">${IC.plus}${esc(_t('أضفه لروتيناتي'))}</button></div>`).join('')}</div>`;
+ $('#v-routines').innerHTML=h;
+}
+let RE=null;
+function rEdit(r){RE=r?cl(r):{id:uid(),name:'',ex:[],c:Date.now()};const isNew=!S.routines[RE.id];
+ const b=sheet(isNew?_t('روتين جديد'):_t('تعديل الروتين'),`<label class="fld"><span>${esc(_t('اسم الروتين'))}</span><input id="reN" maxlength="60" placeholder="${esc(_t('مثلاً: صدر وترايسبس'))}"></label><div id="reL"></div><button class="btn" data-a="reAdd" style="width:100%;margin:12px 0">${IC.plus}${esc(_t('أضف تمارين'))}</button><div class="row"><button class="btn pri grow" data-a="reSave">${esc(_t('حفظ'))}</button>${isNew?'':`<button class="btn dng" data-a="reDel">${IC.trash}${esc(_t('حذف'))}</button>`}</div>`);
+ $('#reN',b).value=RE.name;$('#reN',b).addEventListener('input',e=>RE.name=e.target.value);
+ b.addEventListener('input',e=>{const f=e.target.dataset.rf;if(!f)return;const i=+e.target.closest('[data-i]').dataset.i;RE.ex[i][f]=f==='reps'?e.target.value:+e.target.value||0});
+ b.addEventListener('change',e=>{if(e.target.dataset.rf==='rest'){const i=+e.target.closest('[data-i]').dataset.i;RE.ex[i].rest=+e.target.value}});
+ reList()}
+function reList(){const el=$('#reL');if(!el)return;const rests=[0,30,45,60,75,90,120,150,180,240];
+ el.innerHTML=RE.ex.length?RE.ex.map((e,i)=>{const x=exOf(e.x);return`<div class="rer" data-i="${i}">${x.im?thumb(x):'<span></span>'}<b dir="auto" style="font-weight:600;font-size:15px">${esc(x.n)}</b><span class="ac"><button class="ib" data-a="reUp" aria-label="${esc(_t('لفوق'))}">${IC.up}</button><button class="ib" data-a="reDn" aria-label="${esc(_t('لجوه'))}">${IC.dn}</button><button class="ib" data-a="reRm" aria-label="${esc(_t('شيل'))}">${IC.x}</button></span><div class="in"><label>${esc(_t('جولات'))}<input type="number" inputmode="numeric" min="1" max="12" data-rf="sets" value="${+e.sets||3}"></label><label>${esc(typ(x)==='t'?_t('ثواني'):typ(x)==='c'?_t('دقائق'):_t('تكرار'))}<input data-rf="reps" maxlength="9" value="${esc(e.reps||'')}" placeholder="8-12"></label><label>${esc(_t('راحة'))}<select data-rf="rest">${rests.map(s=>`<option value="${s}"${s===(e.rest??S.prefs.rest)?' selected':''}>${s?mmss(s):'—'}</option>`).join('')}</select></label></div></div>`}).join(''):`<p class="empty">${esc(_t('أضف تمارين لهذا الروتين.'))}</p>`}
+
+/* ---------- workout ---------- */
+let W=null,AC=null,tick=0;const WK='tamarini.active';
+function wSave(){try{W?localStorage.setItem(WK,JSON.stringify(W)):localStorage.removeItem(WK)}catch{}}
+function wLoad(){try{const w=JSON.parse(localStorage.getItem(WK)||'null');W=w&&Array.isArray(w.ex)?w:null}catch{W=null}}
+const nSet=()=>({w:'',r:'',s:'',d:'',km:'',ok:0});
+const wEx=(x,n=3,tg='',rest)=>({x,t:typ(exOf(x)),tg,rest:rest??S.prefs.rest,sets:Array.from({length:Math.max(1,Math.min(12,+n||3))},nSet)});
+function startWo(r){if(W){openWo();toast(_t('عندك تمرين شغّال. كمّله أو أنهيه أول.'));return}
+ W={id:uid(),name:r?r.name:_t('تمرين حر'),rid:r?r.id:'',start:Date.now(),cur:0,rEnd:0,rDur:0,ex:r?r.ex.filter(e=>e&&e.x).map(e=>wEx(e.x,e.sets,e.reps,e.rest)):[]};wSave();openWo();if(!W.ex.length)picker(addToWo)}
+function addToWo(ids){if(!W||!ids.length)return;const n=W.ex.length;for(const id of ids)W.ex.push(wEx(id));W.cur=n;wSave();if($('#wo').hidden)openWo();else rWo()}
+function openWo(){awake(true);$('#wo').hidden=false;document.body.style.overflow='hidden';$('#fab').hidden=true;rWo();clearInterval(tick);tick=setInterval(wTick,500);wTick()}
+function minWo(){awake(false);$('#wo').hidden=true;document.body.style.overflow='';fab();render()}
+function fab(){const f=$('#fab');f.hidden=!W||!$('#wo').hidden;if(W)$('#fabT').textContent=_t('كمّل: {0}',W.name)}
+function wTick(){if(!W){clearInterval(tick);return}$('#woTime').textContent=mmss((Date.now()-W.start)/1000);if(!$('#wo').hidden||W.rEnd)restDraw()}
+function restDraw(){const r=$('#rest');if(!W||!W.rEnd){r.hidden=true;return}const left=(W.rEnd-Date.now())/1000;if(left<=0){W.rEnd=0;wSave();r.hidden=true;beep();buzz();toast(_t('خلصت الراحة. يلا الجولة الجاية!'));return}r.hidden=$('#wo').hidden;$('#restT').textContent=mmss(left);$('#restP').style.width=(100-left/W.rDur*100)+'%'}
+function beep(){try{if(!AC)return;const t=AC.currentTime;[0,.28].forEach(d=>{const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=880;g.gain.setValueAtTime(.0001,t+d);g.gain.exponentialRampToValueAtTime(.3,t+d+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d+.22);o.connect(g).connect(AC.destination);o.start(t+d);o.stop(t+d+.25)})}catch{}}
+function lastFor(id){for(const s of sList()){const e=s.ex.find(e=>e.x===id);if(e&&e.sets&&e.sets.length)return e}return null}
+const topReps=tg=>{const m=String(tg||'').match(/(\d+)\s*$/);return m?+m[1]:0};
+function sug(e){if(e.t!=='w')return null;const l=lastFor(e.x);if(!l)return null;const w=Math.max(...l.sets.map(z=>+z.w||0));if(!w)return null;const top=topReps(e.tg)||12;const up=l.sets.every(z=>(+z.r||0)>=top);return{w:up?w+(w>=40?2.5:1):w,up,l}}
+const FIELDS={w:['w','r'],r:['r'],t:['s'],c:['d','km']};
+function ph(e,j,f,sg){const l=sg?sg.l:lastFor(e.x),p=l&&(l.sets[j]||l.sets[l.sets.length-1]);if(f==='w'&&sg)return String(sg.w);if(p&&p[f])return String(p[f]);if((f==='r'||f==='s'||f==='d')&&e.tg){const m=String(e.tg).match(/\d+/);return m?m[0]:''}return''}
+function rWoHead(){$('#woName').textContent=W.name;$('#woSub').textContent=_t('{0} تمرين · {1} جولة خلصت',W.ex.length,W.ex.reduce((a,e)=>a+e.sets.filter(s=>s.ok).length,0))}
+function rWo(){if(!W)return;rWoHead();const e=W.ex[W.cur];
+ let h=`<div class="wcs scroll">${W.ex.map((x,i)=>{const dn=x.sets.length&&x.sets.every(s=>s.ok);return`<button class="wc${i===W.cur?' cur':''}${dn?' dn':''}" data-a="wgo" data-i="${i}" dir="auto">${i+1}. ${esc(exName(x.x))}</button>`}).join('')}<button class="wc" data-a="wadd">${esc('+ '+_t('تمرين'))}</button></div>`;
+ if(!e){h+=`<div class="empty" style="padding:40px 0"><p>${esc(_t('ما أضفت تمارين بعد.'))}</p><button class="btn pri" data-a="wadd">${IC.plus}${esc(_t('أضف تمارين'))}</button></div>`;$('#woBody').innerHTML=h;return}
+ const x=exOf(e.x),sg=sug(e),F=FIELDS[e.t],lb={w:_t('كغم'),r:_t('تكرار'),s:_t('ثواني'),d:_t('دقائق'),km:_t('كم')};
+ h+=anim(x)+`<div class="wn"><button data-a="ex" data-id="${esc(x.id)}" dir="auto">${esc(x.n)}</button></div><small>${esc(musTxt(x))}${e.tg?' · '+esc(_t('الهدف: {0}',e.tg)):''}</small>`;
+ if(sg)h+=`<div class="sug${sg.up?' up':''}">${esc(sg.up?_t('آخر مرة كملت كل التكرارات. جرّب {0} كغم اليوم.',N(sg.w,2)):_t('آخر مرة: {0}. حاول تزيد تكرار.',sg.l.sets.map(z=>setTxt(z,'w')).join('  ')))}</div>`;
+ h+=`<div class="sets"><div class="sr hd${F.length===1?' c1':''}"><span>#</span><span style="text-align:center">${esc(_t('السابق'))}</span>${F.map(f=>`<span style="text-align:center">${esc(lb[f])}</span>`).join('')}<span></span></div>`;
+ const l=lastFor(e.x);
+ e.sets.forEach((s,j)=>{const p=l&&l.sets[j];h+=`<div class="sr${F.length===1?' c1':''}${s.ok?' done':''}" data-j="${j}"><span class="n">${j+1}</span><span class="pv">${p?esc(setTxt(p,e.t)):'—'}</span>${F.map(f=>`<input type="number" inputmode="decimal" min="0" step="any" data-f="${f}" value="${esc(s[f])}" placeholder="${esc(ph(e,j,f,sg))}" aria-label="${esc(lb[f]+' '+(j+1))}">`).join('')}<button class="ok" data-a="wok" data-j="${j}" aria-label="${esc(_t('خلصت الجولة'))}">${IC.ok}</button></div>`});
+ h+=`</div><div class="row" style="margin-top:10px"><button class="btn sm" data-a="wsAdd">${IC.plus}${esc(_t('جولة'))}</button><button class="btn sm" data-a="wsRm" ${e.sets.length>1?'':'disabled'}>${esc('− '+_t('جولة'))}</button><span class="grow"></span><label class="row" style="gap:6px;font-size:14px">${esc(_t('راحة'))}<select data-a2="wrest" style="width:auto;min-height:36px;padding:4px 8px">${[0,30,45,60,75,90,120,150,180,240].map(v=>`<option value="${v}"${v===e.rest?' selected':''}>${v?mmss(v):'—'}</option>`).join('')}</select></label></div>
+ <div class="row" style="margin-top:18px"><button class="btn sm" data-a="wUp" ${W.cur?'':'disabled'}>${IC.up}${esc(_t('قدّمه'))}</button><button class="btn sm dng" data-a="wRm">${IC.trash}${esc(_t('شيل التمرين'))}</button><button class="btn sm dng" data-a="wCancel">${esc(_t('ألغِ التمرين'))}</button></div>`;
+ $('#woBody').innerHTML=h}
+$('#woBody').addEventListener('input',e=>{const f=e.target.dataset.f;if(!f||!W)return;const j=+e.target.closest('[data-j]').dataset.j;W.ex[W.cur].sets[j][f]=e.target.value;wSave()});
+$('#woBody').addEventListener('change',e=>{if(e.target.dataset.a2==='wrest'&&W){W.ex[W.cur].rest=+e.target.value;wSave()}});
+function wOk(j){const e=W.ex[W.cur],s=e.sets[j];
+ try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();AC.resume&&AC.resume()}catch{}
+ if(s.ok){s.ok=0;wSave();rWo();return}
+ const sg=sug(e);for(const f of FIELDS[e.t])if(s[f]===''||s[f]==null)s[f]=ph(e,j,f,sg);
+ const main=e.t==='w'?+s.r:e.t==='r'?+s.r:e.t==='t'?+s.s:+s.d;if(!(main>0)){toast(e.t==='t'?_t('اكتب الوقت بالثواني'):e.t==='c'?_t('اكتب الدقائق'):_t('اكتب عدد التكرارات'));return}
+ s.ok=1;const lastSet=W.cur===W.ex.length-1&&e.sets.every(z=>z.ok);
+ if(e.rest&&!lastSet){W.rEnd=Date.now()+e.rest*1000;W.rDur=e.rest}
+ if(e.sets.every(z=>z.ok)&&W.cur<W.ex.length-1&&!W.ex[W.cur+1].sets.some(z=>z.ok))setTimeout(()=>{if(W&&W.ex[W.cur]===e){W.cur++;wSave();rWo();$('#woBody').scrollTop=0}},600);
+ wSave();rWo();restDraw()}
+const clean=(s,t)=>{const o={};for(const f of FIELDS[t])o[f]=+s[f]||0;return o};
+async function finishWo(){
+ const done=W.ex.map(e=>({x:e.x,t:e.t,sets:e.sets.filter(s=>s.ok).map(s=>clean(s,e.t))})).filter(e=>e.sets.length);
+ if(!done.length){const v=await ask(_t('ما سجلت ولا جولة. تلغي التمرين؟'),[{t:_t('ألغِ التمرين'),v:1,cls:'dng'},{t:_t('ارجع'),v:0}]);if(v){W=null;wSave();closeWo()}return}
+ const left=W.ex.reduce((a,e)=>a+e.sets.filter(s=>!s.ok).length,0);
+ if(left){const v=await ask(_t('باقي {0} جولة ما خلصتها. تنهي التمرين؟',left),[{t:_t('أنهِ واحفظ'),v:1,cls:'pri'},{t:_t('ارجع'),v:0}]);if(!v)return}
+ const s={id:W.id,name:W.name,rid:W.rid,start:W.start,end:Date.now(),ex:done};
+ const prs=done.filter(e=>e.t==='w').map(e=>{const b=bestE1(e.x),m=Math.max(...e.sets.map(z=>e1(z.w,z.r)));return b>0&&m>b+.01?{x:e.x,m,b}:null}).filter(Boolean);
+ if(!putS(s))return;W=null;wSave();closeWo();S.sel=today();render();summary(s,prs)}
+function closeWo(){awake(false);restNote(false);clearInterval(tick);$('#wo').hidden=true;$('#rest').hidden=true;document.body.style.overflow='';fab();render()}
+function summary(s,prs){const b=sheet(_t('أحسنت! خلصت التمرين'),`<div class="figs"><div class="fig"><span>${esc(_t('المدة'))}</span><b>${N(sDur(s))}<small> ${esc(_t('دقيقة'))}</small></b></div><div class="fig"><span>${esc(_t('الجولات'))}</span><b>${N(sSets(s))}</b></div><div class="fig"><span>${esc(_t('الحجم'))}</span><b>${N(sVol(s))}<small> ${esc(_t('كغم'))}</small></b></div></div>${prs.length?`<h3 style="margin:18px 0 6px">${esc(_t('أرقام قياسية جديدة'))}</h3>${prs.map(p=>`<div class="pr"><span class="tx"><b dir="auto">${esc(exName(p.x))}</b><small>${esc(_t('كان {0} كغم',N(p.b,1)))}</small></span><b class="v" style="color:var(--acc)">${N(p.m,1)} ${esc(_t('كغم'))}</b></div>`).join('')}<p class="mut" style="font-size:13px">${esc(_t('محسوبة كأقصى رفعة تقديرية (1RM).'))}</p>`:''}<button class="btn pri" data-a="shx" style="width:100%;margin-top:16px">${esc(_t('تمام'))}</button>`)}
+
+/* ---------- session detail ---------- */
+function sesInfo(id){const s=S.sessions[id];if(!s)return;const d=new Date(s.start);
+ sheet(s.name,`<p class="mut" style="margin:0 0 12px">${esc(fFull.format(d))} · ${esc(d.toTimeString().slice(0,5))}</p><div class="figs"><div class="fig"><span>${esc(_t('المدة'))}</span><b>${N(sDur(s))}<small> ${esc(_t('دقيقة'))}</small></b></div><div class="fig"><span>${esc(_t('الجولات'))}</span><b>${N(sSets(s))}</b></div><div class="fig"><span>${esc(_t('الحجم'))}</span><b>${N(sVol(s))}<small> ${esc(_t('كغم'))}</small></b></div></div>
+ <div style="margin-top:14px">${s.ex.map(e=>{const x=exOf(e.x);return`<button class="exr" data-a="ex" data-id="${esc(x.id)}" style="margin-bottom:8px">${thumb(x)}<span class="tx"><b dir="auto">${esc(x.n)}</b><small dir="ltr" style="text-align:end">${esc(e.sets.map(z=>setTxt(z,e.t||typ(x))).join('   '))}</small></span></button>`}).join('')}</div>
+ <div class="row" style="margin-top:12px"><button class="btn pri grow" data-a="again" data-id="${esc(id)}">${IC.play}${esc(_t('كرر هذا التمرين'))}</button><button class="btn dng" data-a="sDel" data-id="${esc(id)}">${IC.trash}${esc(_t('حذف'))}</button></div>`)}
+
+/* ---------- progress ---------- */
+let HN=20;
+function rProg(){
+ const P=S.prefs,ss=sList(),T=today(),mk=T.slice(0,7),dm=dayMap();
+ const mo=ss.filter(s=>ymd(s.start).startsWith(mk)),mVol=mo.reduce((a,s)=>a+sVol(s),0),avgD=mo.length?mo.reduce((a,s)=>a+sDur(s),0)/mo.length:0;
+ let streak=0;{let w=wkStart(T);const cnt=w=>[...Array(7)].filter((_,i)=>dm[addD(w,i)]).length;if(cnt(w)<P.goalDays)w=addD(w,-7);while(cnt(w)>=P.goalDays){streak++;w=addD(w,-7)}}
+ let h=`<div class="card"><div class="ch"><h2>${esc(_t('هذا الشهر'))}</h2></div><div class="figs"><div class="fig"><span>${esc(_t('تمارين'))}</span><b>${mo.length}</b></div><div class="fig"><span>${esc(_t('الحجم'))}</span><b>${N(mVol/1000,1)}<small> ${esc(_t('طن'))}</small></b></div><div class="fig"><span>${esc(_t('معدل المدة'))}</span><b>${N(avgD)}<small> ${esc(_t('دقيقة'))}</small></b></div><div class="fig"><span>${esc(_t('أسابيع متتالية حققت الهدف'))}</span><b style="color:var(--acc)">${streak}</b></div></div></div>`;
+ // heatmap
+ const W0=addD(wkStart(T),-7*17),cells=[...Array(18*7)].map((_,i)=>addD(W0,i));
+ h+=`<div class="card"><div class="ch"><h2>${esc(_t('أيام التمرين'))}</h2><small>${esc(_t('آخر 18 أسبوع'))}</small></div><div class="heat">${cells.map(d=>{const n=(dm[d]||[]).reduce((a,s)=>a+sSets(s),0);return`<i class="${d>T?'f':n>=20?'l3':n>=10?'l2':n?'l1':''}" title="${esc(fDM.format(pd(d)))}${n?': '+n:''}"></i>`}).join('')}</div></div>`;
+ // weekly volume
+ const wks=[...Array(8)].map((_,i)=>addD(wkStart(T),-7*(7-i))),wv=wks.map(w=>[...Array(7)].reduce((a,_,i)=>a+(dm[addD(w,i)]||[]).reduce((b,s)=>b+sVol(s),0),0)),wmx=Math.max(1,...wv);
+ h+=`<div class="card"><div class="ch"><h2>${esc(_t('الحجم الأسبوعي'))}</h2><small>${esc(_t('كغم × تكرار'))}</small></div><div class="bars">${wv.map(v=>`<div><u>${v?N(v/1000,1)+'t':''}</u><i style="height:${v/wmx*100}%;background:var(--acc)"></i></div>`).join('')}</div><div class="bx">${wks.map(w=>`<span>${esc(fDM.format(pd(w)))}</span>`).join('')}</div></div>`;
+ // records
+ const best={};for(const s of ss)for(const e of s.ex)if((e.t||typ(exOf(e.x)))==='w')for(const z of e.sets){const v=e1(+z.w,+z.r);if(v&&(!best[e.x]||v>best[e.x].v))best[e.x]={v,w:+z.w,r:+z.r,d:s.start}}
+ const recs=Object.entries(best).sort((a,b)=>b[1].d-a[1].d).slice(0,12);
+ h+=`<div class="card"><div class="ch"><h2>${esc(_t('أرقامك القياسية'))}</h2><small>1RM</small></div>${recs.length?recs.map(([id,r])=>`<button class="pr" data-a="ex" data-id="${esc(id)}"><span class="tx"><b dir="auto">${esc(exName(id))}</b><small>${esc(fDM.format(new Date(r.d)))} · <span dir="ltr">${N(r.w,2)}×${r.r}</span></small></span><b class="v">${N(r.v,1)}</b></button>`).join(''):`<p class="empty">${esc(_t('تظهر هنا بعد أول تمرين بالأوزان.'))}</p>`}</div>`;
+ // body weight
+ const bw=P.bw.filter(b=>b&&b.d&&b.w).sort((a,b)=>a.d<b.d?-1:1),lw=bw[bw.length-1],fw=bw.find(b=>b.d>=addD(T,-30));
+ h+=`<div class="card"><div class="ch"><h2>${esc(_t('وزن الجسم'))}</h2>${lw?`<b style="font-size:22px">${N(lw.w,1)} <small>${esc(_t('كغم'))}</small></b>`:''}</div>${bw.length>1?`<svg class="lc" data-pts="${esc(JSON.stringify(bw.slice(-30).map(b=>({x:fDM.format(pd(b.d)),y:b.w}))))}"></svg>`:''}${lw&&fw&&fw!==lw?`<p class="mut" style="margin:6px 0 0;font-size:14px">${esc(_t('التغيير خلال 30 يوم: {0} كغم',(lw.w-fw.w>0?'+':'')+N(lw.w-fw.w,1)))}</p>`:''}<div class="row" style="margin-top:12px"><input id="bwIn" type="number" inputmode="decimal" step="0.1" min="20" max="300" class="grow" style="flex:1 1 140px" placeholder="${esc(_t('وزنك اليوم (كغم)'))}"><button class="btn pri" data-a="bwSave">${esc(_t('حفظ'))}</button></div></div>`;
+ // history
+ h+=`<div class="card"><div class="ch"><h2>${esc(_t('السجل'))}</h2><small>${esc(_t('{0} تمرين',ss.length))}</small></div>${ss.length?ss.slice(0,HN).map(sesRow).join(''):`<p class="empty">${esc(_t('ما كو تمارين مسجلة بعد.'))}</p>`}${ss.length>HN?`<div style="text-align:center"><button class="btn" data-a="hmore">${esc(_t('عرض المزيد'))}</button></div>`:''}</div>`;
+ const v=$('#v-progress');v.innerHTML=h;drawCharts(v);
+}
+const ro=new ResizeObserver(es=>{for(const e of es)drawLine(e.target)});
+function drawCharts(root){for(const s of $$('svg.lc',root))ro.observe(s)}
+function drawLine(svg){let pts;try{pts=JSON.parse(svg.dataset.pts)}catch{return}const w=svg.clientWidth,h=svg.clientHeight;if(!w||pts.length<2)return;
+ const ys=pts.map(p=>p.y),lo=Math.min(...ys),hi=Math.max(...ys),pad=(hi-lo)*.15||1,y0=lo-pad,y1=hi+pad,L=8,R=w-8,Tp=14,B=h-24;
+ const X=i=>R-(i/(pts.length-1))*(R-L),Y=v=>B-(v-y0)/(y1-y0)*(B-Tp);
+ const ltr=getComputedStyle(svg).direction!=='rtl';const XX=i=>ltr?L+(i/(pts.length-1))*(R-L):X(i);
+ const d=pts.map((p,i)=>(i?'L':'M')+XX(i).toFixed(1)+' '+Y(p.y).toFixed(1)).join(' ');
+ const li=pts.length-1;
+ svg.setAttribute('viewBox',`0 0 ${w} ${h}`);
+ svg.innerHTML=`<line x1="${L}" x2="${R}" y1="${B}" y2="${B}" stroke="var(--line)"/><path d="${d}" fill="none" stroke="var(--acc)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>${pts.map((p,i)=>`<circle cx="${XX(i)}" cy="${Y(p.y)}" r="${i===li?4.5:2.5}" fill="var(--acc)"/>`).join('')}<text x="${XX(0)}" y="${h-6}" font-size="12" fill="var(--mut)" text-anchor="${ltr?'start':'end'}"></text><text x="${XX(li)}" y="${h-6}" font-size="12" fill="var(--mut)" text-anchor="${ltr?'end':'start'}"></text><text x="${XX(li)}" y="${Math.max(12,Y(pts[li].y)-9)}" font-size="13" font-weight="600" fill="var(--ink)" text-anchor="${ltr?'end':'start'}"></text>`;
+ const tx=svg.querySelectorAll('text');tx[0].textContent=pts[0].x;tx[1].textContent=pts[li].x;tx[2].textContent=N(pts[li].y,1)}
+
+/* ---------- settings ---------- */
+function prefsSheet(){const P=S.prefs;
+ const b=sheet(_t('الإعدادات'),`<label class="fld"><span>${esc(_t('اللغة'))}</span><select id="pLang">${LANGS.map(l=>`<option value="${l[0]}"${l[0]===LANG?' selected':''}>${l[1]}</option>`).join('')}</select></label>
+ <div class="fld"><span>${esc(_t('المظهر'))}</span><div class="seg" id="pMode">${[['auto','تلقائي'],['light','فاتح'],['dark','داكن']].map(m=>`<button data-m="${m[0]}" class="${P.mode===m[0]?'on':''}">${esc(_t(m[1]))}</button>`).join('')}</div></div>
+ <h3 style="margin:18px 0 10px">${esc(_t('أهدافك'))}</h3>
+ <div class="figs" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr))"><label class="fld"><span>${esc(_t('أيام تمرين بالأسبوع'))}</span><input id="gD" type="number" inputmode="numeric" min="1" max="7" value="${P.goalDays}"></label><label class="fld"><span>${esc(_t('خطوات باليوم'))}</span><input id="gS" type="number" inputmode="numeric" min="500" step="500" value="${P.goalSteps}"></label><label class="fld"><span>${esc(_t('دقائق تمرين باليوم'))}</span><input id="gM" type="number" inputmode="numeric" min="5" step="5" value="${P.goalMin}"></label><label class="fld"><span>${esc(_t('الراحة الافتراضية (ثانية)'))}</span><input id="gR" type="number" inputmode="numeric" min="0" step="15" value="${P.rest}"></label></div>
+ <button class="btn pri" id="gSave" style="width:100%">${esc(_t('حفظ الأهداف'))}</button>
+ <div class="card hc" style="margin-top:18px">${IC.heart}<div><b>Health Connect</b><p class="mut" style="margin:2px 0 0;font-size:14px">${esc(NATIVE?_t('قريباً بهذي النسخة.'):_t('الربط يشتغل بنسخة الأندرويد (المرحلة الجاية): يقرأ الخطوات والنبض والنوم من ساعة Fitbit، ويكتب تماريني هناك.'))}</p></div></div>
+ ${GD()?`<div class="card" style="margin-top:18px"><h3 style="margin-bottom:6px">${esc(_t('الحفظ بحساب Google'))}</h3><p id="gdInfo" class="mut" style="margin:0 0 12px;font-size:14px"></p><div class="row" id="gdActs"></div></div>`:''}
+ <h3 style="margin:18px 0 10px">${esc(_t('النسخة الاحتياطية'))}</h3>
+ <p class="mut" style="margin:0 0 10px;font-size:14px">${esc(S.mode==='db'?_t('بياناتك محفوظة بحسابك بـ Claude. انسخ نسخة احتياطية حتى تنقلها لنسخة الأندرويد.'):GD()&&gdCfg().on?_t('بياناتك محفوظة على هذا الجهاز وبحساب Google. تكدر تاخذ ملف نسخة احتياطية هم.'):_t('بياناتك محفوظة على هذا الجهاز فقط. خذ نسخة احتياطية بين فترة وفترة.'))}</p>
+ <div class="row">${NATIVE?`<button class="btn" id="bkSave">${esc(_t('احفظ ملف النسخة'))}</button>`:''}<button class="btn" id="bkCopy">${esc(_t('انسخ النسخة الاحتياطية'))}</button><label class="btn">${esc(_t('استعادة من ملف'))}<input type="file" id="bkFile" accept=".json,application/json,text/plain" hidden></label></div>
+ <textarea id="bkTxt" rows="3" style="margin-top:10px" placeholder="${esc(_t('أو الصق النسخة هنا'))}"></textarea><button class="btn" id="bkPaste" style="margin-top:8px">${esc(_t('استعادة من النص'))}</button>
+ ${UPD()?`<div class="row" style="margin-top:18px"><button class="btn" data-a="updCheck">${esc(_t('دوّر على تحديث'))}</button>${lget('updFiles')?`<button class="btn" data-a="updReset">${esc(_t('رجوع للنسخة المنصّبة'))}</button>`:''}</div>`:''}
+ <p class="mut" style="font-size:12px;margin-top:18px">Tamarini v${APP_V} · ${esc(_t('صور وشرح التمارين من free-exercise-db (ملكية عامة).'))}</p>`);
+ $('#pLang',b).onchange=e=>{try{localStorage.setItem('tamarini.lang',e.target.value)}catch{}location.reload()};
+ $('#pMode',b).onclick=e=>{const m=e.target.closest('[data-m]');if(!m)return;S.prefs.mode=m.dataset.m;applyMode();savePrefs();$$('#pMode button',b).forEach(x=>x.classList.toggle('on',x===m))};
+ $('#gSave',b).onclick=()=>{const v=(id,lo,hi,d)=>{const n=Math.round(+$(id,b).value);return n>=lo&&n<=hi?n:d};Object.assign(S.prefs,{goalDays:v('#gD',1,7,4),goalSteps:v('#gS',500,100000,8000),goalMin:v('#gM',5,600,45),rest:v('#gR',0,900,90)});savePrefs();closeSheet();render();toast(_t('انحفظت الأهداف'))};
+ rGd();if($('#bkSave',b))$('#bkSave',b).onclick=()=>saveFile('tamarini-backup-'+today()+'.json',backupJSON());
+ $('#bkCopy',b).onclick=async()=>{const t=backupJSON();try{await navigator.clipboard.writeText(t);toast(_t('انسخت. الصقها بملاحظة أو رسالة لنفسك.'))}catch{$('#bkTxt',b).value=t;$('#bkTxt',b).select();toast(_t('ما كدرت أنسخ تلقائياً. النص موجود بالمربع، انسخه بيدك.'))}};
+ $('#bkFile',b).onchange=async e=>{const f=e.target.files[0];if(f)restore(await f.text())};
+ $('#bkPaste',b).onclick=()=>restore($('#bkTxt',b).value)}
+async function restore(txt){let j=null;try{j=JSON.parse(txt)}catch{}if(await importData(j)){closeSheet();render()}}
+async function importData(j){
+ if(!j||j.app!=='tamarini'){toast(_t('هذا مو ملف نسخة احتياطية صحيح'));return false}
+ const rs=(j.routines||[]).filter(r=>r&&r.id&&Array.isArray(r.ex)),ss=(j.sessions||[]).filter(s=>s&&s.id&&s.start&&Array.isArray(s.ex));
+ const v=await ask(_t('راح أضيف {0} روتين و{1} تمرين من النسخة، وأبدّل الإعدادات. أكمل؟',rs.length,ss.length),[{t:_t('استعادة'),v:1,cls:'pri'},{t:_t('إلغاء'),v:0}]);if(!v)return false;
+ if(S.mode==='db'&&!(G.p&&G.r&&G.s)){canW('p');return false}
+ S.prefs=normP(j.prefs);applyMode();for(const r of rs)S.routines[r.id]=r;for(const s of ss)S.sessions[s.id]=s;
+ if(S.mode==='db'){savePrefs();for(const r of rs)wr('r',r.id,r);for(const s of ss)wr('s',s.id,s)}else lsSave();
+ toast(_t('رجعت بياناتك'));return true}
+
+function cxSheet(){const b=sheet(_t('تمرين خاص بيك'),`<label class="fld"><span>${esc(_t('الاسم'))}</span><input id="cxN" maxlength="60"></label><label class="fld"><span>${esc(_t('العضلة'))}</span><select id="cxM">${Object.entries(MUS).map(([k,t])=>`<option value="${k}">${esc(_t(t))}</option>`).join('')}</select></label><label class="fld"><span>${esc(_t('الأداة'))}</span><select id="cxE">${Object.entries(EQ).filter(([k])=>k!=='none').map(([k,t])=>`<option value="${k}">${esc(_t(t))}</option>`).join('')}</select></label><label class="fld"><span>${esc(_t('طريقة التسجيل'))}</span><select id="cxT">${Object.entries(TYP).map(([k,t])=>`<option value="${k}">${esc(_t(t))}</option>`).join('')}</select></label><button class="btn pri" id="cxS" style="width:100%">${esc(_t('حفظ'))}</button>`);
+ $('#cxS',b).onclick=()=>{const n=$('#cxN',b).value.trim();if(!n){toast(_t('اكتب اسم التمرين'));return}const t=$('#cxT',b).value;S.prefs.cx.push({id:'cx_'+uid(),n,p:[$('#cxM',b).value],s:[],e:$('#cxE',b).value,c:t==='c'?'car':'st',ty:t,cx:1,i:[],im:0});savePrefs();closeSheet();render();toast(_t('انضاف التمرين'))}}
+
+/* ---------- actions ---------- */
+document.addEventListener('click',async e=>{
+ const a=e.target.closest('[data-a]');if(!a)return;const A=a.dataset.a,id=a.dataset.id;
+ switch(A){
+  case 'reload':location.reload();break;
+  case 'shx':closeSheet();break;
+  case 'prefs':prefsSheet();break;
+  case 'day':S.sel=a.dataset.d;rToday();break;
+  case 'wk':S.sel=addD(S.sel,+a.dataset.n);rToday();break;
+  case 'stSave':{const v=Math.round(+$('#stIn').value);if(!(v>=0)||v>200000){toast(_t('اكتب رقم صحيح'));break}if(v)S.prefs.steps[S.sel]=v;else delete S.prefs.steps[S.sel];savePrefs();rToday();toast(_t('انحفظت الخطوات'));break}
+  case 'bwSave':{const v=+$('#bwIn').value;if(!(v>=20&&v<=300)){toast(_t('اكتب وزن صحيح'));break}const T=today();S.prefs.bw=S.prefs.bw.filter(b=>b.d!==T).concat({d:T,w:Math.round(v*10)/10});savePrefs();rProg();break}
+  case 'hmore':HN+=20;rProg();break;
+  case 'free':startWo(null);break;
+  case 'resume':openWo();break;
+  case 'startR':{const r=S.routines[id];if(r)startWo(r);break}
+  case 'ses':sesInfo(id);break;
+  case 'ex':exInfo(id);break;
+  case 'lfav':LF.fav=LF.fav?0:1;LF.n=40;rLibList();break;
+  case 'lmore':LF.n+=40;rLibList();break;
+  case 'cxNew':cxSheet();break;
+  case 'cxDel':{const v=await ask(_t('تحذف هذا التمرين؟ التمارين المسجلة تبقى.'),[{t:_t('حذف'),v:1,cls:'dng'},{t:_t('إلغاء'),v:0}]);if(v){S.prefs.cx=S.prefs.cx.filter(c=>c.id!==id);savePrefs();closeSheet();render()}break}
+  case 'fav':{const f=S.prefs.favs,i=f.indexOf(id);i<0?f.push(id):f.splice(i,1);savePrefs();closeSheet();exInfo(id);if(S.view==='library')rLibList();break}
+  case 'toW':closeSheet();addToWo([id]);toast(_t('انضاف للتمرين'));break;
+  case 'toR':{const rs=rList();const b=sheet(_t('أضف لروتين'),rs.map(r=>`<button class="btn" style="width:100%;margin-bottom:8px" data-a="toR2" data-id="${esc(r.id)}" data-x="${esc(id)}">${esc(r.name)}</button>`).join('')+`<button class="btn pri" style="width:100%" data-a="toR2" data-id="" data-x="${esc(id)}">${IC.plus}${esc(_t('روتين جديد'))}</button>`);break}
+  case 'toR2':{const x=a.dataset.x;closeSheet();closeSheet();if(id&&S.routines[id]){const r=cl(S.routines[id]);r.ex.push({x,sets:3,reps:'8-12',rest:S.prefs.rest});if(putR(r))toast(_t('انضاف لـ {0}',r.name))}else{rEdit(null);RE.ex.push({x,sets:3,reps:'8-12',rest:S.prefs.rest});reList()}break}
+  case 'rNew':rEdit(null);break;
+  case 'rEdit':rEdit(S.routines[id]);break;
+  case 'tplAdd':{const t=TPL[+a.dataset.i];const r={id:uid(),name:_t(t.n),c:Date.now(),ex:t.ex.filter(x=>EX[x[0]]).map(x=>({x:x[0],sets:x[1],reps:x[2],rest:x[3]}))};if(putR(r)){toast(_t('انضاف «{0}» لروتيناتك',r.name));rRout()}break}
+  case 'reAdd':picker(ids=>{for(const x of ids)RE.ex.push({x,sets:3,reps:'8-12',rest:S.prefs.rest});reList()});break;
+  case 'reUp':case 'reDn':case 'reRm':{const i=+a.closest('[data-i]').dataset.i,ex=RE.ex;if(A==='reRm')ex.splice(i,1);else{const j=A==='reUp'?i-1:i+1;if(j<0||j>=ex.length)break;[ex[i],ex[j]]=[ex[j],ex[i]]}reList();break}
+  case 'reSave':{RE.name=RE.name.trim();if(!RE.name){toast(_t('اكتب اسم الروتين'));break}if(!RE.ex.length){toast(_t('أضف تمرين واحد على الأقل'));break}if(putR(RE)){closeSheet();render();toast(_t('انحفظ الروتين'))}break}
+  case 'reDel':{const v=await ask(_t('تحذف الروتين «{0}»؟',RE.name),[{t:_t('حذف'),v:1,cls:'dng'},{t:_t('إلغاء'),v:0}]);if(v){delR(RE.id);closeSheet();render()}break}
+  case 'sDel':{const v=await ask(_t('تحذف هذا التمرين من السجل؟'),[{t:_t('حذف'),v:1,cls:'dng'},{t:_t('إلغاء'),v:0}]);if(v){delS(id);closeSheet();render()}break}
+  case 'again':{const s=S.sessions[id];if(!s)break;closeSheet();startWo({id:s.rid||'',name:s.name,ex:s.ex.map(e=>({x:e.x,sets:e.sets.length,reps:'',rest:S.prefs.rest}))});break}
+  // workout
+  case 'wmin':minWo();break;
+  case 'wgo':W.cur=+a.dataset.i;wSave();rWo();$('#woBody').scrollTop=0;break;
+  case 'wadd':picker(addToWo);break;
+  case 'wprev':if(W.cur>0){W.cur--;wSave();rWo();$('#woBody').scrollTop=0}break;
+  case 'wnext':if(W.cur<W.ex.length-1){W.cur++;wSave();rWo();$('#woBody').scrollTop=0}else picker(addToWo);break;
+  case 'wok':wOk(+a.dataset.j);break;
+  case 'wsAdd':W.ex[W.cur].sets.push(nSet());wSave();rWo();break;
+  case 'wsRm':{const s=W.ex[W.cur].sets;if(s.length>1){s.pop();wSave();rWo()}break}
+  case 'wUp':if(W.cur>0){const ex=W.ex,i=W.cur;[ex[i-1],ex[i]]=[ex[i],ex[i-1]];W.cur--;wSave();rWo()}break;
+  case 'wRm':{const v=await ask(_t('تشيل هذا التمرين من تمرين اليوم؟'),[{t:_t('شيل'),v:1,cls:'dng'},{t:_t('إلغاء'),v:0}]);if(v){W.ex.splice(W.cur,1);W.cur=Math.max(0,Math.min(W.cur,W.ex.length-1));wSave();rWo()}break}
+  case 'wCancel':{const v=await ask(_t('تلغي التمرين بدون حفظ؟'),[{t:_t('ألغِ التمرين'),v:1,cls:'dng'},{t:_t('ارجع'),v:0}]);if(v){W=null;wSave();closeWo()}break}
+  case 'wfin':finishWo();break;
+  case 'gdLink':gdLink();break;
+  case 'gdNow':gdWrite(true);break;
+  case 'gdRestore':gdRestore();break;
+  case 'gdUnlink':gdUnlink();break;
+  case 'updCheck':checkUpdate(true);break;
+  case 'updReset':updReset();break;
+  case 'rm15':if(W&&W.rEnd){W.rEnd=Math.max(Date.now()+1000,W.rEnd-15000);wSave();restDraw()}break;
+  case 'rp15':if(W&&W.rEnd){W.rEnd+=15000;W.rDur+=15;wSave();restDraw()}break;
+  case 'rskip':if(W){W.rEnd=0;wSave();restDraw()}break;
+ }
+});
+addEventListener('keydown',e=>{if(e.key==='Escape'){if($('.ask'))return;if(SH.length)closeSheet();else if(W&&!$('#wo').hidden)minWo()}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&W)restDraw()});
+/* ---------- Android app: self-update ---------- */
+const UPD_BASE='https://raw.githubusercontent.com/mzkr1/tamarini/main/update/';
+const UPD=()=>NATIVE&&/^https:\/\//.test(UPD_BASE)?UPD_BASE:null;
+const PL=n=>NATIVE&&window.Capacitor.isPluginAvailable&&window.Capacitor.isPluginAvailable(n)?window.Capacitor.Plugins[n]:null;
+const lget=k=>{try{return localStorage.getItem('tamarini.'+k)}catch{return null}};
+const lset=(k,v)=>{try{v==null?localStorage.removeItem('tamarini.'+k):localStorage.setItem('tamarini.'+k,v)}catch{}};
+const ljson=k=>{try{return JSON.parse(lget(k)||'null')}catch{return null}};
+let updBusy=false;
+async function sha256(buf){const h=await crypto.subtle.digest('SHA-256',buf);return[...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,'0')).join('')}
+function abToB64(buf){const u=new Uint8Array(buf);let s='';for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s)}
+function openExt(url){const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';document.body.append(a);a.click();a.remove()}
+async function checkUpdate(manual){
+ const base=UPD();if(!base||updBusy)return;updBusy=true;const P=window.Capacitor.Plugins;
+ try{
+  const j=await (await fetch(base+'version.json?t='+Date.now(),{cache:'no-store'})).json();
+  lset('updChecked',String(Date.now()));
+  const build=+((await P.App.getInfo()).build)||0;
+  if((j.native||0)>build){
+   if(manual||lget('updApkAsked')!==String(j.apkCode)){lset('updApkAsked',String(j.apkCode));
+    const ok=await ask(_t('يتوفر إصدار جديد من التطبيق يحتاج تثبيت.{0} راح ينزل ملف التثبيت، افتحه بعد ما يكمل. بياناتك تبقى.',j.notes?' '+j.notes+'.':''),[{t:_t('نزّل التحديث'),v:1,cls:'pri'},{t:_t('بعدين'),v:0}]);
+    if(ok)openExt(base+j.apk+'?v='+j.apkCode)}
+   return}
+  if(!(j.v>APP_V)||j.v<=(+lget('updBad')||0)){if(manual)toast(_t('عندك آخر إصدار'));return}
+  const pend=ljson('updReady');if(pend&&pend.v===j.v){toast(_t('التحديث جاهز'),_t('حدّث هسه'),applyUpdate);return}
+  if(manual)toast(_t('جاري تنزيل التحديث…'));
+  const FS=P.Filesystem,dir='bundles/'+j.v,prev=ljson('updFiles');
+  for(const f of j.files){
+   if(!/^[\w./-]+$/.test(f.p)||f.p.includes('..'))throw new Error('path');
+   let done=false;
+   if(prev&&prev.files&&prev.files.some(q=>q.p===f.p&&q.h===f.h)){try{await FS.copy({from:prev.dir+'/'+f.p,to:dir+'/'+f.p,directory:'DATA',toDirectory:'DATA'});done=true}catch{}}
+   if(!done){const r=await fetch(base+f.p+'?v='+j.v,{cache:'no-store'});if(!r.ok)throw new Error('http');const buf=await r.arrayBuffer();if(await sha256(buf)!==f.h)throw new Error('hash');
+    await FS.writeFile({path:dir+'/'+f.p,data:abToB64(buf),directory:'DATA',recursive:true})}}
+  const uri=(await FS.getUri({path:dir,directory:'DATA'})).uri;
+  lset('updReady',JSON.stringify({v:j.v,path:decodeURIComponent(uri.replace(/^file:\/\//,'')),dir,files:j.files,notes:j.notes||'',tries:0}));
+  toast(_t('نزّلت تحديث جديد للتطبيق'),_t('حدّث هسه'),applyUpdate);
+ }catch(e){if(manual)toast(_t('ما كدرت أتأكد من التحديثات. تأكد من الإنترنت.'))}
+ finally{updBusy=false}}
+function applyUpdate(){const u=ljson('updReady');if(!u||!(u.v>APP_V))return false;
+ if(W){toast(_t('راح يتحدث التطبيق بعد ما تخلص التمرين'));return false}
+ if(u.tries>=2){lset('updBad',String(u.v));lset('updReady',null);return false}
+ u.tries++;lset('updReady',JSON.stringify(u));window.Capacitor.Plugins.WebView.setServerBasePath({path:u.path});return true}
+async function bootUpdates(){
+ if(!NATIVE||!window.Capacitor.Plugins.WebView)return;const WV=window.Capacitor.Plugins.WebView,u=ljson('updReady');
+ if(u&&u.v===APP_V){lset('updFiles',JSON.stringify({dir:u.dir,files:u.files,v:u.v}));lset('updReady',null);
+  try{await WV.persistServerBasePath()}catch{}setTimeout(()=>toast(_t('تحدّث التطبيق')+(u.notes?': '+u.notes:'')),1500);cleanBundles(u.dir);return}
+ if(u&&u.v>APP_V&&!localStorage.getItem('tamarini.active')){if(applyUpdate())return}
+ else if(u&&!(u.v>APP_V))lset('updReady',null);
+ const cur=ljson('updFiles');if(cur&&cur.v>APP_V)lset('updFiles',null);
+ try{await WV.persistServerBasePath()}catch{}}
+async function cleanBundles(keep){try{const FS=window.Capacitor.Plugins.Filesystem,r=await FS.readdir({path:'bundles',directory:'DATA'});for(const f of r.files||[]){const n=typeof f==='string'?f:f.name;if('bundles/'+n!==keep)await FS.rmdir({path:'bundles/'+n,directory:'DATA',recursive:true}).catch(()=>{})}}catch{}}
+async function updReset(){
+ if(!await ask(_t('ترجع للنسخة الي نصبتها أول مرة؟ بياناتك ما تتأثر، والتحديثات الجديدة تنزل مرة ثانية من تطلع.'),[{t:_t('رجوع'),v:1,cls:'pri'},{t:_t('إلغاء'),v:0}]))return;
+ lset('updBad',String(APP_V));lset('updReady',null);lset('updFiles',null);
+ await window.Capacitor.Plugins.WebView.setServerAssetPath({path:'public'})}
+
+/* ---------- Android app: save in the user's Google account (hidden app folder of their Drive) ---------- */
+const GD=()=>PL('GoogleDrive');
+const GAPI='https://www.googleapis.com/',GFILE='tamarini-backup.json';
+const gdCfg=()=>ljson('gacct')||{};
+const gdSet=o=>lset('gacct',o?JSON.stringify(o):null);
+let gdT=null,gdBusy=false,gdAgain=false;
+const hasData=()=>sList().length>0||rList().length>0;
+function backupJSON(){return JSON.stringify({app:'tamarini',v:1,at:Date.now(),prefs:S.prefs,routines:Object.values(S.routines),sessions:Object.values(S.sessions)})}
+function gErr(code){return Object.assign(new Error(code),{code})}
+async function gToken(interactive){try{return (await GD().authorize({interactive:!!interactive})).token}catch(e){const x=gErr((e&&e.code)||'auth');x.status=e&&e.data&&e.data.status;throw x}}
+async function gFetch(path,opt,tok){
+ for(let i=0;i<2;i++){
+  let r;try{r=await fetch(GAPI+path,Object.assign({},opt,{headers:Object.assign({Authorization:'Bearer '+tok},opt&&opt.headers)}))}catch{throw gErr('network')}
+  if(r.status===401&&i===0){await GD().clearToken({token:tok}).catch(()=>{});tok=await gToken(false);continue}
+  if(r.status===404)throw gErr('gone');
+  if(r.status===403){let why='';try{why=JSON.stringify(await r.json())}catch{}throw gErr(/accessNotConfigured|SERVICE_DISABLED|has not been used/.test(why)?'api_off':'denied')}
+  if(!r.ok)throw gErr('http'+r.status);
+  return r}
+ throw gErr('auth')}
+async function gFind(tok){const q=encodeURIComponent(`name='${GFILE}' and trashed=false`);const j=await (await gFetch(`drive/v3/files?spaces=appDataFolder&q=${q}&orderBy=modifiedTime desc&fields=files(id,modifiedTime,size)`,{},tok)).json();return (j.files||[])[0]||null}
+async function gPut(tok,id,data){
+ if(id)return (await gFetch(`upload/drive/v3/files/${id}?uploadType=media&fields=id`,{method:'PATCH',headers:{'Content-Type':'application/json'},body:data},tok)).json();
+ const B='tamarini'+Date.now();
+ const body=`--${B}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify({name:GFILE,parents:['appDataFolder'],mimeType:'application/json'})}\r\n--${B}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${data}\r\n--${B}--`;
+ return (await gFetch('upload/drive/v3/files?uploadType=multipart&fields=id',{method:'POST',headers:{'Content-Type':'multipart/related; boundary='+B},body},tok)).json()}
+async function gEmail(tok){try{const j=await (await gFetch('drive/v3/about?fields=user(emailAddress)',{},tok)).json();return j.user&&j.user.emailAddress||''}catch{return''}}
+const gMsg=(c,e)=>({cancelled:_t('ما كمل تسجيل الدخول. إذا ما طلعت نافذة اختيار الحساب، أو طلعت رسالة خطأ من Google، فإعداد Google Cloud بعده ما كامل.'),not_configured:_t('حساب Google بعده ما مهيأ لهذا التطبيق. كمّل خطوات الإعداد بـ Google Cloud وحاول مرة ثانية.'),api_off:_t('خدمة Google Drive API مو مفعّلة بمشروعك على Google Cloud. فعّلها وحاول مرة ثانية.'),no_play:_t('هذا الموبايل ما بيه خدمات Google Play، فما يكدر يربط حساب Google.'),network:_t('ماكو إنترنت، راح أحاول بعدين.'),consent:_t('انتهى إذن حساب Google. سجّل دخول من جديد من الإعدادات.'),auth:_t('ما كدرت أدخل لحساب Google. سجّل دخول من جديد من الإعدادات.'),denied:_t('Google رفض الطلب. سجّل دخول من جديد من الإعدادات.')}[c]||_t('ما كدرت أحفظ بحساب Google هسه، راح أحاول مع التغيير الجاي.'))+(e&&e.status?' '+_t('(رمز {0})',e.status):'');
+function gdSchedule(){if(!GD()||!gdCfg().on)return;clearTimeout(gdT);gdT=setTimeout(()=>gdWrite(false),4000)}
+async function gdWrite(manual){
+ clearTimeout(gdT);gdT=null;const c=gdCfg();if(!GD()||!c.on)return false;
+ if(gdBusy){gdAgain=true;return false}
+ if(!manual&&!hasData()&&c.last)return false; // never let an automatic save replace a backup with an empty app
+ gdBusy=true;
+ try{const tok=await gToken(false);let id=c.fileId,r;
+  try{r=await gPut(tok,id,backupJSON())}catch(e){if(e.code!=='gone')throw e;id=null;r=await gPut(tok,null,backupJSON())}
+  const n=gdCfg();if(n.on){n.fileId=r.id||id;n.last=Date.now();n.err=null;gdSet(n)}
+  if(manual)toast(_t('انحفظت بياناتك بحساب Google'));return true}
+ catch(e){const code=(e&&e.code)||'io',n=gdCfg();if(n.on){n.err=code;gdSet(n)}if(manual||(!c.err&&code!=='network'))toast(gMsg(code));return false}
+ finally{gdBusy=false;rGd();appStatus();if(gdAgain){gdAgain=false;gdSchedule()}}}
+async function gdRead(interactive){let tok;try{tok=await gToken(interactive)}catch(e){await ask(gMsg(e.code,e),[{t:_t('تمام'),v:1,cls:'pri'}]);return null}
+ try{const[f,email]=await Promise.all([gFind(tok),gEmail(tok)]);const txt=f?await (await gFetch(`drive/v3/files/${f.id}?alt=media`,{},tok)).text():null;return{f,email,txt}}catch(e){toast(gMsg(e.code));return null}}
+// sign in; brings in the backup found in the account, then keeps saving to it
+async function gdLink(){
+ if(!GD()||gdBusy)return;gdBusy=true;let r;try{r=await gdRead(true)}finally{gdBusy=false}if(!r)return;
+ const prev=gdCfg();
+ if(r.f&&r.txt&&!(prev.on&&prev.fileId===r.f.id)){
+  let j=null;try{j=JSON.parse(r.txt)}catch{}
+  if(!(await importData(j))){
+   if(!hasData())return rGd();
+   if(!(await ask(_t('ما رجعت النسخة الي بحسابك. تريد تبدلها ببيانات هذا الموبايل؟'),[{t:_t('إي، بدّلها'),v:1,cls:'dng'},{t:_t('لا، لا تربط الحساب'),v:0}])))return rGd()}}
+ gdSet({on:true,email:r.email,fileId:r.f?r.f.id:null,last:prev.on?prev.last:0,err:null});
+ if(await gdWrite(false))toast(r.email?_t('مربوط بحساب {0}. بياناتك تنحفظ بي بعد كل تغيير.',r.email):_t('انربط الحساب. بياناتك تنحفظ بحساب Google بعد كل تغيير.'));
+ rGd();render()}
+async function gdRestore(){if(!GD()||gdBusy)return;const r=await gdRead(true);if(!r)return;if(!r.f||!r.txt){toast(_t('ماكو نسخة محفوظة بحساب Google هذا'));return}let j=null;try{j=JSON.parse(r.txt)}catch{}if(await importData(j))render()}
+async function gdUnlink(){if(!gdCfg().on)return;
+ if(!(await ask(_t('توقف الحفظ بحساب Google؟ النسخة الي بحسابك تبقى مثل ما هي.'),[{t:_t('أوقف'),v:1,cls:'dng'},{t:_t('إلغاء'),v:0}])))return;
+ clearTimeout(gdT);gdT=null;gdSet(null);rGd();appStatus();toast(_t('توقف الحفظ بحساب Google'))}
+function rGd(){
+ const info=$('#gdInfo'),acts=$('#gdActs');if(!info)return;const c=gdCfg();
+ if(!c.on){info.textContent=_t('سجّل دخول بحساب Google مرة وحدة، وبعدها بياناتك تنحفظ بحسابك وحدها بعد كل تغيير. إذا بدّلت موبايلك، نصّب التطبيق وسجّل بنفس الحساب وترجع بياناتك.');acts.innerHTML=`<button class="btn pri" data-a="gdLink">${esc(_t('سجّل دخول بحساب Google'))}</button>`;return}
+ const t=c.last?new Date(c.last):null,re=['consent','auth','denied'].includes(c.err);
+ info.textContent=(c.email?_t('مربوط بحساب {0}.',c.email):_t('مربوط بحساب Google.'))+' '+(t?_t('آخر حفظ: {0} {1}.',fDM.format(t),t.toTimeString().slice(0,5)):_t('بعده ما انحفظ.'))+(c.err?' ⚠ '+gMsg(c.err):'');
+ acts.innerHTML=`<button class="btn pri" data-a="gdNow">${esc(_t('احفظ هسه'))}</button><button class="btn" data-a="gdRestore">${esc(_t('استعادة من Google'))}</button>`+(re?`<button class="btn" data-a="gdLink">${esc(_t('سجّل دخول من جديد'))}</button>`:'')+`<button class="btn dng" data-a="gdUnlink">${esc(_t('أوقف الحفظ'))}</button>`}
+function appStatus(){if(S.mode!=='local')return;const c=gdCfg();status(c.on?(c.err?_t('محفوظ على هذا الجهاز. الحفظ بحساب Google متوقف، شوف الإعدادات.'):_t('محفوظ على هذا الجهاز وبحساب Google')):_t('محفوظ على هذا الجهاز'))}
+
+/* ---------- Android app: phone features ---------- */
+const LN=()=>PL('LocalNotifications');
+let lnAsked=false;
+async function restNote(on){const L=LN();if(!L)return;try{await L.cancel({notifications:[{id:7}]})}catch{}
+ if(!on||!W||!W.rEnd||W.rEnd-Date.now()<3000)return;
+ try{if(!lnAsked){lnAsked=true;const p=await L.checkPermissions();if(p.display!=='granted')await L.requestPermissions()}
+  const e=W.ex[W.cur+1]&&W.ex[W.cur].sets.every(s=>s.ok)?W.ex[W.cur+1]:W.ex[W.cur];
+  await L.schedule({notifications:[{id:7,title:_t('خلصت الراحة'),body:_t('يلا الجولة الجاية: {0}',exName(e.x)),schedule:{at:new Date(W.rEnd),allowWhileIdle:true}}]})}catch{}}
+function awake(on){const K=PL('KeepAwake');if(K)(on?K.keepAwake():K.allowSleep()).catch(()=>{})}
+function buzz(){const H=PL('Haptics');if(H)H.vibrate({duration:600}).catch(()=>{});else try{navigator.vibrate&&navigator.vibrate([300,120,300])}catch{}}
+async function saveFile(name,text){
+ const P=window.Capacitor.Plugins;
+ try{const r=await P.Filesystem.writeFile({path:name,data:text,directory:'CACHE',encoding:'utf8'});await P.Share.share({title:name,url:r.uri,dialogTitle:_t('احفظ أو شارك الملف')})}catch(e){if(!/cancel/i.test(String(e&&e.message||e)))toast(_t('ما كدرت أحفظ الملف'))}}
+if(NATIVE){const P=window.Capacitor.Plugins;
+ try{P.App&&P.App.addListener('backButton',()=>{
+  const a=$('.ask');if(a){const bs=a.querySelectorAll('[data-i]');bs[bs.length-1].click();return}
+  if(SH.length){closeSheet();return}
+  if(W&&!$('#wo').hidden){minWo();return}
+  if(S.view!=='today'){location.hash='today';return}
+  P.App.minimizeApp?P.App.minimizeApp():P.App.exitApp()})}catch{}
+ document.addEventListener('visibilitychange',()=>{
+  if(document.hidden){if(gdT)gdWrite(false);restNote(true)}
+  else{restNote(false);if(S.ready&&Date.now()-(+lget('updChecked')||0)>30*60e3)checkUpdate(false)}});
+ bootUpdates();
+}
+boot();
+}
+</script>
+</body>
+</html>

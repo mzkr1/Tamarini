@@ -1,0 +1,19 @@
+{
+  "appId": "app.tamarini.personal",
+  "appName": "Tamarini",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#17191e"
+  },
+  "plugins": {
+    "SystemBars": {
+      "insetsHandling": "css",
+      "style": "DARK",
+      "initialViewportFitValueHint": "cover"
+    },
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_tamarini",
+      "iconColor": "#FF5A36"
+    }
+  }
+}
