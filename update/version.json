@@ -1,9 +1,9 @@
 {
  "v": 2,
  "native": 2,
- "apkCode": 2,
+ "apkCode": 3,
  "apk": "tamarini.apk",
- "notes": "Health Connect: الخطوات والنبض والنوم من ساعة Fitbit، وحفظ التمارين هناك",
+ "notes": "أيقونة جديدة",
  "files": [
   {
    "p": "ex.json",
