@@ -4,4 +4,7 @@
     <string name="title_activity_main">Tamarini</string>
     <string name="package_name">app.tamarini.personal</string>
     <string name="custom_url_scheme">app.tamarini.personal</string>
+    <string name="hc_privacy_title">Tamarini and your health data</string>
+    <string name="hc_privacy_body">Tamarini reads your steps, distance, heart rate, resting heart rate, sleep and workouts from Health Connect (for example, what your Fitbit records) to show them next to your gym training. It saves your finished Tamarini workouts to Health Connect as exercise sessions.\n\nThe data is read only while the app is open and stays on this phone. Tamarini does not send health data anywhere. Your Google account backup holds only your routines, workouts, goals and the steps per day.\n\nYou can remove the access at any time in Health Connect.</string>
+    <string name="hc_privacy_ok">OK</string>
 </resources>

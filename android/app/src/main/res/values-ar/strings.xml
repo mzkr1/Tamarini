@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="hc_privacy_title">تماريني وبيانات صحتك</string>
+    <string name="hc_privacy_body">تماريني يقرا من Health Connect خطواتك والمسافة ونبض القلب ونبض الراحة والنوم والتمارين (مثلاً الي تسجلها ساعة Fitbit) حتى يعرضها يم تمارين الجم. ويحفظ تمارينك الي تخلصها بتماريني في Health Connect كجلسات تمرين.\n\nالبيانات تنقرا بس والتطبيق مفتوح، وتبقى على هذا الموبايل. تماريني ما يرسل بيانات صحتك لأي مكان. النسخة الي بحساب Google بيها بس الروتينات والتمارين والأهداف وعدد الخطوات لكل يوم.\n\nتكدر تشيل الإذن بأي وكت من Health Connect.</string>
+    <string name="hc_privacy_ok">تمام</string>
+</resources>
