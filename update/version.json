@@ -1,9 +1,9 @@
 {
- "v": 2,
- "native": 2,
- "apkCode": 3,
+ "v": 3,
+ "native": 4,
+ "apkCode": 4,
  "apk": "tamarini.apk",
- "notes": "أيقونة جديدة",
+ "notes": "إعدادات جديدة، وتشخيص Health Connect",
  "files": [
   {
    "p": "ex.json",
@@ -563,7 +563,7 @@
   },
   {
    "p": "index.html",
-   "h": "b9f5b06f55d8a7c13cbb039af31ac86c0a96164002caa6be696e013ccff347a5"
+   "h": "8ce5fea83dc32f08830993a137251f3b9ca7522b1345225d719cd556873fec30"
   }
  ]
 }

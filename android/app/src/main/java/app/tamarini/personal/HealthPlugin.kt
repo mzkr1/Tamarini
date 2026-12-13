@@ -182,32 +182,38 @@ class HealthPlugin : Plugin() {
             var d = first
             while (!d.isAfter(today)) { out[d.toString()] = JSObject().put("d", d.toString()); d = d.plusDays(1) }
 
-            val metrics = mutableSetOf<AggregateMetric<*>>()
-            if ("steps" in g) metrics += StepsRecord.COUNT_TOTAL
-            if ("dist" in g) metrics += DistanceRecord.DISTANCE_TOTAL
-            if ("hr" in g) { metrics += HeartRateRecord.BPM_AVG; metrics += HeartRateRecord.BPM_MIN; metrics += HeartRateRecord.BPM_MAX }
-            if ("rhr" in g) metrics += RestingHeartRateRecord.BPM_AVG
-            if (metrics.isNotEmpty()) {
-                val groups = c.aggregateGroupByPeriod(
-                    AggregateGroupByPeriodRequest(
-                        metrics = metrics,
-                        timeRangeFilter = TimeRangeFilter.between(first.atStartOfDay(), today.plusDays(1).atStartOfDay()),
-                        timeRangeSlicer = Period.ofDays(1),
-                    )
-                )
-                for (grp in groups) {
-                    val o = out[grp.startTime.toLocalDate().toString()] ?: continue
-                    val r = grp.result
-                    r[StepsRecord.COUNT_TOTAL]?.let { o.put("steps", it) }
-                    r[DistanceRecord.DISTANCE_TOTAL]?.let { o.put("m", Math.round(it.inMeters)) }
-                    r[HeartRateRecord.BPM_AVG]?.let { o.put("hrAvg", it) }
-                    r[HeartRateRecord.BPM_MIN]?.let { o.put("hrMin", it) }
-                    r[HeartRateRecord.BPM_MAX]?.let { o.put("hrMax", it) }
-                    r[RestingHeartRateRecord.BPM_AVG]?.let { o.put("rhr", it) }
+            // Each data type is read on its own, so one failure does not hide the rest; errs and src say what happened.
+            val errs = JSObject()
+            val src = JSObject()
+            val range = TimeRangeFilter.between(first.atStartOfDay(), today.plusDays(1).atStartOfDay())
+            val groups: List<Pair<String, Set<AggregateMetric<*>>>> = listOf(
+                "steps" to setOf(StepsRecord.COUNT_TOTAL),
+                "dist" to setOf(DistanceRecord.DISTANCE_TOTAL),
+                "hr" to setOf(HeartRateRecord.BPM_AVG, HeartRateRecord.BPM_MIN, HeartRateRecord.BPM_MAX),
+                "rhr" to setOf(RestingHeartRateRecord.BPM_AVG),
+            )
+            for ((key, metrics) in groups) {
+                if (key !in g) continue
+                try {
+                    val apps = linkedSetOf<String>()
+                    for (grp in c.aggregateGroupByPeriod(AggregateGroupByPeriodRequest(metrics = metrics, timeRangeFilter = range, timeRangeSlicer = Period.ofDays(1)))) {
+                        val o = out[grp.startTime.toLocalDate().toString()] ?: continue
+                        val r = grp.result
+                        for (dO in r.dataOrigins) apps += dO.packageName
+                        r[StepsRecord.COUNT_TOTAL]?.let { o.put("steps", it) }
+                        r[DistanceRecord.DISTANCE_TOTAL]?.let { o.put("m", Math.round(it.inMeters)) }
+                        r[HeartRateRecord.BPM_AVG]?.let { o.put("hrAvg", it) }
+                        r[HeartRateRecord.BPM_MIN]?.let { o.put("hrMin", it) }
+                        r[HeartRateRecord.BPM_MAX]?.let { o.put("hrMax", it) }
+                        r[RestingHeartRateRecord.BPM_AVG]?.let { o.put("rhr", it) }
+                    }
+                    src.put(key, JSArray(apps.toList()))
+                } catch (e: Exception) {
+                    errs.put(key, e.javaClass.simpleName + ": " + (e.message ?: ""))
                 }
             }
 
-            if ("sleep" in g) {
+            if ("sleep" in g) try {
                 // Nights that end inside the range; a night that started the evening before day one counts too.
                 val from = first.minusDays(1).atStartOfDay(zone).toInstant()
                 val to = today.plusDays(1).atStartOfDay(zone).toInstant()
@@ -240,17 +246,25 @@ class HealthPlugin : Plugin() {
                     out[day]!!.put("sl", a[0] / 60000).put("deep", a[1] / 60000).put("rem", a[2] / 60000)
                         .put("light", a[3] / 60000).put("wake", a[4] / 60000).put("bed", a[5]).put("up", a[6])
                 }
+                src.put("sleep", JSArray(sessions.map { it.metadata.dataOrigin.packageName }.distinct()))
+            } catch (e: Exception) {
+                errs.put("sleep", e.javaClass.simpleName + ": " + (e.message ?: ""))
             }
 
             val ex = JSArray()
-            if ("exR" in g) {
+            if ("exR" in g) try {
                 val own = context.packageName
+                val apps = linkedSetOf<String>()
                 for (s in readAll(ExerciseSessionRecord::class, first.atStartOfDay(zone).toInstant(), today.plusDays(1).atStartOfDay(zone).toInstant())) {
                     val app = s.metadata.dataOrigin.packageName
+                    apps += app
                     if (app == own) continue
                     ex.put(JSObject().put("id", s.metadata.id).put("s", s.startTime.toEpochMilli()).put("e", s.endTime.toEpochMilli())
                         .put("t", s.exerciseType).put("n", s.title ?: "").put("o", app))
                 }
+                src.put("ex", JSArray(apps.toList()))
+            } catch (e: Exception) {
+                errs.put("exR", e.javaClass.simpleName + ": " + (e.message ?: ""))
             }
 
             var last: JSObject? = null
@@ -266,6 +280,7 @@ class HealthPlugin : Plugin() {
             }
 
             val ret = JSObject().put("days", JSArray(out.values.toList())).put("ex", ex).put("granted", JSArray(g.toList()))
+                .put("src", src).put("errs", errs).put("sdk", android.os.Build.VERSION.SDK_INT)
             last?.let { ret.put("hrLast", it) }
             call.resolve(ret)
         }

@@ -1863,5 +1863,235 @@
   "Awake",
   "بەئاگا",
   "Uyanık"
+ ],
+ "الصق النسخة بالمربع أول": [
+  "Paste the backup in the box first",
+  "سەرەتا کۆپییەکە لە سندوقەکە دابنێ",
+  "Önce yedeği kutuya yapıştır"
+ ],
+ "التطبيق يدوّر على تحديث كل ما تفتحه والإنترنت موجود. التحديث ما يتطبق وانت بنص تمرين.": [
+  "The app looks for updates every time you open it while online. An update is never applied in the middle of a workout.",
+  "ئەپەکە هەر جارێک بیکەیتەوە و ئینتەرنێت هەبێت بەدوای نوێکردنەوەدا دەگەڕێت. نوێکردنەوە لە ناوەڕاستی ڕاهێنان جێبەجێ ناکرێت.",
+  "Uygulama her açıldığında internet varsa güncelleme arar. Güncelleme antrenman ortasında uygulanmaz."
+ ],
+ "تحديث جاهز": [
+  "Update ready",
+  "نوێکردنەوە ئامادەیە",
+  "Güncelleme hazır"
+ ],
+ "بتطبيق Fitbit (أو Google Health): الإعدادات ← Health Connect ← شغّل المزامنة واسمح بكل الأنواع.": [
+  "In the Fitbit (or Google Health) app: Settings → Health Connect → turn on sync and allow all data types.",
+  "لە ئەپی Fitbit (یان Google Health): ڕێکخستنەکان ← Health Connect ← هاوکاتکردن چالاک بکە و ڕێگە بە هەموو جۆرەکان بدە.",
+  "Fitbit (veya Google Health) uygulamasında: Ayarlar → Health Connect → senkronizasyonu aç ve tüm veri türlerine izin ver."
+ ],
+ "شنو انقرا آخر مرة (آخر 30 يوم)": [
+  "What was read last time (last 30 days)",
+  "دوایین جار چی خوێندرایەوە (30 ڕۆژی ڕابردوو)",
+  "Son okumada ne geldi (son 30 gün)"
+ ],
+ "{0} من {1} يوم": [
+  "{0} of {1} days",
+  "{0} لە {1} ڕۆژ",
+  "{1} günün {0}'i"
+ ],
+ "إصدار الصفحة": [
+  "Page version",
+  "وەشانی پەڕە",
+  "Sayfa sürümü"
+ ],
+ "آخر فحص": [
+  "Last check",
+  "دوایین پشکنین",
+  "Son kontrol"
+ ],
+ "إصدار التطبيق": [
+  "App version",
+  "وەشانی ئەپ",
+  "Uygulama sürümü"
+ ],
+ "فيه مشكلة، افتح للتفاصيل": [
+  "There is a problem, open for details",
+  "کێشەیەک هەیە، بیکەرەوە بۆ وردەکاری",
+  "Bir sorun var, ayrıntılar için aç"
+ ],
+ "Health Connect ← أذونات التطبيقات ← Tamarini: تأكد إن كل الأذونات شغالة.": [
+  "Health Connect → App permissions → Tamarini: make sure every permission is on.",
+  "Health Connect ← ڕێگەپێدانی ئەپەکان ← Tamarini: دڵنیابە هەموو ڕێگەپێدانەکان چالاکن.",
+  "Health Connect → Uygulama izinleri → Tamarini: tüm izinlerin açık olduğundan emin ol."
+ ],
+ "بدون إذن": [
+  "No permission",
+  "بێ ڕێگەپێدان",
+  "İzin yok"
+ ],
+ "مو مربوط": [
+  "Not linked",
+  "پەیوەست نییە",
+  "Bağlı değil"
+ ],
+ "مربوط": [
+  "Linked",
+  "پەیوەستە",
+  "Bağlı"
+ ],
+ "مربوط · آخر قراءة {0}": [
+  "Linked · last read {0}",
+  "پەیوەستە · دوایین خوێندنەوە {0}",
+  "Bağlı · son okuma {0}"
+ ],
+ "{0} تمرين مسجل": [
+  "{0} workouts logged",
+  "{0} ڕاهێنانی تۆمارکراو",
+  "{0} kayıtlı antrenman"
+ ],
+ "محفوظ بحسابك بـ Claude": [
+  "Saved in your Claude account",
+  "لە هەژماری Claude ـەکەت پاشەکەوت کراوە",
+  "Claude hesabında kayıtlı"
+ ],
+ "«تلقائي» يتبع وضع الموبايل.": [
+  "\"Auto\" follows your phone's setting.",
+  "«خۆکار» شێوازی مۆبایلەکەت پەیڕەو دەکات.",
+  "\"Otomatik\" telefonunun ayarını izler."
+ ],
+ "إذا ما طلعت بيانات الساعة": [
+  "If your watch data doesn't show",
+  "ئەگەر زانیارییەکانی کاتژمێر دەرنەکەوتن",
+  "Saat verileri görünmüyorsa"
+ ],
+ "حدّث التطبيق": [
+  "Update the app",
+  "ئەپەکە نوێ بکەرەوە",
+  "Uygulamayı güncelle"
+ ],
+ "بنسخة الأندرويد": [
+  "In the Android app",
+  "لە وەشانی ئەندرۆید",
+  "Android uygulamasında"
+ ],
+ "الأهداف تحدد حلقات صفحة «اليوم»: دقائق التمرين، الخطوات، وأيام التمرين بالأسبوع.": [
+  "Goals set the rings on the Today page: workout minutes, steps and training days per week.",
+  "ئامانجەکان ئەڵقەکانی پەڕەی «ئەمڕۆ» دیاری دەکەن: خولەکەکانی ڕاهێنان، هەنگاو، و ڕۆژانی ڕاهێنان لە هەفتەدا.",
+  "Hedefler Bugün sayfasındaki halkaları belirler: antrenman dakikaları, adımlar ve haftalık antrenman günleri."
+ ],
+ "{0} هذا الأسبوع": [
+  "{0} this week",
+  "{0} ئەم هەفتەیە",
+  "Bu hafta {0}"
+ ],
+ "الحفظ متوقف، افتح للتفاصيل": [
+  "Saving stopped, open for details",
+  "پاشەکەوتکردن ڕاگیراوە، بیکەرەوە بۆ وردەکاری",
+  "Kaydetme durdu, ayrıntılar için aç"
+ ],
+ "{0} نشاط": [
+  "{0} activities",
+  "{0} چالاکی",
+  "{0} aktivite"
+ ],
+ "خطأ": [
+  "Error",
+  "هەڵە",
+  "Hata"
+ ],
+ "{0} روتين": [
+  "{0} routines",
+  "{0} ڕووتین",
+  "{0} rutin"
+ ],
+ "{0} أيام · {1} خطوة · {2} دقيقة": [
+  "{0} days · {1} steps · {2} min",
+  "{0} ڕۆژ · {1} هەنگاو · {2} خولەک",
+  "{0} gün · {1} adım · {2} dk"
+ ],
+ "النسخة تنحفظ بمجلد مخفي بـ Google Drive خاص بالتطبيق، فما تطلع بين ملفاتك ولا يقراها تطبيق ثاني.": [
+  "The backup is kept in a hidden app folder in Google Drive, so it does not appear among your files and no other app can read it.",
+  "کۆپییەکە لە فۆڵدەرێکی شاراوەی تایبەت بە ئەپەکە لە Google Drive پاشەکەوت دەکرێت، بۆیە لە نێو فایلەکانت دەرناکەوێت و هیچ ئەپێکی تر نایخوێنێتەوە.",
+  "Yedek Google Drive'da uygulamaya özel gizli bir klasörde tutulur; dosyaların arasında görünmez ve başka uygulama okuyamaz."
+ ],
+ "افتح تطبيق Fitbit مرة حتى يزامن الساعة، وبعدها ارجع هنا واضغط «اقرا هسه».": [
+  "Open the Fitbit app once so it syncs the watch, then come back here and tap \"Read now\".",
+  "جارێک ئەپی Fitbit بکەرەوە تا کاتژمێرەکە هاوکات بکات، پاشان بگەڕێوە ئێرە و «ئێستا بیخوێنەوە» دابگرە.",
+  "Saatin senkronize olması için Fitbit uygulamasını bir kez aç, sonra buraya dönüp \"Şimdi oku\"ya dokun."
+ ],
+ "ملف أو نص تنقله لأي مكان": [
+  "A file or text you can move anywhere",
+  "فایلێک یان دەقێک بۆ هەر شوێنێک بیگوازیتەوە",
+  "Her yere taşıyabileceğin bir dosya veya metin"
+ ],
+ "ماكو مصدر": [
+  "no source",
+  "هیچ سەرچاوەیەک نییە",
+  "kaynak yok"
+ ],
+ "افتح Health Connect ← البيانات والوصول ← الخطوات. إذا ما بيها بيانات من Fitbit، المشكلة بتطبيق Fitbit مو بتماريني.": [
+  "Open Health Connect → Data and access → Steps. If there is no data from Fitbit there, the problem is in the Fitbit app, not in Tamarini.",
+  "Health Connect بکەرەوە ← زانیاری و دەستگەیشتن ← هەنگاوەکان. ئەگەر زانیاری Fitbitی تێدا نەبوو، کێشەکە لە ئەپی Fitbit ـە نەک لە تەمارینی.",
+  "Health Connect → Veriler ve erişim → Adımlar'ı aç. Orada Fitbit verisi yoksa sorun Tamarini'de değil Fitbit uygulamasındadır."
+ ],
+ "الإصدار {0}": [
+  "Version {0}",
+  "وەشانی {0}",
+  "Sürüm {0}"
+ ],
+ "المظهر واللغة": [
+  "Appearance and language",
+  "ڕووکار و زمان",
+  "Görünüm ve dil"
+ ],
+ "الأهداف": [
+  "Goals",
+  "ئامانجەکان",
+  "Hedefler"
+ ],
+ "حول تماريني": [
+  "About Tamarini",
+  "دەربارەی تەمارینی",
+  "Tamarini hakkında"
+ ],
+ "النسخ الاحتياطي": [
+  "Backup",
+  "کۆپی یەدەگ",
+  "Yedekleme"
+ ],
+ "التحديثات": [
+  "Updates",
+  "نوێکردنەوەکان",
+  "Güncellemeler"
+ ],
+ "التطبيق": [
+  "App",
+  "ئەپ",
+  "Uygulama"
+ ],
+ "الصحة": [
+  "Health",
+  "تەندروستی",
+  "Sağlık"
+ ],
+ "بياناتك": [
+  "Your data",
+  "زانیارییەکانت",
+  "Verilerin"
+ ],
+ "حول": [
+  "About",
+  "دەربارە",
+  "Hakkında"
+ ],
+ "الأذونات والبيانات المحفوظة": [
+  "Permissions and saved data",
+  "ڕێگەپێدانەکان و زانیارییە پاشەکەوتکراوەکان",
+  "İzinler ve kayıtlı veriler"
+ ],
+ "كل تمرين تخلصه ينحفظ هناك كجلسة تمرين": [
+  "Every workout you finish is saved there as an exercise session",
+  "هەر ڕاهێنانێک تەواو بکەیت لەوێ وەک دانیشتنی ڕاهێنان پاشەکەوت دەکرێت",
+  "Bitirdiğin her antrenman orada egzersiz seansı olarak kaydedilir"
+ ],
+ "احفظ تماريني بـ Health Connect": [
+  "Save my workouts to Health Connect",
+  "ڕاهێنانەکانم لە Health Connect پاشەکەوت بکە",
+  "Antrenmanlarımı Health Connect'e kaydet"
  ]
 }
