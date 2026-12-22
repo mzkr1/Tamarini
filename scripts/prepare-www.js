@@ -2,11 +2,13 @@
 const fs = require('fs'), path = require('path');
 const root = path.join(__dirname, '..'), www = path.join(root, 'www'), web = path.join(root, 'web'), nm = path.join(root, 'node_modules');
 fs.rmSync(www, { recursive: true, force: true });
-fs.mkdirSync(path.join(www, 'fonts'), { recursive: true });
+fs.mkdirSync(www, { recursive: true });
 fs.cpSync(path.join(web, 'img'), path.join(www, 'img'), { recursive: true });
 fs.cpSync(path.join(web, 'lib'), path.join(www, 'lib'), { recursive: true });
 fs.copyFileSync(path.join(web, 'ex.json'), path.join(www, 'ex.json'));
-// Readex Pro, the page's typeface: unicode ranges as @fontsource publishes them
+// what is in each picture pack (see packs.js)
+fs.writeFileSync(path.join(www, 'media.json'), JSON.stringify(require('./packs.js')(path.join(web, 'img')).map(({ p, h, s, f }) => ({ p, h, s, f }))) + '\n');
+// Readex Pro, the page's typeface: unicode ranges as @fontsource publishes them. The font files go inside fonts.css, so an update is one file and not thirteen.
 const css = fs.readFileSync(path.join(nm, '@fontsource/readex-pro/400.css'), 'utf8');
 const range = sub => { const m = new RegExp(`readex-pro-${sub}-400-normal\\.woff2[\\s\\S]*?unicode-range:\\s*([^;}]+)`).exec(css); if (!m) throw new Error('range ' + sub); return m[1].trim(); };
 const faces = [];
@@ -14,8 +16,8 @@ for (const sub of ['arabic', 'latin-ext', 'latin']) {
   const r = range(sub);
   for (const w of [400, 500, 600, 700]) {
     const f = `readex-pro-${sub}-${w}-normal.woff2`;
-    fs.copyFileSync(path.join(nm, '@fontsource/readex-pro/files', f), path.join(www, 'fonts', f));
-    faces.push(`@font-face{font-family:'Readex Pro';font-style:normal;font-weight:${w};font-display:swap;src:url(fonts/${f}) format('woff2');unicode-range:${r}}`);
+    const b64 = fs.readFileSync(path.join(nm, '@fontsource/readex-pro/files', f)).toString('base64');
+    faces.push(`@font-face{font-family:'Readex Pro';font-style:normal;font-weight:${w};font-display:swap;src:url(data:font/woff2;base64,${b64}) format('woff2');unicode-range:${r}}`);
   }
 }
 fs.writeFileSync(path.join(www, 'fonts.css'), faces.join('\n') + '\n');
