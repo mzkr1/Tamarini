@@ -953,7 +953,7 @@ async function updReset(){
 /* Pictures (10 MB) are not part of an update. A downloaded page keeps them once in files/pics, in packs of a dozen: from the APK or an older download when they are there, else from the internet, a pack at a time. Until a picture is stored it is shown from the internet. */
 let picBusy=false,picT=0,picN=0;
 async function openPics(WV){
- const at=(await WV.getServerBasePath()).path||'';if(at[0]!=='/')return; // the page inside the APK has its pictures beside it
+ const at=(await WV.getServerBasePath()).path||'';if(at[0]!=='/'){lset('updFiles',null);return} // the page inside the APK: its pictures are beside it, and there is nothing to go back to
  const st=ljson('pics')||{h:{}};PICS={dir:'',have:{},packs:[],st,cur:'bundles/'+at.replace(/\/+$/,'').split('/').pop()};
  await FSP().mkdir({path:'pics',directory:'DATA',recursive:true}).catch(()=>{}); // it is there from the second time on
  const[m,dir]=await Promise.all([fetch('media.json').then(r=>r.json()),fsUrl('pics')]);
