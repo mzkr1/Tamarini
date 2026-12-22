@@ -1,9 +1,9 @@
 {
- "v": 3,
+ "v": 4,
  "native": 4,
  "apkCode": 4,
  "apk": "tamarini.apk",
- "notes": "إعدادات جديدة، وتشخيص Health Connect",
+ "notes": "استيراد جدولك من PDF، وHealth Connect يتحدث وحده",
  "files": [
   {
    "p": "ex.json",
@@ -563,7 +563,23 @@
   },
   {
    "p": "index.html",
-   "h": "8ce5fea83dc32f08830993a137251f3b9ca7522b1345225d719cd556873fec30"
+   "h": "a4507271fcf7f87f5bbb34e0de45f6cd652a1bba9357564da56653be61e3e155"
+  },
+  {
+   "p": "lib/pdf.LICENSE.txt",
+   "h": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
+  },
+  {
+   "p": "lib/pdf.min.js",
+   "h": "246b088f414359637e6403753a1e815caa4bd20e9c645be4b5ef4c89f405aafa"
+  },
+  {
+   "p": "lib/pdf.worker.min.js",
+   "h": "88b29a656ecf0b104c2ef1b620be099c523be2a57f27fbb8a42bdac6b8c9a4c0"
+  },
+  {
+   "p": "lib/plan.js",
+   "h": "787e3ebba9e6b1f160604131ab4c7956eb4d603ef409fadf2011fc772cdbefeb"
   }
  ]
 }

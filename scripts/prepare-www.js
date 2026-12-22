@@ -1,9 +1,10 @@
-// Builds www/ for the APK: the app page, its exercise data and pictures, and local copies of its fonts, so it works with no internet.
+// Builds www/ for the APK: the app page, its exercise data and pictures, the PDF plan reader, and local copies of its fonts, so it works with no internet.
 const fs = require('fs'), path = require('path');
 const root = path.join(__dirname, '..'), www = path.join(root, 'www'), web = path.join(root, 'web'), nm = path.join(root, 'node_modules');
 fs.rmSync(www, { recursive: true, force: true });
 fs.mkdirSync(path.join(www, 'fonts'), { recursive: true });
 fs.cpSync(path.join(web, 'img'), path.join(www, 'img'), { recursive: true });
+fs.cpSync(path.join(web, 'lib'), path.join(www, 'lib'), { recursive: true });
 fs.copyFileSync(path.join(web, 'ex.json'), path.join(www, 'ex.json'));
 // Readex Pro, the page's typeface: unicode ranges as @fontsource publishes them
 const css = fs.readFileSync(path.join(nm, '@fontsource/readex-pro/400.css'), 'utf8');

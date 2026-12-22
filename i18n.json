@@ -1619,11 +1619,6 @@
   "Health Connect پەیوەست بکە بۆ ئەوەی هەنگاو و لێدانی دڵ و خەوت لە کاتژمێری Fitbit خۆکارانە بخوێندرێنەوە، و ڕاهێنانەکانت لەوێ پاشەکەوت بکرێن. ئەپی Fitbitیش دەبێت ڕێگەی پێبدرێت لە Health Connect بنووسێت.",
   "Adımların, nabzın ve uykun Fitbit saatinden otomatik okunsun ve antrenmanların oraya kaydedilsin diye Health Connect'i bağla. Fitbit uygulamasının da Health Connect'e yazma izni olmalı."
  ],
- "مربوط.": [
-  "Linked.",
-  "پەیوەستە.",
-  "Bağlı."
- ],
  "انطي الأذونات الناقصة": [
   "Grant missing permissions",
   "ڕێگەپێدانە کەمەکان بدە",
@@ -1689,11 +1684,6 @@
   "ڕاهێنانەکان لەوێ پاشەکەوت بکە",
   "Antrenmanları oraya kaydet"
  ],
- "من Health Connect · آخر قراءة {0}": [
-  "From Health Connect · last read {0}",
-  "لە Health Connect ەوە · دوایین خوێندنەوە {0}",
-  "Health Connect'ten · son okuma {0}"
- ],
  "اقرا الخطوات من ساعة Fitbit (Health Connect)": [
   "Read steps from your Fitbit (Health Connect)",
   "هەنگاوەکان لە کاتژمێری Fitbit بخوێنەوە (Health Connect)",
@@ -1743,11 +1733,6 @@
   "Update the app for the Health Connect link to work.",
   "ئەپەکە نوێ بکەرەوە بۆ ئەوەی پەیوەندی بە Health Connect کار بکات.",
   "Health Connect bağlantısının çalışması için uygulamayı güncelle."
- ],
- "مربوط. آخر قراءة: {0} {1}.": [
-  "Linked. Last read: {0} {1}.",
-  "پەیوەستە. دوایین خوێندنەوە: {0} {1}.",
-  "Bağlı. Son okuma: {0} {1}."
  ],
  "{0} دقيقة": [
   "{0} min",
@@ -2009,11 +1994,6 @@
   "کۆپییەکە لە فۆڵدەرێکی شاراوەی تایبەت بە ئەپەکە لە Google Drive پاشەکەوت دەکرێت، بۆیە لە نێو فایلەکانت دەرناکەوێت و هیچ ئەپێکی تر نایخوێنێتەوە.",
   "Yedek Google Drive'da uygulamaya özel gizli bir klasörde tutulur; dosyaların arasında görünmez ve başka uygulama okuyamaz."
  ],
- "افتح تطبيق Fitbit مرة حتى يزامن الساعة، وبعدها ارجع هنا واضغط «اقرا هسه».": [
-  "Open the Fitbit app once so it syncs the watch, then come back here and tap \"Read now\".",
-  "جارێک ئەپی Fitbit بکەرەوە تا کاتژمێرەکە هاوکات بکات، پاشان بگەڕێوە ئێرە و «ئێستا بیخوێنەوە» دابگرە.",
-  "Saatin senkronize olması için Fitbit uygulamasını bir kez aç, sonra buraya dönüp \"Şimdi oku\"ya dokun."
- ],
  "ملف أو نص تنقله لأي مكان": [
   "A file or text you can move anywhere",
   "فایلێک یان دەقێک بۆ هەر شوێنێک بیگوازیتەوە",
@@ -2093,5 +2073,240 @@
   "Save my workouts to Health Connect",
   "ڕاهێنانەکانم لە Health Connect پاشەکەوت بکە",
   "Antrenmanlarımı Health Connect'e kaydet"
+ ],
+ "استورد جدولك من ملف PDF": [
+  "Import your plan from a PDF",
+  "پلانەکەت لە فایلی PDF ەوە بهێنە",
+  "Programını PDF'ten içe aktar"
+ ],
+ "استيراد من PDF": [
+  "Import from PDF",
+  "هێنان لە PDF ەوە",
+  "PDF'ten içe aktar"
+ ],
+ "جاري قراءة الملف…": [
+  "Reading the file…",
+  "فایلەکە دەخوێنرێتەوە…",
+  "Dosya okunuyor…"
+ ],
+ "ما كدرت أحمّل قارئ الملفات. تأكد من الإنترنت وحاول مرة ثانية.": [
+  "Couldn't load the PDF reader. Check your internet and try again.",
+  "نەتوانرا خوێنەری PDF بار بکرێت. ئینتەرنێتەکەت بپشکنە و دووبارە هەوڵ بدەرەوە.",
+  "PDF okuyucu yüklenemedi. İnternetini kontrol edip tekrar dene."
+ ],
+ "هذا الملف عبارة عن صورة (سكان)، وما بي نص ينقرا. جرّب ملف PDF محفوظ من Word أو Google Docs.": [
+  "This PDF is a picture (a scan), so there is no text to read. Try a PDF saved from Word or Google Docs.",
+  "ئەم PDF ە وێنەیە (سکان)، بۆیە دەقێکی تێدا نییە بخوێنرێتەوە. PDF ێک تاقی بکەرەوە کە لە Word یان Google Docs پاشەکەوت کرابێت.",
+  "Bu PDF bir resim (tarama), okunacak metin yok. Word veya Google Docs'tan kaydedilmiş bir PDF dene."
+ ],
+ "ما لكيت تمارين بهذا الملف. لازم يكون بي اسم التمرين ويمه الجولات والتكرارات، مثل: Bench Press 3x10.": [
+  "No exercises found in this file. It needs exercise names with their sets and reps, like: Bench Press 3x10.",
+  "هیچ ڕاهێنانێک لەم فایلەدا نەدۆزرایەوە. پێویستە ناوی ڕاهێنان لەگەڵ سێت و دووبارەکانی تێدا بێت، وەک: Bench Press 3x10.",
+  "Bu dosyada egzersiz bulunamadı. Egzersiz adlarının yanında set ve tekrar olmalı, örneğin: Bench Press 3x10."
+ ],
+ "الملف مقفول بكلمة سر. احفظ نسخة منه بدون كلمة سر وجرّبها.": [
+  "This PDF is locked with a password. Save a copy without the password and try that.",
+  "ئەم PDF ە بە وشەی نهێنی داخراوە. کۆپییەکی بێ وشەی نهێنی پاشەکەوت بکە و ئەوە تاقی بکەرەوە.",
+  "Bu PDF parola ile kilitli. Parolasız bir kopyasını kaydedip onu dene."
+ ],
+ "هذا مو ملف PDF صحيح، أو الملف خربان.": [
+  "This isn't a valid PDF, or the file is damaged.",
+  "ئەمە PDF ێکی دروست نییە، یان فایلەکە تێکچووە.",
+  "Bu geçerli bir PDF değil veya dosya bozuk."
+ ],
+ "ما كدرت أقرا هذا الملف.": [
+  "Couldn't read this file.",
+  "نەتوانرا ئەم فایلە بخوێنرێتەوە.",
+  "Bu dosya okunamadı."
+ ],
+ "اختر ملف ثاني": [
+  "Choose another file",
+  "فایلێکی تر هەڵبژێرە",
+  "Başka dosya seç"
+ ],
+ "راجع جدولك": [
+  "Check your plan",
+  "پێداچوونەوە بە پلانەکەت",
+  "Programını kontrol et"
+ ],
+ "راحة {0}": [
+  "rest {0}",
+  "پشوو {0}",
+  "dinlenme {0}"
+ ],
+ "ثانية": [
+  "sec",
+  "چرکە",
+  "sn"
+ ],
+ "ما راح ينضاف": [
+  "Will not be added",
+  "زیاد ناکرێت",
+  "Eklenmeyecek"
+ ],
+ "مو بالمكتبة: ينضاف كتمرين خاص بيك": [
+  "Not in the library: added as your own exercise",
+  "لە کتێبخانە نییە: وەک ڕاهێنانی خۆت زیاد دەکرێت",
+  "Kütüphanede yok: kendi egzersizin olarak eklenir"
+ ],
+ "تأكد": [
+  "Check",
+  "بپشکنە",
+  "Kontrol"
+ ],
+ "{0} إطالة": [
+  "{0} stretches",
+  "{0} کێشانی ماسولکە",
+  "{0} esneme"
+ ],
+ "تأكد من هاي ({0})": [
+  "Check these ({0})",
+  "ئەمانە بپشکنە ({0})",
+  "Bunları kontrol et ({0})"
+ ],
+ "ما لكيت نفس الاسم بالمكتبة، فحطيت أقرب تمرين. دوس على أي واحد حتى تغيّره.": [
+  "The library doesn't have this exact name, so this is the closest exercise. Tap one to change it.",
+  "کتێبخانە ڕێک ئەم ناوەی تێدا نییە، بۆیە نزیکترین ڕاهێنان دانراوە. دەست لە هەر یەکێک بدە بۆ گۆڕینی.",
+  "Kütüphanede tam bu ad yok, bu yüzden en yakın egzersiz seçildi. Değiştirmek için birine dokun."
+ ],
+ "ضيف الإطالات": [
+  "Add the stretches",
+  "کێشانی ماسولکەکان زیاد بکە",
+  "Esnemeleri ekle"
+ ],
+ "بآخر كل روتين": [
+  "At the end of each routine",
+  "لە کۆتایی هەر پرۆگرامێک",
+  "Her rutinin sonuna"
+ ],
+ "يوم راحة": [
+  "rest day",
+  "ڕۆژی پشوو",
+  "dinlenme günü"
+ ],
+ "أضف {0} روتين": [
+  "Add {0} routines",
+  "{0} پرۆگرام زیاد بکە",
+  "{0} rutin ekle"
+ ],
+ "ياهو نفسه؟": [
+  "Which one is it?",
+  "کامەیانە؟",
+  "Hangisi?"
+ ],
+ "دوّر بالمكتبة": [
+  "Search the library",
+  "لە کتێبخانە بگەڕێ",
+  "Kütüphanede ara"
+ ],
+ "خليه تمرين خاص بيك (بدون صورة)": [
+  "Keep it as my own exercise (no picture)",
+  "وەک ڕاهێنانی خۆم بیهێڵەوە (بێ وێنە)",
+  "Kendi egzersizim olarak kalsın (resimsiz)"
+ ],
+ "لا تضيفه": [
+  "Don't add it",
+  "زیادی مەکە",
+  "Ekleme"
+ ],
+ "اختر تمرين": [
+  "Choose an exercise",
+  "ڕاهێنانێک هەڵبژێرە",
+  "Bir egzersiz seç"
+ ],
+ "عندك {0} روتين بنفس الاسم. أبدّلها بالي بالملف؟ سجل تمارينك يبقى.": [
+  "You already have {0} routines with the same name. Replace them with the ones from the file? Your workout history stays.",
+  "پێشتر {0} پرۆگرامت بە هەمان ناو هەیە. بیانگۆڕم بەوانەی فایلەکە؟ مێژووی ڕاهێنانەکانت دەمێنێتەوە.",
+  "Aynı adla {0} rutinin zaten var. Dosyadakilerle değiştirilsin mi? Antrenman geçmişin kalır."
+ ],
+ "بدّلها": [
+  "Replace",
+  "بیانگۆڕە",
+  "Değiştir"
+ ],
+ "خلي الاثنين": [
+  "Keep both",
+  "هەردووکیان بهێڵەوە",
+  "İkisi de kalsın"
+ ],
+ "انضاف {0} روتين من الملف": [
+  "Added {0} routines from the file",
+  "{0} پرۆگرام لە فایلەکەوە زیاد کرا",
+  "Dosyadan {0} rutin eklendi"
+ ],
+ "بدّل التمرين": [
+  "Change the exercise",
+  "ڕاهێنانەکە بگۆڕە",
+  "Egzersizi değiştir"
+ ],
+ "ملاحظة": [
+  "Note",
+  "تێبینی",
+  "Not"
+ ],
+ "ملاحظة تطلع وقت التمرين": [
+  "Note, shown during the workout",
+  "تێبینی، لە کاتی ڕاهێناندا دەردەکەوێت",
+  "Not, antrenman sırasında görünür"
+ ],
+ "سوبرسيت ويا الي جوه": [
+  "Superset with the next",
+  "سوپەرسێت لەگەڵ ئەوەی خوارەوە",
+  "Alttakiyle süperset"
+ ],
+ "سوبرسيت ويا {0}: جولة من كل تمرين، والراحة بعد آخر واحد.": [
+  "Superset with {0}: one set of each, then rest after the last one.",
+  "سوپەرسێت لەگەڵ {0}: یەک سێت لە هەر یەکێکیان، پشوو دوای کۆتا دانە.",
+  "{0} ile süperset: her birinden bir set, sonuncudan sonra dinlen."
+ ],
+ "متر": [
+  "Meters",
+  "مەتر",
+  "Metre"
+ ],
+ "من Health Connect · يتحدث وحده · آخر قراءة {0}": [
+  "From Health Connect · updates by itself · last read {0}",
+  "لە Health Connect ەوە · خۆی نوێ دەبێتەوە · دوایین خوێندنەوە {0}",
+  "Health Connect'ten · kendiliğinden güncellenir · son okuma {0}"
+ ],
+ "مربوط ويتحدث وحده. آخر قراءة: {0} {1}.": [
+  "Linked, and updates by itself. Last read: {0} {1}.",
+  "پەیوەستە و خۆی نوێ دەبێتەوە. دوایین خوێندنەوە: {0} {1}.",
+  "Bağlı ve kendiliğinden güncellenir. Son okuma: {0} {1}."
+ ],
+ "مربوط ويتحدث وحده.": [
+  "Linked, and updates by itself.",
+  "پەیوەستە و خۆی نوێ دەبێتەوە.",
+  "Bağlı ve kendiliğinden güncellenir."
+ ],
+ "يقرا كل ما تفتح التطبيق، وكل دقيقتين وهو مفتوح. تطبيق Fitbit يكتب بيانات الساعة كل ربع ساعة تقريباً، فإذا تريد آخر رقم افتح Fitbit واسحب الشاشة لجوه وارجع هنا.": [
+  "Reads every time you open the app, and every 2 minutes while it is open. The Fitbit app writes the watch's data about every 15 minutes, so for the newest numbers open Fitbit, pull down to sync, then come back here.",
+  "هەر جارێک ئەپەکە دەکەیتەوە دەیخوێنێتەوە، و هەر 2 خولەک جارێک کاتێک کراوەیە. ئەپی Fitbit نزیکەی هەر 15 خولەک جارێک داتای کاتژمێرەکە دەنووسێت، بۆیە بۆ نوێترین ژمارەکان Fitbit بکەرەوە، شاشەکە بۆ خوارەوە ڕابکێشە، پاشان بگەڕێوە ئێرە.",
+  "Uygulamayı her açtığında ve açıkken her 2 dakikada bir okur. Fitbit uygulaması saatin verilerini yaklaşık 15 dakikada bir yazar; en yeni sayılar için Fitbit'i aç, aşağı çekip senkronize et ve buraya dön."
+ ],
+ "افتح تطبيق Fitbit واسحب الشاشة لجوه حتى يزامن الساعة، وبعدها ارجع هنا وتنقرا وحدها.": [
+  "Open the Fitbit app and pull down so it syncs the watch, then come back here. The data is read by itself.",
+  "ئەپی Fitbit بکەرەوە و شاشەکە بۆ خوارەوە ڕابکێشە تا کاتژمێرەکە هاوکات بکات، پاشان بگەڕێوە ئێرە و داتاکە خۆی دەخوێنرێتەوە.",
+  "Fitbit uygulamasını açıp aşağı çekerek saati senkronize et, sonra buraya dön. Veriler kendiliğinden okunur."
+ ],
+ "هذا الموبايل": [
+  "This phone",
+  "ئەم مۆبایلە",
+  "Bu telefon"
+ ],
+ "سوبرسيت": [
+  "Superset",
+  "سوپەرسێت",
+  "Süperset"
+ ],
+ "مو بالمكتبة، ينضافن كتمارين خاصة بيك بدون صورة: {0}.": [
+  "Not in the library, added as your own exercises without a picture: {0}.",
+  "لە کتێبخانە نین، وەک ڕاهێنانی خۆت بێ وێنە زیاد دەکرێن: {0}.",
+  "Kütüphanede yok, kendi egzersizin olarak resimsiz eklenir: {0}."
+ ],
+ "استيراد جدولك من PDF، وHealth Connect يتحدث وحده": [
+  "import your plan from a PDF, and Health Connect updates by itself",
+  "پلانەکەت لە PDF ەوە بهێنە، و Health Connect خۆی نوێ دەبێتەوە",
+  "programını PDF'ten içe aktar, Health Connect kendiliğinden güncellenir"
  ]
 }
